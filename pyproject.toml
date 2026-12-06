@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pid-generator"
+version = "0.1.0"
+description = "Claude skill that turns a process description or a PFD into a multi-sheet P&ID set (SVG), its lists and a validated DEXPI 2.0.1 file"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+render = ["cairosvg>=2.7", "pillow>=10.0", "svglib>=1.5", "pymupdf>=1.24"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.package-dir]
+"" = "skills/pid-generator/scripts"
+
+[tool.setuptools.packages.find]
+where = ["skills/pid-generator/scripts"]
+include = ["pidgen*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,20 @@
+{
+  "name": "pid-generator",
+  "description": "P&ID generator: multi-sheet piping and instrumentation diagrams from a process description or PFD",
+  "owner": {
+    "name": "Scott Duncan"
+  },
+  "plugins": [
+    {
+      "name": "pid-generator",
+      "displayName": "P&ID Generator",
+      "source": "./",
+      "skills": ["./skills/pid-generator"],
+      "strict": false,
+      "description": "Multi-sheet P&IDs as editable SVG with paired off-page connectors, line numbers, ISA-5.1 instrumentation, the lists that go with them and a validated DEXPI 2.0.1 file.",
+      "category": "process-engineering",
+      "tags": ["p&id", "dexpi", "isa-5.1", "piping", "instrumentation", "svg"],
+      "license": "MIT"
+    }
+  ]
+}
