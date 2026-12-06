@@ -332,6 +332,32 @@ That lets symbols flow back to the PFD skill. About 70 symbols are added in prio
 - DEXPI 2.0 is topology and data. The SVG stays the drawing.
 - The shared DEXPI code is copied for now. A shared package can come later.
 
+## Drawing review loop: the skill checks its own drawing and fixes it
+
+After every build, the skill reviews what it drew. When a check fails, the fix goes into the model or the layout hints, and the set is regenerated. Nobody edits the SVG by hand, so the drawing and the model cannot drift apart. The checks run cheapest and most certain first:
+
+1. **Model** (`check_model`): the design obeys the practices. This runs before drawing.
+2. **Drawing against model** (`check_drawing`). Every drawn element carries `data-tag`, `data-line`, `data-item` and `data-sheet` attributes. The checker reads the SVG back and confirms these:
+   - every model item appears exactly once
+   - each item sits on the right line, in model order along the flow direction, and connects to the right nozzle or tee
+   - every line shows its line-number label
+   - every instrument shows its balloon, and every loop shows its signal lines
+   - nothing is drawn that the model does not contain
+3. **Layout** (`check_layout`): overlaps, crossings without jumps, label legibility and collisions, minimum font sizes, items outside the border, and dangling line ends.
+4. **Sheet set** (`check_set`): connector pairs, the zones they reference, tags unique across sheets, the legend covering every symbol used, and the title-block and set index agreeing.
+5. **Independent reader** (round trip): pid-to-kg reads the rendered PDF without seeing the model, and the result is compared with the model (see below).
+6. **Visual review by Claude.** Claude inspects the rendered PNG and the zoom crops against a written checklist (`references/review-checklist.md`):
+   - Could a field operator follow each line?
+   - Is anything ambiguous, cramped or misleading?
+   - Does each loop read correctly?
+
+**Fixing:** Each finding names its cause, and the fix goes where the cause is:
+- model content goes back to the model
+- placement goes to the slot and layout hints
+- a missing or misdrawn symbol goes to the library
+
+The loop runs at most 4 rounds. Anything still unresolved is delivered as a HOLD in the assumptions and holds register, never silently. `pidgen build` writes `review.md`, listing each round's findings and fixes.
+
 ## Round-trip verification
 This is the strongest test available because it uses Scott's own sibling tool:
 1. Build the set: model → SVG sheets → PDF.
@@ -349,7 +375,7 @@ If a machine can read the drawing back into the same topology, the drawing is un
 3. **Elaborate.** Walk the content checklist. Run `elaborate.py`, which adds suggestions and flags each one as an assumption. Then run `check_model.py` and fix every finding.
 4. **Partition the sheets.** Usually one major equipment item or system per sheet. Assign each item to a sheet and an equipment grid slot.
 5. **Build.** Run `pidgen build`. It produces the sheets, the legend sheet, the lists, DEXPI, the PDF and the check reports.
-6. **Visual QA.** Render each sheet and look at zoom crops, the same way the PFD skill does now. Then run `check_layout.py` and `check_set.py`, and iterate.
+6. **Review and fix.** Run the drawing review loop (above): `check_drawing`, `check_layout`, `check_set`, the round trip, then a visual review of the zoom crops. Fix the model or the hints, rebuild, and repeat, up to 4 rounds. Report whatever is still open as a HOLD.
 7. **Deliver:**
    - the set (SVGs plus PDF)
    - `model.json`
@@ -364,9 +390,10 @@ If a machine can read the drawing back into the same topology, the drawing is un
    - Add pyproject, tests, CI, and a CHANGELOG at 0.1.0.
    - Port `isa.py` and the DEXPI stack from pid-to-kg.
 2. **Model, practices and checks.** Build `model.py` (pydantic, JSON), `profile.py` (ISA, ANSI D, as JSON), the practices rulebook, `rules/` and `check_model.py` with seeded-error tests, and an example model (TK-101).
-3. **Symbols, Tier 1.** Draw the Tier 1 symbols, then update the contact sheet and the anchor checks.
+3. **Symbols, Tier 1.** Draw the Tier 1 symbols, then update the contact sheet and the anchor checks. Every symbol gets a `data-symbol` id so `check_drawing` can identify it.
 4. **Single-sheet drawing.**
    - Build the furniture (border zones, title block, revision table, notes, header strip), inline layout and line-number labels.
+   - Build `check_drawing` (drawing against model) and the review checklist; `pidgen build` runs the review loop.
    - The example is a TK-101 hold-tank P&ID, using the existing `tk-101-pfd` job as its PFD input.
 5. **Templates.** Build the control valve station, pump set, PSV, level bridle, orifice run, DBB, steam trap and vessel basics templates, plus `elaborate.py`.
 6. **Multiple sheets.** Build `sheets.py`, connector pairing, zone back-fill, `check_set.py` and the legend sheet `P&ID-000`. The example is the C-201 depropanizer split across 3–4 sheets (column, overhead and reflux, reboiler and bottoms pumps), with connectors.

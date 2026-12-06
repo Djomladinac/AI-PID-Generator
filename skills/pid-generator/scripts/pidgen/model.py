@@ -103,9 +103,11 @@ class Item(_M):
     tag: Optional[str] = Field(None, description="ISA tag for instrumented items: FV-101, PSV-101, FE-201, RO-101")
     type: Optional[str] = Field(
         None,
-        description="Valve body (gate, globe, ball, butterfly, plug, diaphragm, needle, knife-gate, angle, "
-                    "three-way, arc); reducer (concentric, eccentric); strainer (temporary, y, basket); "
-                    "blind (spectacle, spade, spacer, blind-flange); trap (ft, ib, td, thermostatic)")
+        description="Valve body (gate, globe, ball, butterfly, plug, diaphragm, needle, knife-gate, pinch, angle, "
+                    "three-way, dbb, arc); check valve (swing, lift, piston, ball, dual-plate, nozzle, stop-check); "
+                    "reducer (concentric, eccentric); strainer (temporary, y, basket); "
+                    "blind (spectacle, spade, spacer, blind-flange); flow element (orifice, magnetic, coriolis, vortex); "
+                    "trap (ft, ib, td, thermostatic). The full list is pidgen/symbol_map.py")
     role: Optional[Role] = None
     size: Optional[float] = Field(None, description="Inches. For a reducer: the size after it, in flow direction")
     spec: Optional[str] = Field(None, description="For a spec_break: the piping class after the break")

@@ -8,6 +8,7 @@ from collections import Counter
 
 from ..isa import normalize_tag, parse_isa_tag
 from ..model import PUMP_KINDS, VESSEL_KINDS
+from ..symbol_map import UnmappedItem, symbol_for
 from . import Context, is_block, rule
 
 CLOSED_ENDS = {"plug", "cap", "blind", "closed"}
@@ -49,6 +50,10 @@ def structure(ctx: Context):
         if tid and n > 1:
             yield f"tee id '{tid}' is used {n} times", "lines", ()
     for it, _, ln, eq, i in ctx.all_items():
+        try:
+            symbol_for(it)
+        except UnmappedItem as e:
+            yield str(e), (ctx.where(ln, it, i) if ln else f"{eq.tag} nozzle item {i + 1}"), (it,)
         if it.kind in ("tap", "thermowell"):
             where = ctx.where(ln, it, i) if ln else f"{eq.tag} nozzle item {i + 1}"
             if not it.tag:

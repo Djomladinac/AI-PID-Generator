@@ -28,7 +28,7 @@ STYLE = (".pid-bg{fill:#ffffff}.pid-fill{fill:#f7f8fa}"
          ".pid-aid{opacity:.7}.pid-flange{stroke:currentColor}")
 
 ORDER = ["instruments", "valve bodies", "actuators", "valves",
-         "equipment", "fittings"]
+         "equipment", "fittings", "sheet"]
 
 # A body is never drawn alone on a real sheet, so it is not drawn alone here
 # either - a bare body previews with a stem ending in mid-air, which reads as a
@@ -41,6 +41,11 @@ DEFAULT_ACTUATOR = {
     "valves/bodies/plug": "valves/actuators/lever",
     "valves/bodies/diaphragm": "valves/actuators/handwheel",
     "valves/bodies/three-way": "valves/actuators/diaphragm",
+    "valves/bodies/needle": "valves/actuators/handwheel",
+    "valves/bodies/angle": "valves/actuators/diaphragm",
+    "valves/bodies/knife-gate": "valves/actuators/handwheel",
+    "valves/bodies/pinch": "valves/actuators/handwheel",
+    "valves/stop-check": "valves/actuators/handwheel",
 }
 
 
@@ -91,7 +96,7 @@ def build(dots=False):
             f'<style>{STYLE}</style>'
             f'<rect width="{w}" height="{h}" fill="#ffffff"/>'
             f'<text x="40" y="46" font-size="24" font-weight="bold" fill="{INK}">'
-            f'PFD symbol library</text>'
+            f'P&amp;ID symbol library</text>'
             f'<text x="40" y="68" font-size="12" fill="{SUB}">'
             f'{len(ids)} symbols, drawn from scratch, inspired by ISA-5.1 and '
             f'ISO 10628 rather than copied from them. CC0-1.0.</text>')

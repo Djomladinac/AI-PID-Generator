@@ -36,6 +36,17 @@ Reach them through `d.bubble(...)` rather than by id.
 | `thermowell` | any temperature element in pressurised or corrosive service, so it can be pulled without breaking containment |
 | `rotameter` | local variable-area flow indication; vertical, upward flow only |
 | `pressure-gauge` | local dial with no signal leaving it — otherwise use a field balloon tagged PI |
+| `bubble-aux-panel` | auxiliary or local panel: analyzer house, package skid |
+| `bubble-sis` | a safety instrumented function. Kept distinct from the PLC diamond so layer independence shows |
+| `interlock` | a numbered interlock or trip (I-101 written inside), with signal lines in from causes and out to effects |
+| `orifice-plate` | DP flow element; taps rise to the transmitter, each with a root valve |
+| `flowmeter-magnetic` | conductive (water-based) liquids; must run full |
+| `flowmeter-coriolis` | mass flow and density; custody transfer and dosing |
+| `flowmeter-vortex` | steam, gas and clean liquids; check low-flow cut-off |
+| `level-gauge-glass` | local level reading bridled to the vessel, with root valves and a drain |
+| `level-displacer` | level or interface in an external cage |
+| `level-radar` | non-contacting level on a top nozzle |
+| `diaphragm-seal` | keeps corrosive, plugging or sanitary fluid out of a transmitter |
 
 ## Valve bodies (`valves/bodies/`)
 
@@ -52,6 +63,10 @@ stacked with `compose(body, actuator, ...)` — which is what `cvalve()` and
 | `plug` | slurry or fouling service where a ball would seize |
 | `diaphragm` | clean, corrosive, or sterile; no packing to leak |
 | `three-way` | diverting or mixing; label the common port |
+| `needle` | instrument roots and fine throttling, 1 in. and smaller |
+| `angle` | globe turned 90°: replaces an elbow; letdown and severe service. Inlet from below |
+| `knife-gate` | isolation in slurry, pulp and solids service |
+| `pinch` | abrasive slurry and corrosive fluids; sleeve limits P and T |
 
 ## Actuators (`valves/actuators/`)
 
@@ -75,6 +90,12 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `check` | self acting; flow left to right, mirror about the body centre to reverse |
 | `relief-psv` | bottom inlet, side outlet. Vertical — place with `anchor="inlet"`, not `inline()` |
 | `rupture-disc` | non-reclosing; the bowed disc faces the process side, so orientation carries meaning |
+| `check-lift` | lift or piston check for small lines and frequent reversal; never vertical downflow |
+| `stop-check` | check that can be screwed shut: boiler feed and steam headers. Has a stem for a handwheel |
+| `dbb-integral` | two seats and a bleed in one body (chain-line outline); only where the owner accepts integral DBB |
+| `pvrv` | pressure-vacuum breather on a tank nozzle; pair with a flame arrester on flammable service |
+| `vacuum-breaker` | admits air when pressure falls: stops exchanger stall and vessel collapse |
+| `accessories/positioner` | on the side of every throttling control valve's actuator; not on on/off valves |
 | `regulator-self-contained` | senses the process directly. No balloon, no signal, no fail position. Use a control valve and a controller instead whenever the setpoint must be operable |
 
 ## Rotating equipment (`equipment/`)
@@ -131,7 +152,33 @@ centres them correctly.
 | `strainer` | upstream of every pump, control valve and flowmeter that weld slag would ruin |
 | `steam-trap` | on the condensate side of every steam-heated exchanger, jacket and tracer. Steam into equipment with no trap is an open loop |
 | `spectacle-blind` | positive isolation for a permit. A closed valve is not the same thing |
-| `restriction-orifice` | drops pressure or limits flow, and is a real fitting on the line. Not a measuring element — a flow measurement is a transmitter balloon led off the line, with no primary-element symbol drawn |
+| `restriction-orifice` | drops pressure or limits flow, and is a real fitting on the line. Not a measuring element: on a P&ID a flow measurement is drawn with its primary element (`instruments/orifice-plate`, a flowmeter) |
+| `spec-break` | where the piping class changes; both class names on the sheet |
+| `strainer-basket` | permanent protection for PD pumps, meters and burners |
+| `strainer-temporary` | cone strainer at every centrifugal pump suction for commissioning; note TEMPORARY |
+| `blind-flange` / `cap` / `plug` | close the end of a line, nozzle, vent or drain: the second barrier in hazardous service |
+| `flange-pair` | a joint that matters: removable spool, break-out point |
+| `union` | small-bore break-out point |
+| `hose-connection` | intermittent utility or utility station; capped |
+| `sight-glass` | in-line flow or clarity check; avoid on hazardous high-pressure service |
+| `drain-funnel` | open drain hub with an air gap; non-hazardous liquids only |
+| `vent-gooseneck` | atmospheric vent of a non-hazardous fluid |
+| `flame-arrester` | tank vents and vapour lines that can carry a flammable mixture |
+| `expansion-joint` | bellows for thermal growth or vibration |
+| `flexible-hose` | permanent flexible connection |
+| `sample-point` | sampling nozzle; valving drawn on the stub |
+
+## Sheet (`sheet/`)
+
+Generated by the sheet builder, not placed by hand.
+
+| id | notes |
+|---|---|
+| `offpage` | process off-page connector, pointing in flow direction; drawn in mated pairs |
+| `offpage-utility` | utility header continuing on a utility distribution drawing |
+| `offpage-signal` | instrument signal continuing on another sheet |
+| `tie-in` | where new piping joins existing; number inside |
+| `battery-limit` | chain line across a pipe at the unit limit |
 
 ## Choosing between an equipment type and a service
 
@@ -146,7 +193,12 @@ it is a service and belongs in the tag.
 
 ## Not yet drawn
 
-Off-page connector, sight glass, needle valve, dryer, conveyor, rotary valve,
-agitator as a standalone symbol, and the remaining vessel internals.
+Tier 2 (see `docs/PLAN.md`): vertical, submersible, diaphragm, gear, screw and
+metering pumps; reciprocating and screw compressors; vacuum pump; steam turbine;
+standalone motor; double-pipe and hairpin exchangers; cooling tower; knock-out
+drum with boot; dome-roof and floating-roof tanks; sphere; silo, bin, rotary
+valve, conveyor, bag filter and dryer; scrubber; static mixer; desuperheater;
+silencer; venturi, ultrasonic, turbine and thermal mass flowmeters; agitator as
+a standalone symbol; and the remaining vessel internals.
 If a drawing needs one of these, use the nearest symbol and say in the response
 that it stands in — do not hand-draw a replacement.

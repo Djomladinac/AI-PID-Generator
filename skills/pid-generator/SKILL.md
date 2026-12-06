@@ -5,7 +5,7 @@ description: Under development, not yet usable for drawings. Will generate multi
 
 # P&ID Generator (in development)
 
-This skill is at milestone 2 of 9. It can **design and check** a P&ID model, but it cannot draw one yet. For a conceptual drawing today, use the PFD generator.
+This skill is at milestone 3 of 9. It can **design and check** a P&ID model, but it cannot draw one yet. For a conceptual drawing today, use the PFD generator.
 
 The design and milestones are in `docs/PLAN.md` at the repository root.
 
@@ -38,7 +38,8 @@ Work in this order:
 
 - `references/practices/`: the engineering practices rulebook (59 rules, 36 checked automatically).
 - `scripts/pidgen/model.py`, `profile.py`, `rules/`, `check_model.py`: the model, the standard profile and the checks.
-- `assets/symbols/`: the 52-symbol library from the PFD generator (CC0).
+- `assets/symbols/`: 94 symbols (CC0). That is the PFD generator's 52 plus 42 for P&ID detail: off-page connectors, battery limits, spec breaks, needle, knife-gate, pinch and angle bodies, check variants, integral DBB, PVRV, blinds, caps, plugs, strainers, flowmeters and level instruments. See `references/symbol-index.md` and `examples/symbol-library.png`.
+- `scripts/pidgen/symbol_map.py`: which symbol draws each model item. A type with no symbol is a model finding.
 - `scripts/pidgen/draw.py`, `symbols.py`, `check_layout.py`: SVG drawing primitives, the symbol loader and the layout checker.
 - `scripts/pidgen/isa.py`: the ISA-5.1 tag parser.
 - `scripts/pidgen/dexpi/`: the DEXPI 2.0.1 writer and validator.

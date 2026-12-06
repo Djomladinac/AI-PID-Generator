@@ -473,7 +473,7 @@ def check() -> int:
     return len(problems)
 
 
-def build_manifest(version="1.0.0"):
+def build_manifest(version="1.1.0"):
     """Regenerate manifest.json from the files on disk. The SVGs are the truth."""
     symbols = []
     for sid in catalog():
@@ -487,7 +487,7 @@ def build_manifest(version="1.0.0"):
             "anchors": {k: [x, y] for k, (x, y) in sorted(d["anchors"].items())},
         })
     man = {
-        "name": "pfd-generator symbols",
+        "name": "pid-generator symbols",
         "version": version,
         "license": "CC0-1.0",
         "count": len(symbols),
