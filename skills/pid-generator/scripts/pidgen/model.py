@@ -32,6 +32,19 @@ A **bypass** is its own small line from one tee to another on the same line.
 Items mounted straight on a nozzle, such as a drain valve and its cap or a
 level gauge tap, go in ``Nozzle.items``.
 
+Layout hints
+------------
+A few fields say *where* things go on the sheet, never *what* they are:
+
+- ``Equipment.at``, ``Equipment.box`` and ``Equipment.slot``
+- ``Nozzle.side`` and ``Nozzle.pos``
+- ``Line.layout``
+- ``Instrument.at``
+
+They are in sheet units: an ANSI D sheet is 3400 x 2200, 100 units to the inch.
+Claude places the equipment and pins what matters; the sheet builder places
+everything else. Layout hints never change the engineering checks.
+
 Judgment is recorded, not implied: any item, line or equipment can carry a
 ``basis`` list. A basis naming a practice rule ID tells ``check_model`` the
 departure from that rule is deliberate, and it appears in the assumptions
@@ -42,7 +55,7 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Literal, Optional
+from typing import Union, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -80,6 +93,29 @@ SIDE_KINDS = frozenset({"tap", "thermowell"})
 #: Equipment that contains pressure and so needs a relief path, vents and drains.
 VESSEL_KINDS = frozenset({"vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser"})
 PUMP_KINDS = frozenset({"pump-centrifugal", "pump-pd"})
+
+
+Direction = Literal["left", "right", "up", "down"]
+Point = tuple[float, float]
+
+
+class LineLayout(_M):
+    """Where a line runs on its sheet. Every field is optional."""
+
+    start: Optional[tuple[Optional[float], Optional[float]]] = Field(
+        None, description="Sheet point for a bl:, utility: or open: start; a null coordinate is taken from "
+                          "the other end, so [240, null] lines up with the nozzle it feeds")
+    start_dir: Optional[Direction] = Field(None, description="Direction the line leaves its start")
+    end: Optional[tuple[Optional[float], Optional[float]]] = Field(
+        None, description="Sheet point for a bl:, utility: or open: end; a null coordinate is taken from the other end")
+    end_dir: Optional[Direction] = Field(None, description="Direction the line arrives at its end, e.g. 'right' "
+                                                           "for a line running rightwards off the sheet")
+    via: list[tuple[Optional[float], Optional[float]]] = Field(
+        [], description="Waypoints; null keeps the current x or y (a band or a corridor)")
+    pin: dict[str, float] = Field({}, description="Item id or tag -> distance along the line from its start")
+    flip: Union[bool, Literal["horizontal", "vertical"]] = Field(
+        False, description="Put actuators and side items on the other side of the run (default: above a "
+                           "horizontal run, left of a vertical one); 'vertical' or 'horizontal' flips only those runs")
 
 
 class Basis(_M):
@@ -130,6 +166,8 @@ class Nozzle(_M):
     id: str
     service: Optional[str] = Field(None, description="inlet, outlet, suction, discharge, vent, drain, relief, instrument, manway ...")
     size: Optional[float] = None
+    side: Optional[Direction] = Field(None, description="Layout: which face of the equipment; 'up' is the top head")
+    pos: Optional[float] = Field(None, description="Layout: 0..1 along that face (left to right, or top to bottom)")
     fluid: Optional[str] = Field(None, description="Fluid on this nozzle's side (coil, jacket, tube side) when it is not the main contents")
     items: list[Item] = []
 
@@ -149,7 +187,9 @@ class Equipment(_M):
     relief: Optional[str] = Field(None, description="'PSV-101', 'via V-102' or 'none: <reason>'")
     min_flow_risk: bool = Field(False, description="Pumps: can the process throttle it below minimum flow?")
     sheet: Optional[str] = None
-    slot: Optional[str] = Field(None, description="Coarse grid slot on its sheet, e.g. C3")
+    slot: Optional[str] = Field(None, description="Coarse grid zone on its sheet, e.g. C3")
+    at: Optional[Point] = Field(None, description="Layout: sheet point for the equipment centre (overrides slot)")
+    box: Optional[Point] = Field(None, description="Layout: width and height to draw it at")
     notes: list[str] = []
     basis: list[Basis] = []
 
@@ -168,6 +208,7 @@ class Line(_M):
     to: str
     items: list[Item] = []
     sheet: Optional[str] = None
+    layout: LineLayout = LineLayout()
     notes: list[str] = []
     basis: list[Basis] = []
 
@@ -178,6 +219,7 @@ class Instrument(_M):
     sis: bool = False
     service: Optional[str] = None
     alarms: list[str] = Field([], description="e.g. ['H', 'HH', 'L']")
+    at: Optional[Point] = Field(None, description="Layout: balloon centre for an instrument with no process tap")
     note: Optional[str] = None
     basis: list[Basis] = []
 
@@ -199,11 +241,23 @@ class Interlock(_M):
     effects: list[str]
     sis: bool = False
     note: Optional[str] = None
+    at: Optional[Point] = Field(None, description="Layout: centre of the interlock diamond")
+
+
+class Revision(_M):
+    rev: str
+    date: str
+    description: str
+    by: str = ""
+    checked: str = ""
+    approved: str = ""
 
 
 class Sheet(_M):
     number: str = Field(description="Drawing number, e.g. P&ID-101")
     title: str
+    revisions: list[Revision] = []
+    status: str = Field("NOT FOR CONSTRUCTION", description="Issue status shown in the title block")
 
 
 class PidModel(_M):

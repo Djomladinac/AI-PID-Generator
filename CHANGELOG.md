@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-Scaffold. Nothing draws a P&ID yet; this release sets up the pieces the later milestones build on. See `docs/PLAN.md`.
+Single-sheet P&IDs, drawn from a checked model and reviewed. Multi-sheet sets, templates, DEXPI export and lists follow. See `docs/PLAN.md`.
 
 - Symbol library: the 52 CC0 symbols from the PFD generator (local `main`, 79ae93a), with the same file contract, so new symbols can flow back.
 - Drawing engine: `pidgen.draw` (the PFD generator's `pid_lib.py`), `pidgen.symbols`, `pidgen.check_layout` and `pidgen.contact_sheet`, now importable as one package.
@@ -22,3 +22,17 @@ Scaffold. Nothing draws a P&ID yet; this release sets up the pieces the later mi
   - instruments: SIS balloon, interlock, auxiliary-panel balloon, orifice plate, magnetic, coriolis and vortex flowmeters, gauge glass, displacer, radar and diaphragm seal
 - `pidgen.symbol_map`: maps every model item kind and type, instrument location and sheet element to its symbol. `check_model` reports item types that have no symbol.
 - Tests for tag parsing, the symbol library, the drawing engine and the layout checker, DEXPI validation, profiles, the model, practices-to-checks agreement and one seeded design error per rule, run in CI.
+- Sheet builder (`pidgen.sheet`) and sheet furniture (`pidgen.furniture`):
+  - an ANSI D sheet with an A-D by 1-8 zone border, title block, revision table, notes and holds, and an equipment description strip
+  - equipment placed from `at` or a zone `slot`, with nozzles drawn on the shell from `side` and `pos`
+  - lines routed from nozzle to nozzle, tee or off-page connector, with optional bands, corridors and pins
+  - valves and fittings spaced along their lines in model order, kept off corners, with a clear stretch reserved for the line number
+  - bleeds, drains, vents and instrument taps on short branches with their root valves and closures; bypasses offset from their station
+  - balloons sized to their tag, signals routed around balloons and equipment, interlock diamonds, PSVs with their outlet leg, and hops where lines cross
+  - every element tagged with the model object it draws
+- `pidgen.check_drawing`: compares the drawing with the model (DRW-01 to DRW-10). It checks that each item is drawn, is the right kind with the right tag, sits on its own line in model order, and that lines start and end at the right nozzles. It also checks line numbers, loop and interlock signals, and the title block.
+- `pidgen.check_layout` now boxes rotated text correctly and returns its findings as a list (`find`).
+- `python -m pidgen build`: one review round. It draws each sheet and runs all three checks, then renders the sheet, cuts it into zone close-ups, and writes `review.md`.
+- `references/review-checklist.md`: the code checks, the visual checks, and which layout hint fixes which problem.
+- Model layout hints: `Equipment.at`, `box`; `Nozzle.side`, `pos`; `Line.layout` (start, end, via, pin, flip); `Instrument.at`; `Interlock.at`; sheet revisions and status.
+- The TK-101 example is laid out and built (`examples/tk101/out/`), with no findings from any check.

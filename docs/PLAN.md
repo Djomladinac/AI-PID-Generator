@@ -395,6 +395,7 @@ If a machine can read the drawing back into the same topology, the drawing is un
    - Build the furniture (border zones, title block, revision table, notes, header strip), inline layout and line-number labels.
    - Build `check_drawing` (drawing against model) and the review checklist; `pidgen build` runs the review loop.
    - The example is a TK-101 hold-tank P&ID, using the existing `tk-101-pfd` job as its PFD input.
+   - *Done.* As built, the layout hints go a little beyond equipment slots. Claude also sets nozzle faces, the ends of off-sheet lines and, where the review asks for it, a band, corridor, pin or flip on a line. The builder does everything else. Each `pidgen build` is one review round; Claude drives the rounds, reading `review.md` and the close-ups.
 5. **Templates.** Build the control valve station, pump set, PSV, level bridle, orifice run, DBB, steam trap and vessel basics templates, plus `elaborate.py`.
 6. **Multiple sheets.** Build `sheets.py`, connector pairing, zone back-fill, `check_set.py` and the legend sheet `P&ID-000`. The example is the C-201 depropanizer split across 3–4 sheets (column, overhead and reflux, reboiler and bottoms pumps), with connectors.
 7. **Outputs.** Build DEXPI `map_model.py` with validation, the lists in CSV and XLSX, and the multi-page PDF.

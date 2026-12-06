@@ -224,18 +224,22 @@ def collect(svg_path):
                 continue
             if tag == "text":
                 m = _chain(chain + [t])
-                sc = _scale_of(m)
-                x, y = _apply(m, _num(child.get("x")), _num(child.get("y")))
-                size = _num(child.get("font-size"), 10) * sc
+                lx, ly = _num(child.get("x")), _num(child.get("y"))
+                size = _num(child.get("font-size"), 10)
                 s = "".join(child.itertext())
                 bold = child.get("font-weight") == "bold"
                 w = text_width(s, size, bold)
                 anchor = child.get("text-anchor", "start")
-                x0 = x - w / 2 if anchor == "middle" else (x - w if anchor == "end" else x)
+                lx0 = lx - w / 2 if anchor == "middle" else (lx - w if anchor == "end" else lx)
+                # The box in the text's own frame, then through its transform, so text
+                # rotated onto a vertical run is boxed vertically.
+                corners = [_apply(m, cx, cy) for cx in (lx0, lx0 + w)
+                           for cy in (ly - size * 0.8, ly + size * 0.25)]
                 own = child.get("data-owner")
                 texts.append({
                     "s": s.strip(),
-                    "box": (x0, y - size * 0.8, x0 + w, y + size * 0.25),
+                    "box": (min(c[0] for c in corners), min(c[1] for c in corners),
+                            max(c[0] for c in corners), max(c[1] for c in corners)),
                     # tags inside a balloon, level labels inside a vessel
                     "inside": child.get("data-inside") == "1",
                     # box of the symbol this tag names, when it names one
@@ -274,7 +278,18 @@ def collect(svg_path):
     return placed, texts, pipes, thin, sheet
 
 
-def check(svg_path, border=20.0):
+def check(svg_path, border=20.0, quiet=False):
+    """Print the findings and return how many there are. find() returns them as a list."""
+    findings, stats = find(svg_path, border)
+    if not quiet:
+        for f in findings:
+            print(f"FAIL  {f}")
+        print(f"\n{stats[0]} symbols, {stats[1]} labels, {stats[2]} lines, {len(findings)} findings")
+    return len(findings)
+
+
+def find(svg_path, border=20.0):
+    """(findings, (symbols, labels, lines)) for one sheet."""
     placed, texts, pipes, thin, sheet = collect(svg_path)
     sx0, sy0, sw, sh = sheet
     findings = []
@@ -489,11 +504,7 @@ def check(svg_path, border=20.0):
                 f"symbol outside the border: {p['id']} at "
                 f"({b[0]:.0f},{b[1]:.0f})-({b[2]:.0f},{b[3]:.0f})")
 
-    for f in findings:
-        print(f"FAIL  {f}")
-    print(f"\n{len(placed)} symbols, {len(texts)} labels, {len(pipes)} lines, "
-          f"{len(findings)} findings")
-    return len(findings)
+    return findings, (len(placed), len(texts), len(pipes))
 
 
 if __name__ == "__main__":

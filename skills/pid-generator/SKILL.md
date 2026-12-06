@@ -1,11 +1,11 @@
 ---
 name: pid-generator
-description: Under development, not yet usable for drawings. Will generate multi-sheet P&IDs (piping and instrumentation diagrams) as SVG, with paired off-page connectors, line numbers, ISA-5.1 instrumentation, line and instrument lists and a validated DEXPI 2.0.1 file, from a process description or a PFD. Use only when the user is developing this skill or asks to check a P&ID model against engineering practice.
+description: Under development. Draws single-sheet P&IDs today; will generate multi-sheet P&IDs (piping and instrumentation diagrams) as SVG, with paired off-page connectors, line numbers, ISA-5.1 instrumentation, line and instrument lists and a validated DEXPI 2.0.1 file, from a process description or a PFD. Use only when the user is developing this skill or asks to check a P&ID model against engineering practice.
 ---
 
 # P&ID Generator (in development)
 
-This skill is at milestone 3 of 9. It can **design and check** a P&ID model, but it cannot draw one yet. For a conceptual drawing today, use the PFD generator.
+This skill is at milestone 4 of 9. It can **design, check and draw** a single-sheet P&ID. Multi-sheet sets with off-page connector pairs, templates, DEXPI export and the line and instrument lists come in later milestones.
 
 The design and milestones are in `docs/PLAN.md` at the repository root.
 
@@ -30,9 +30,16 @@ Work in this order:
    python -m pidgen.check_model model.json --basis
    ```
    Each finding names a rule ID, so look the rule up before changing the model. Then go through the `review` rules for the topics involved yourself, because code cannot check those.
-5. **Report.** Report the assumptions register and the holds alongside the model.
+5. **Lay it out.** Give each equipment item a sheet position (`at`, or a zone `slot`) and each nozzle a face (`side`, `pos`). Give each line that starts or ends off the sheet a `layout.start` or `layout.end`. Leave everything else to the builder. Sheet units are 100 to the inch; the drawing area of an ANSI D sheet is about x 80-2700, y 340-2120.
+6. **Build and review.** Each build is one round of review:
+   ```
+   python -m pidgen build model.json -o out/
+   ```
+   It draws every sheet, then runs `check_model`, `check_drawing` (the drawing says what the model says) and `check_layout` (nothing overlaps, crosses or dangles). It renders the sheet and cuts it into close-ups, and writes `out/review.md` with every finding and the zone it is in. Fix each finding, then look at the sheet and every close-up against `references/review-checklist.md`, which also says which layout hint fixes which problem. Fix in the model or its hints, never in the SVG, and build again.
+   Stop after four rounds. Put anything still open in the model's `holds`, so it is printed on the sheet.
+7. **Report.** Report the sheet, the assumptions register and the holds.
 
-`examples/tk101/model.json` is a complete, clean example. It shows a pump set, a control valve station, a steam trap station, relief, DBB on a utility connection and an SIS trip.
+`examples/tk101/model.json` is a complete, clean example, and `examples/tk101/out/` is its build: the sheet, its render and its review. It shows a pump set, a control valve station, a steam trap station, relief, DBB on a utility connection and an SIS trip.
 
 ## What is here
 
@@ -40,6 +47,10 @@ Work in this order:
 - `scripts/pidgen/model.py`, `profile.py`, `rules/`, `check_model.py`: the model, the standard profile and the checks.
 - `assets/symbols/`: 94 symbols (CC0). That is the PFD generator's 52 plus 42 for P&ID detail: off-page connectors, battery limits, spec breaks, needle, knife-gate, pinch and angle bodies, check variants, integral DBB, PVRV, blinds, caps, plugs, strainers, flowmeters and level instruments. See `references/symbol-index.md` and `examples/symbol-library.png`.
 - `scripts/pidgen/symbol_map.py`: which symbol draws each model item. A type with no symbol is a model finding.
+- `scripts/pidgen/sheet.py`, `furniture.py`: the sheet builder (equipment, nozzles, routes, items spaced along lines, balloons, signals, line numbers, line hops) and the sheet furniture (zoned border, title block, revisions, notes and holds, equipment description strip).
+- `scripts/pidgen/check_drawing.py`: drawing against model, codes DRW-01 to DRW-10.
+- `scripts/pidgen/cli.py`: `python -m pidgen build`, one review round.
+- `references/review-checklist.md`: what code checks, what only eyes check, and which hint fixes what.
 - `scripts/pidgen/draw.py`, `symbols.py`, `check_layout.py`: SVG drawing primitives, the symbol loader and the layout checker.
 - `scripts/pidgen/isa.py`: the ISA-5.1 tag parser.
 - `scripts/pidgen/dexpi/`: the DEXPI 2.0.1 writer and validator.

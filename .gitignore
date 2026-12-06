@@ -10,6 +10,8 @@ venv/
 /zoom.png
 /out.svg
 /output/
+# Close-ups cut by `pidgen build` for the visual review: regenerated every build
+skills/pid-generator/examples/*/out/review/
 
 # Local dev only — a junction pointing at skills/pid-generator so Claude Code
 # loads the in-progress skill from this folder instead of the installed plugin.
