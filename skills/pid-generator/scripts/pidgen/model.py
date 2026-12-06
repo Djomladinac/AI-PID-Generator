@@ -1,0 +1,237 @@
+"""The P&ID model: the single source of truth for drawings, lists and DEXPI.
+
+A model describes the plant's topology and data. It holds no coordinates
+beyond each equipment item's sheet and grid slot. Claude writes it as JSON. The
+sheets, the lists and the DEXPI file are all generated from it, and
+``check_model`` checks it against the engineering practices in
+``references/practices/``.
+
+Units: sizes in inches, pressures in barg, temperatures in degrees C.
+
+Topology
+--------
+A **line** is one line number. It runs from ``from`` to ``to`` in the direction
+of flow and carries an ordered list of **items**. In-line items, such as valves,
+reducers, the control valve, strainers and tees, sit in the flow path in order.
+These are *side* items, placed by position but off the flow path:
+
+- items with role ``bleed``, ``drain``, ``vent``, ``test`` or ``root``
+- instrument ``tap`` and ``thermowell`` items
+
+Line endpoints:
+
+=================  ===========================================================
+``"V-101:N2"``      nozzle ``N2`` of equipment ``V-101``
+``"tee:T3"``        the tee item with id ``T3`` on another line (a branch)
+``"bl:..."``        battery limit, with the far end described
+``"utility:LPS"``   a utility header
+``"open:..."``      an open end: atmosphere, a drain hub, a funnel
+=================  ===========================================================
+
+A **bypass** is its own small line from one tee to another on the same line.
+Items mounted straight on a nozzle, such as a drain valve and its cap or a
+level gauge tap, go in ``Nozzle.items``.
+
+Judgment is recorded, not implied: any item, line or equipment can carry a
+``basis`` list. A basis naming a practice rule ID tells ``check_model`` the
+departure from that rule is deliberate, and it appears in the assumptions
+register.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from typing import Literal, Optional
+
+from pydantic import BaseModel, ConfigDict, Field
+
+SCHEMA_VERSION = "0.1"
+
+
+class _M(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+
+
+Hazard = Literal["flammable", "toxic", "corrosive", "hot", "cryogenic", "asphyxiant", "high-pressure"]
+Phase = Literal["liquid", "gas", "vapor", "two-phase", "slurry", "steam", "condensate"]
+
+ItemKind = Literal[
+    "valve", "check_valve", "control_valve", "psv", "rupture_disc", "reducer", "spec_break",
+    "strainer", "steam_trap", "blind", "tap", "thermowell", "flow_element", "sight_glass",
+    "restriction_orifice", "tee", "cap", "plug", "hose_connection", "flame_arrester",
+    "expansion_joint", "other",
+]
+Role = Literal["block", "bypass", "throttle", "bleed", "drain", "vent", "test", "root"]
+Position = Literal["NO", "NC", "LO", "LC", "CSO", "CSC"]
+Fail = Literal["FO", "FC", "FL", "FI"]
+End = Literal["plug", "cap", "blind", "closed", "open", "hub"]
+Location = Literal["field", "panel", "aux-panel", "dcs", "plc", "sis"]
+EquipmentKind = Literal[
+    "vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
+    "air-cooler", "pump-centrifugal", "pump-pd", "compressor", "blower", "filter", "heater",
+    "agitator", "package", "other",
+]
+
+#: Roles whose items hang off the line instead of sitting in the flow path.
+SIDE_ROLES = frozenset({"bleed", "drain", "vent", "test", "root"})
+#: Kinds that are always off the flow path.
+SIDE_KINDS = frozenset({"tap", "thermowell"})
+#: Equipment that contains pressure and so needs a relief path, vents and drains.
+VESSEL_KINDS = frozenset({"vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser"})
+PUMP_KINDS = frozenset({"pump-centrifugal", "pump-pd"})
+
+
+class Basis(_M):
+    """Why a judgment was made, or why a practice rule does not apply here."""
+
+    rule: Optional[str] = Field(None, description="Practice rule ID this decision departs from or relies on, e.g. CV-02")
+    reason: str
+
+
+class Fluid(_M):
+    id: str
+    name: str
+    phase: Phase
+    hazards: list[Hazard] = []
+    utility: bool = False
+
+
+class Item(_M):
+    kind: ItemKind
+    id: Optional[str] = Field(None, description="Needed for tees, which other lines connect to")
+    tag: Optional[str] = Field(None, description="ISA tag for instrumented items: FV-101, PSV-101, FE-201, RO-101")
+    type: Optional[str] = Field(
+        None,
+        description="Valve body (gate, globe, ball, butterfly, plug, diaphragm, needle, knife-gate, angle, "
+                    "three-way, arc); reducer (concentric, eccentric); strainer (temporary, y, basket); "
+                    "blind (spectacle, spade, spacer, blind-flange); trap (ft, ib, td, thermostatic)")
+    role: Optional[Role] = None
+    size: Optional[float] = Field(None, description="Inches. For a reducer: the size after it, in flow direction")
+    spec: Optional[str] = Field(None, description="For a spec_break: the piping class after the break")
+    position: Optional[Position] = None
+    fail: Optional[Fail] = None
+    sis: bool = False
+    root: Optional[str] = Field(None, description="For a tap: the root valve body, e.g. gate, ball, needle")
+    integral_strainer: bool = False
+    end: Optional[End] = Field(None, description="For vents, drains and bleeds: how the open end is closed off")
+    set_pressure_barg: Optional[float] = None
+    note: Optional[str] = None
+    basis: list[Basis] = []
+
+    @property
+    def in_path(self) -> bool:
+        return self.kind not in SIDE_KINDS and self.role not in SIDE_ROLES
+
+
+class Nozzle(_M):
+    id: str
+    service: Optional[str] = Field(None, description="inlet, outlet, suction, discharge, vent, drain, relief, instrument, manway ...")
+    size: Optional[float] = None
+    fluid: Optional[str] = Field(None, description="Fluid on this nozzle's side (coil, jacket, tube side) when it is not the main contents")
+    items: list[Item] = []
+
+
+class Equipment(_M):
+    tag: str
+    kind: EquipmentKind
+    name: str
+    symbol: Optional[str] = Field(None, description="Symbol library id; defaults by kind")
+    contents: Optional[str] = Field(None, description="Fluid id of the main contents")
+    design_p_barg: Optional[float] = None
+    design_t_c: Optional[float] = None
+    material: Optional[str] = None
+    size: Optional[str] = Field(None, description="Free text: '2.4 m ID x 4.0 m T/T', '25 m3/h @ 45 m'")
+    driver: Optional[str] = Field(None, description="e.g. 'motor 15 kW'")
+    nozzles: list[Nozzle] = []
+    relief: Optional[str] = Field(None, description="'PSV-101', 'via V-102' or 'none: <reason>'")
+    min_flow_risk: bool = Field(False, description="Pumps: can the process throttle it below minimum flow?")
+    sheet: Optional[str] = None
+    slot: Optional[str] = Field(None, description="Coarse grid slot on its sheet, e.g. C3")
+    notes: list[str] = []
+    basis: list[Basis] = []
+
+    def nozzle(self, nid: str) -> Optional[Nozzle]:
+        return next((n for n in self.nozzles if n.id == nid), None)
+
+
+class Line(_M):
+    seq: str = Field(description="Sequence number; unique in the set")
+    size: float
+    service: str
+    spec: str
+    insulation: Optional[str] = None
+    fluid: str
+    from_: str = Field(alias="from")
+    to: str
+    items: list[Item] = []
+    sheet: Optional[str] = None
+    notes: list[str] = []
+    basis: list[Basis] = []
+
+
+class Instrument(_M):
+    tag: str
+    location: Location = "dcs"
+    sis: bool = False
+    service: Optional[str] = None
+    alarms: list[str] = Field([], description="e.g. ['H', 'HH', 'L']")
+    note: Optional[str] = None
+    basis: list[Basis] = []
+
+
+class Loop(_M):
+    id: str
+    kind: Literal["simple", "cascade", "ratio", "split-range", "selector", "feedforward", "on-off"] = "simple"
+    measurement: str
+    controller: str
+    final: list[str] = Field(description="Tags of final elements: control valves, VFDs, dampers")
+    master: Optional[str] = Field(None, description="Loop id whose output is this loop's setpoint")
+    note: Optional[str] = None
+    basis: list[Basis] = []
+
+
+class Interlock(_M):
+    id: str
+    causes: list[str]
+    effects: list[str]
+    sis: bool = False
+    note: Optional[str] = None
+
+
+class Sheet(_M):
+    number: str = Field(description="Drawing number, e.g. P&ID-101")
+    title: str
+
+
+class PidModel(_M):
+    schema_version: Literal["0.1"] = SCHEMA_VERSION
+    project: str
+    title: str
+    profile: str = "isa-ansi-d"
+    fluids: list[Fluid] = []
+    equipment: list[Equipment] = []
+    lines: list[Line] = []
+    instruments: list[Instrument] = []
+    loops: list[Loop] = []
+    interlocks: list[Interlock] = []
+    sheets: list[Sheet] = []
+    notes: list[str] = []
+    holds: list[str] = []
+
+
+def load(path) -> PidModel:
+    with open(path, encoding="utf-8") as f:
+        return PidModel.model_validate(json.load(f))
+
+
+def schema() -> dict:
+    return PidModel.model_json_schema(by_alias=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--schema"]:
+        print(json.dumps(schema(), indent=2))
+    else:
+        print("usage: python -m pidgen.model --schema", file=sys.stderr)
+        sys.exit(2)

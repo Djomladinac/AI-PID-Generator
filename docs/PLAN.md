@@ -175,6 +175,25 @@ This list is also the skill's elaboration checklist (`references/pid-content-che
   - the flow direction is consistent (TO on one side, FROM on the other)
   - the zone is correct after layout
 
+## Engineering practices: judgment the skill can show and defend
+
+A P&ID is right only if every component is there for a sound engineering reason. The content checklist above says *what* a P&ID can show. The practices rulebook says *when* and *why*: when DBB is needed, which valve body suits which duty, where steam traps go, when a control valve gets a bypass. It has three layers:
+
+1. **Practice documents** (`references/practices/*.md`), one per topic. Each rule has:
+   - a stable ID (`CV-02`)
+   - the rule
+   - the first-principles reason
+   - when it applies
+   - exceptions
+   - whether code checks it (`auto`) or a person does (`review`)
+   - the governing standard, cited by number
+
+   Claude reads them before designing. The engineer reviews and corrects them, which is how plant experience gets into the skill.
+2. **Automated checks** (`pidgen/rules/checks.py`), one per `auto` rule, reporting under the rule's ID. `tests/test_practices.py` fails if the documents and the code disagree. `tests/test_check_model.py` seeds one design error per rule and confirms the check catches it.
+3. **A recorded basis for every judgment call.** Any item, line or equipment can carry `basis: [{rule, reason}]`. A basis naming a rule silences that rule for that item, and every basis appears in the assumptions register (`check_model --basis`).
+
+Company-specific choices are profile `policy` settings, not rules. Examples are the default control valve station, the bypass size limit and the DBB triggers.
+
 ## Architecture
 
 ### Repo layout (`1. TOP PROJECTS/P&ID Generator/`)
@@ -185,7 +204,7 @@ pyproject.toml  CHANGELOG.md  README.md  LICENSE (MIT)  .gitignore  .gitattribut
 skills/pid-generator/
   SKILL.md
   assets/symbols/ … (PFD library copied + extended; same file contract; manifest.json)
-  assets/profiles/isa-ansi-d.yaml      # tag/line-number formats, sheet size, title-block fields, defaults
+  assets/profiles/isa-ansi-d.json      # line-number format, codes, piping classes, sheet, design policy
   assets/templates/                    # reusable sub-assemblies (see below)
   references/  pid-content-checklist.md  isa-5.1-letters.md  layout-rules.md
                multi-sheet-rules.md  symbol-index.md  dexpi/2.0.1/{Core,Plant,Builtin}.xml + XSD
@@ -344,7 +363,7 @@ If a machine can read the drawing back into the same topology, the drawing is un
    - Create the repo and copy `symbols.py`, the symbol library, the `pid_lib` routing and renderer, and `check_layout.py` from PFD local `main`.
    - Add pyproject, tests, CI, and a CHANGELOG at 0.1.0.
    - Port `isa.py` and the DEXPI stack from pid-to-kg.
-2. **Model and checks.** Build `model.py`, `profile.py` (ISA, ANSI D), `check_model.py` and the unit tests.
+2. **Model, practices and checks.** Build `model.py` (pydantic, JSON), `profile.py` (ISA, ANSI D, as JSON), the practices rulebook, `rules/` and `check_model.py` with seeded-error tests, and an example model (TK-101).
 3. **Symbols, Tier 1.** Draw the Tier 1 symbols, then update the contact sheet and the anchor checks.
 4. **Single-sheet drawing.**
    - Build the furniture (border zones, title block, revision table, notes, header strip), inline layout and line-number labels.
