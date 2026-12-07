@@ -406,6 +406,7 @@ If a machine can read the drawing back into the same topology, the drawing is un
    - Build `from_pfd.py` and the round-trip test against pid-to-kg.
    - Tier 2 symbols.
    - Write the README in house style with the github-repo skill.
+   - *Done, except the README and a blind round trip.* `from_pfd` reads all three PFD-generator examples; the C-201 round trip through pid-to-kg scores 1.00 on tags and flow, 12/12 placement, 6/6 loops (`examples/c201/roundtrip/`); 32 Tier 2 symbols drawn and wired into the model and DEXPI.
 9. **PFD-side follow-ups.** These are separate changes in the PFD repo:
    - Push its local `main`.
    - Narrow the PFD SKILL.md description so it no longer triggers on "P&ID".

@@ -47,6 +47,10 @@ Reach them through `d.bubble(...)` rather than by id.
 | `level-displacer` | level or interface in an external cage |
 | `level-radar` | non-contacting level on a top nozzle |
 | `diaphragm-seal` | keeps corrosive, plugging or sanitary fluid out of a transmitter |
+| `flowmeter-venturi` | DP flow with low permanent loss; large lines, dirty water; straight run upstream |
+| `flowmeter-ultrasonic` | no pressure drop; clamp-on needs no process connection. Bubbles and solids upset it |
+| `flowmeter-turbine` | clean, low-viscosity liquids, custody transfer; strainer upstream |
+| `flowmeter-thermal` | mass flow of a clean gas of known composition |
 
 ## Valve bodies (`valves/bodies/`)
 
@@ -106,6 +110,17 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `pump-positive-displacement` | fixed volume per revolution, so it needs a relief path back to suction. Never draw a throttling valve on its discharge — control on speed or recycle |
 | `compressor-centrifugal` | tapered casing with the driver on the wide end; suction top near the wide end, discharge bottom near the narrow one. Needs an anti-surge recycle through a cooler and a suction knockout drum, or the scheme is incomplete |
 | `blower-fan` | low pressure rise, high volume: combustion air, ventilation, conveying |
+| `pump-vertical-inline` | centrifugal, motor on top, suction and discharge on one axis. Kind `pump-centrifugal` with `symbol` set |
+| `pump-submersible` | runs under the liquid in a sump or tank: no suction line, discharge riser with check and block |
+| `pump-diaphragm` | air-operated double diaphragm; dead-heads at the air pressure. Kind `pump-pd` |
+| `pump-gear` | rotary PD, viscous clean liquids; relief path required. Kind `pump-pd` |
+| `pump-screw` | progressing cavity, slurries and viscous liquids; dry-run protection. Kind `pump-pd` |
+| `pump-metering` | dosing; relief valve, calibration column and back-pressure valve. Kind `pump-pd` |
+| `vacuum-pump` | liquid ring; seal liquid supply, discharge separator, knock-out on the suction |
+| `compressor-reciprocating` | relief on every stage, suction knock-out, pulsation bottles. Kind `compressor` |
+| `compressor-screw` | relief and a discharge check against reverse rotation. Kind `compressor` |
+| `driver-motor` | only when the motor needs its own tag or controls (VFD, heater); otherwise part of the machine |
+| `driver-steam-turbine` | trip-and-throttle valve, governor, sentinel relief and casing drains |
 
 ## Heat transfer (`equipment/`)
 
@@ -116,6 +131,9 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `air-cooler` | no cooling water; duty falls away on a hot day, so state the design ambient |
 | `reboiler-kettle` | weir keeps the bundle submerged. An inlet or level below the top of the tubes is a dry bundle |
 | `fired-heater` | process coil in an open flame. Low flow is the hazard — it needs a trip per pass, not just an alarm |
+| `exchanger-double-pipe` | small duties, high pressure; true counter-current |
+| `exchanger-hairpin` | double-pipe bent into a U, both ends of each fluid at one end |
+| `cooling-tower` | basin needs makeup on level, blowdown and treatment; fan vibration trip |
 
 ## Vessels, tanks and columns (`equipment/`)
 
@@ -128,6 +146,11 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `column-trayed` | tray count is symbolic; state the real count in a note |
 | `column-packed` | lower pressure drop, the vacuum column choice. A bed drawn without a distributor is the commonest error on it |
 | `reactor-jacketed` | the jacket is a second pressure envelope with its own relief requirement |
+| `drum-knockout-boot` | gas knock-out with a boot for water; interface level and drain on the boot. Kind `drum` with `symbol` set |
+| `tank-dome-roof` | low-pressure storage; breather, emergency vent, flame arrester where flammable |
+| `tank-floating-roof` | volatile liquids; roof drain and roof-landing low level alarm |
+| `sphere` | liquefied gas under pressure; fire-case relief, fire-safe ESD valve on the outlet, deluge |
+| `scrubber` | gas washing; low circulation flow is the usual trip |
 
 ## Separation, solids and disposal (`equipment/`)
 
@@ -139,6 +162,11 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `clarifier` | gravity settling with a rake. Three streams — feed, clarified overflow, sludge underflow. Show where the sludge goes |
 | `ejector` | steam jet vacuum. Motive, suction and a combined discharge; label the motive pressure, since the ejector is sized on it. Draw each stage of a multi-stage set |
 | `flare-elevated` | elevated flare stack with smokeless steam and a pilot. All three connections are load-bearing: no pilot and it goes out, no steam and it smokes. The flare header must never be blocked in — no isolation valve on it, ever. Knockout drum and liquid seal are separate items upstream |
+| `silo` | solids storage; vent filter, relief for pneumatic filling, explosion venting for combustible dust |
+| `bin` | short hold-up above a feeder; high and low level switches |
+| `conveyor-belt` | zero-speed switch, pull-cord stop, belt scale where flow is measured |
+| `bag-filter` | DP across the bags, rotary valve under the hopper, explosion venting |
+| `dryer-rotary` | gas temperatures in and out, exhaust cyclone or filter, oxygen or inerting when flammable |
 
 ## Fittings (`fittings/`)
 
@@ -167,6 +195,10 @@ centres them correctly.
 | `expansion-joint` | bellows for thermal growth or vibration |
 | `flexible-hose` | permanent flexible connection |
 | `sample-point` | sampling nozzle; valving drawn on the stub |
+| `static-mixer` | blends two streams with no moving parts; item kind `static_mixer` |
+| `desuperheater` | water spray into steam; straight run before the TE and a drain pot; item kind `desuperheater` |
+| `silencer` | open end of a vent or relief to atmosphere; item kind `silencer` |
+| `rotary-valve` | airlock feeder under bins, silos and filters; zero-speed switch; item kind `rotary_valve` |
 
 ## Sheet (`sheet/`)
 
@@ -193,12 +225,4 @@ it is a service and belongs in the tag.
 
 ## Not yet drawn
 
-Tier 2 (see `docs/PLAN.md`): vertical, submersible, diaphragm, gear, screw and
-metering pumps; reciprocating and screw compressors; vacuum pump; steam turbine;
-standalone motor; double-pipe and hairpin exchangers; cooling tower; knock-out
-drum with boot; dome-roof and floating-roof tanks; sphere; silo, bin, rotary
-valve, conveyor, bag filter and dryer; scrubber; static mixer; desuperheater;
-silencer; venturi, ultrasonic, turbine and thermal mass flowmeters; agitator as
-a standalone symbol; and the remaining vessel internals.
-If a drawing needs one of these, use the nearest symbol and say in the response
-that it stands in — do not hand-draw a replacement.
+Everything in the plan's Tier 1 and Tier 2 is drawn (126 symbols). Add a symbol only when its geometry differs from one here (see above).
