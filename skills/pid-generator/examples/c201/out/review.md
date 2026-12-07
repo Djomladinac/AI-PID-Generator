@@ -1,6 +1,6 @@
 # Review: C-201 Depropanizer
 
-Model: `examples/c201/model.json`
+Model: `c201/model.json`
 
 ## 1. Engineering practices (check_model)
 

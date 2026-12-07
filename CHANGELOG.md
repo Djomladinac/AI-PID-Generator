@@ -4,6 +4,19 @@
 
 P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
+- Nothing may overlap, and the build now enforces it. The layout check catches a line through a valve,
+  cap or branch of another line; a branch stub across another line; a line through the wall of equipment;
+  a nozzle flange inside the vessel; and text within 3 units of a line. An overlap is never turned into a
+  hold: the set is not delivered until every sheet is clean and the visual overlap sweep passes.
+- The builder points a vent, bleed or instrument branch away from another line when the other side is
+  clear (never a drain upwards); `layout.branch` overrules it for one item.
+- Nozzles on curved heads and ends sit on the drawn curve, read from the symbol's outline, with their
+  flanges outside the vessel. Before, they started on the straight-shell line inside the head.
+- Item tags move to the other side of their line when the usual side is too close to another line, and
+  instrument signals are routed around valve tags.
+- Fixed in the examples: the C-201 bridle vent on the LPG feed line, the C-201 head nozzles N1, N5 and N6,
+  the V-202 level nozzles, the nozzle labels N1 and N6, the XV-103 tag on its trip signal, and the
+  RO-203 tag against the 2090B bypass.
 - Symbol library: the 52 CC0 symbols from the PFD generator (local `main`, 79ae93a), with the same file contract, so new symbols can flow back.
 - Drawing engine: `pidgen.draw` (the PFD generator's `pid_lib.py`), `pidgen.symbols`, `pidgen.check_layout` and `pidgen.contact_sheet`, now importable as one package.
 - ISA-5.1 tag parser `pidgen.isa`, ported from pid-to-kg with its letter tables inlined.

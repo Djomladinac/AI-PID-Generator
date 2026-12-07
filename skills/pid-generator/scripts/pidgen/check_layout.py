@@ -37,6 +37,8 @@ TOL = 3.0
 # Text is the exception: a label grazing a line by a unit or two still reads as
 # struck through, so it gets almost no tolerance.
 TEXT_TOL = 0.5
+#: Text must keep this much white space from any line: touching reads as overlapping.
+LINE_CLEAR = 3.0
 # A symbol fitted into a box far off its own proportions leaves visible slack.
 SLACK_WARN = 0.28
 # How close a crossing must be to a jump arc to count as jumped.
@@ -184,17 +186,87 @@ def _seg_boxes(pts, halfwidth):
     return out
 
 
+OWNER_ATTRS = ("data-line", "data-port", "data-equipment", "data-equipment-item", "data-instrument",
+               "data-connector", "data-boundary", "data-interlock", "data-loop", "data-furniture")
+
+
+def _owner(el):
+    """What a group belongs to, as 'line:2070', 'port:C-201:N1', ... - None if it does not say."""
+    for a in OWNER_ATTRS:
+        v = el.get(a)
+        if v is not None:
+            return f"{a[5:]}:{v}"
+    return None
+
+
+def _through(pts, box):
+    """True when an orthogonal polyline passes through the inside of box (x0, y0, x1, y1)."""
+    bx0, by0, bx1, by1 = box
+    for a, b in zip(pts, pts[1:]):
+        if abs(a[1] - b[1]) < 1 and by0 < a[1] < by1 and min(a[0], b[0]) < bx1 and max(a[0], b[0]) > bx0:
+            return True
+        if abs(a[0] - b[0]) < 1 and bx0 < a[0] < bx1 and min(a[1], b[1]) < by1 and max(a[1], b[1]) > by0:
+            return True
+    return False
+
+
+def _seg_x(a, b, c, d):
+    """Intersection point of segments ab and cd (any direction), or None."""
+    r = (b[0] - a[0], b[1] - a[1])
+    q = (d[0] - c[0], d[1] - c[1])
+    den = r[0] * q[1] - r[1] * q[0]
+    if abs(den) < 1e-9:
+        return None
+    t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den
+    u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den
+    if 0 <= t <= 1 and 0 <= u <= 1:
+        return (a[0] + t * r[0], a[1] + t * r[1])
+    return None
+
+
+def _wall_cross(pts, polys, tol=1.5):
+    """A point where the polyline properly crosses the outline (not at one of its own ends), or None."""
+    for a, b in zip(pts, pts[1:]):
+        for poly in polys:
+            for c, d in zip(poly, poly[1:]):
+                x = _seg_x(a, b, c, d)
+                if not x:
+                    continue
+                if min(abs(x[0] - e[0]) + abs(x[1] - e[1]) for e in (pts[0], pts[-1])) <= tol:
+                    continue
+                return x
+    return None
+
+
+def _inside(pt, polys):
+    """Ray casting over the closed outlines."""
+    x, y = pt
+    for poly in polys:
+        if len(poly) < 4 or abs(poly[0][0] - poly[-1][0]) > 0.01 or abs(poly[0][1] - poly[-1][1]) > 0.01:
+            continue
+        inside = False
+        for (x1, y1), (x2, y2) in zip(poly, poly[1:]):
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                inside = not inside
+        if inside:
+            return True
+    return False
+
+
 def collect(svg_path):
     """(symbols, texts, pipes, sheet) found on the sheet, in sheet coordinates."""
     root = ET.parse(svg_path).getroot()
     vb = root.get("viewBox", "0 0 1400 940").replace(",", " ").split()
     sheet = (_num(vb[0]), _num(vb[1]), _num(vb[2]), _num(vb[3]))
 
-    placed, texts, pipes, thin = [], [], [], []
+    placed, texts, pipes, thin, ports = [], [], [], [], []
 
-    def walk(node, chain):
+    def walk(node, chain, owner=None):
         for child in node:
             tag = child.tag.replace(f"{{{SVG_NS}}}", "")
+            own = _owner(child) or owner
+            if child.get("data-port") and child.get("data-at"):
+                ports.append((child.get("data-port"), tuple(_num(v) for v in child.get("data-at").split(","))))
             t = child.get("transform")
             sid = child.get("data-symbol")
             full = sid
@@ -221,6 +293,7 @@ def collect(svg_path):
                         "ar": w / h,
                         "scale": _scale_of(m),
                         "fit_box": tuple(_num(v) for v in fb.split(",")) if fb else None,
+                        "owner": own,
                     })
                 # do not descend into a placed symbol - its children are its own
                 continue
@@ -257,7 +330,7 @@ def collect(svg_path):
                 p1 = _apply(m, _num(child.get("x2")), _num(child.get("y2")))
                 thin.append({"pts": [p0, p1],
                              "w": _num(child.get("stroke-width"), 1.2) * _scale_of(m),
-                             "signal": False})
+                             "signal": False, "owner": own})
                 continue
             if tag == "path" and child.get("stroke") not in (None, "none"):
                 m = _chain(chain + [t])
@@ -273,12 +346,19 @@ def collect(svg_path):
                         "arrow": bool(child.get("marker-end")),
                         "stroke": child.get("stroke"),
                         "w": _num(child.get("stroke-width"), 2.4) * _scale_of(m),
+                        "owner": own,
                     })
                 continue
-            walk(child, chain + [t])
+            walk(child, chain + [t], own)
 
     walk(root, [])
+    collect.ports = ports
     return placed, texts, pipes, thin, sheet
+
+
+def _who(owner):
+    kind, _, v = (owner or "?:?").partition(":")
+    return {"line": f"line {v}", "port": f"nozzle {v}", "equipment": v, "equipment-item": v}.get(kind, f"{kind} {v}")
 
 
 def check(svg_path, border=20.0, quiet=False):
@@ -349,8 +429,8 @@ def find(svg_path, border=20.0):
             continue
         for pipe in pipes + thin:
             hit = False
-            for seg in _seg_boxes(pipe["pts"], pipe["w"] / 2.0 + 1.0):
-                if _overlap(t["box"], seg, TEXT_TOL):
+            for seg in _seg_boxes(pipe["pts"], pipe["w"] / 2.0 + LINE_CLEAR):
+                if _overlap(t["box"], seg, 0.0):
                     hit = True
                     break
             if hit:
@@ -446,6 +526,68 @@ def find(svg_path, border=20.0):
                     findings.append(f"line runs through {p['id']} at ({(bx0 + bx1) / 2:.0f},{(by0 + by1) / 2:.0f}) - "
                                     f"move the balloon off the line")
                     break
+
+    # 6d. a line through, or touching, something that is not on it: a valve, fitting or cap
+    #     that belongs to another line, a nozzle item, or equipment the line does not
+    #     connect to. It then reads as part of the wrong line, and in the field it is a
+    #     clash. Never acceptable, whatever the cause (a vent stub drawn up into the line
+    #     above, a drain dropped onto the line below).
+    for pipe in pipes:
+        if pipe.get("signal") or pipe.get("internal") or not pipe.get("owner"):
+            continue
+        ends = (pipe["pts"][0], pipe["pts"][-1])
+        for p in placed:
+            if p["owner"] == pipe["owner"] or p["id"].startswith("instruments/bubble")                     or (p["owner"] or "").startswith(("furniture:", "connector:", "boundary:")):
+                continue
+            bx0, by0, bx1, by1 = p["box"]
+            if any(bx0 - 8 <= e[0] <= bx1 + 8 and by0 - 8 <= e[1] <= by1 + 8 for e in ends):
+                continue   # the line connects here
+            b = p["body"]
+            if _through(pipe["pts"], (b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2)):
+                findings.append(
+                    f"{_who(pipe['owner'])} runs through {p['id']} of {_who(p['owner'])} at "
+                    f"({(b[0] + b[2]) / 2:.0f},{(b[1] + b[3]) / 2:.0f}) - move the branch or the line so "
+                    f"nothing sits on a line it is not part of")
+    for st in thin:
+        if not (st.get("owner") or "").startswith("line:"):
+            continue
+        for pipe in pipes:
+            if pipe.get("signal") or pipe.get("internal") or pipe.get("owner") in (None, st["owner"]):
+                continue
+            (x0, y0), (x1, y1) = st["pts"]
+            box = (min(x0, x1) - 1.5, min(y0, y1) - 1.5, max(x0, x1) + 1.5, max(y0, y1) + 1.5)
+            if _through(pipe["pts"], box):
+                findings.append(
+                    f"a branch of {_who(st['owner'])} crosses or touches {_who(pipe['owner'])} at "
+                    f"({(x0 + x1) / 2:.0f},{(y0 + y1) / 2:.0f}) - point the branch the other way or move it")
+                break
+
+    # 6e. through the wall of equipment. A line or a branch stub that crosses a vessel's
+    #     outline, rather than ending on a nozzle outside it, is drawn inside the
+    #     vessel; so is a nozzle whose flange is inside the outline (a nozzle placed on
+    #     the straight-shell line under a curved head).
+    walls = []
+    for p in placed:
+        if not (p["owner"] or "").startswith("equipment:"):
+            continue
+        try:
+            polys = symbols.outline(p["id"])
+        except Exception:
+            continue
+        x0, y0, k = p["box"][0], p["box"][1], p["scale"]
+        walls.append((p, [[(x0 + x * k, y0 + y * k) for x, y in pts] for pts in polys]))
+    for p, polys in walls:
+        name = p["owner"].split(":", 1)[1]
+        for item in [x for x in pipes if not x.get("internal")] + thin:
+            hit = _wall_cross(item["pts"], polys)
+            if hit:
+                findings.append(f"{_who(item.get('owner')) if item.get('owner') else 'a line'} crosses the wall of "
+                                f"{name} at ({hit[0]:.0f},{hit[1]:.0f}) - a line meets equipment only at a nozzle "
+                                f"outside it")
+        for port, at in getattr(collect, "ports", []):
+            if port.split(":", 1)[0] == name and _inside(at, polys):
+                findings.append(f"nozzle {port} ends inside {name} at ({at[0]:.0f},{at[1]:.0f}) - its flange "
+                                f"must be outside the wall")
 
     # 6b. a line that runs past its own endpoint and doubles back onto it.
     #     Always means the line approached from the side the connection does not

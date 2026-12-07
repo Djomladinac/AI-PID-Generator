@@ -115,6 +115,10 @@ class LineLayout(_M):
     via: list[tuple[Optional[float], Optional[float]]] = Field(
         [], description="Waypoints; null keeps the current x or y (a band or a corridor)")
     pin: dict[str, float] = Field({}, description="Item id or tag -> distance along the line from its start")
+    branch: dict[str, Direction] = Field(
+        {}, description="Item id or tag -> the way its small branch points (a vent, drain, bleed or instrument "
+                        "tap). Only needed to overrule the builder, which already turns a branch away from "
+                        "another line; the direction must be square to the run")
     flip: Union[bool, Literal["horizontal", "vertical"]] = Field(
         False, description="Put actuators and side items on the other side of the run (default: above a "
                            "horizontal run, left of a vertical one); 'vertical' or 'horizontal' flips only those runs")

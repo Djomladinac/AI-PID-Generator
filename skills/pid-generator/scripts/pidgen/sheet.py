@@ -215,6 +215,7 @@ class SheetBuilder:
         self.eq_box: dict[str, tuple] = {}
         self.tees: dict[str, tuple] = {}                           # id -> (point, f, n)
         self.balloons: dict[str, dict] = {}                        # tag -> ports
+        self.label_boxes: list[tuple] = []                         # item tags and notes, for signal routing
         self.item_ports: dict[str, dict] = {}                      # item tag -> ports (CV signal etc.)
         self.legs: dict[str, list] = {}                            # line seq -> [points]
         self.placed: dict[str, list[Placed]] = {}
@@ -306,35 +307,60 @@ class SheetBuilder:
             side = nz.side or DEFAULT_NOZZLE_SIDE.get((nz.service or "").lower(), "right")
             by_side.setdefault(side, []).append(nz)
         sx0, sy0, sx1, sy1 = shell
-        scale = (box[2] - box[0]) / symbols.size(sid)[0] if sid else 1.0
-        head = 15.0 * scale if sid == "equipment/vessel-vertical" else 0.0
-        cx, rx = (sx0 + sx1) / 2, (sx1 - sx0) / 2
+        # The real outer wall, so a nozzle on a curved head starts on the curve and its flange
+        # sits outside the vessel. All nozzles on one face end on one line, clear of the wall.
+        polys = []
+        if sid:
+            at, k = symbols.fit(sid, box)
+            polys = [[(at[0] + x * k, at[1] + y * k) for x, y in pts] for pts in symbols.outline(sid)]
+        allpts = [q for pts in polys for q in pts]
+        ox0 = min((q[0] for q in allpts), default=sx0)
+        oy0 = min((q[1] for q in allpts), default=sy0)
+        ox1 = max((q[0] for q in allpts), default=sx1)
+        oy1 = max((q[1] for q in allpts), default=sy1)
+        midx, midy = (sx0 + sx1) / 2, (sy0 + sy1) / 2
         for side, nzs in by_side.items():
             free = [n for n in nzs if n.pos is None]
             for nz in nzs:
                 pos = nz.pos if nz.pos is not None else (free.index(nz) + 1) / (len(free) + 1)
                 if side in ("up", "down"):
                     x = sx0 + (sx1 - sx0) * (0.12 + 0.76 * pos)
-                    bulge = head * math.sqrt(max(0.0, 1 - ((x - cx) / rx) ** 2)) if head else 0.0
-                    surf = (x, sy0 - bulge) if side == "up" else (x, sy1 + bulge)
-                    end = (x, sy0 - head - NOZZLE_STUB) if side == "up" else (x, sy1 + head + NOZZLE_STUB)
+                    ys = symbols.outline_crossings(polys, "x", x)
+                    if side == "up":
+                        top = min((y for y in ys if y <= midy), default=sy0)
+                        surf, end = (x, top), (x, min(oy0, top) - NOZZLE_STUB)
+                    else:
+                        bot = max((y for y in ys if y >= midy), default=sy1)
+                        surf, end = (x, bot), (x, max(oy1, bot) + NOZZLE_STUB)
                 else:
                     y = sy0 + (sy1 - sy0) * (0.08 + 0.84 * pos)
-                    surf = (sx0, y) if side == "left" else (sx1, y)
-                    end = (sx0 - NOZZLE_STUB, y) if side == "left" else (sx1 + NOZZLE_STUB, y)
+                    xs = symbols.outline_crossings(polys, "y", y)
+                    if side == "left":
+                        lft = min((x for x in xs if x <= midx), default=sx0)
+                        surf, end = (lft, y), (min(ox0, lft) - NOZZLE_STUB, y)
+                    else:
+                        rgt = max((x for x in xs if x >= midx), default=sx1)
+                        surf, end = (rgt, y), (max(ox1, rgt) + NOZZLE_STUB, y)
                 self._nozzle(e.tag, nz.id, surf, end, side)
 
     def _nozzle(self, tag, nid, surf, end, side):
         n = VEC[side]
         t = (-n[1], n[0])
+        # The label sits beside the stub, clear of it and of the shell. On a head the shell curves away
+        # under the label, so it goes by the outer end of the stub, not halfway along it.
+        if side == "up":
+            lx, ly, anchor = end[0] + 9, end[1] + 13, "start"
+        elif side == "down":
+            lx, ly, anchor = end[0] + 9, end[1] - 7, "start"
+        else:
+            lx, ly, anchor = (surf[0] + end[0]) / 2, (surf[1] + end[1]) / 2 + (20 if t[1] > 0 else -18), "middle"
         self.d.add(
             f'<g data-port="{esc(tag)}:{esc(nid)}" data-at="{end[0]:.1f},{end[1]:.1f}">'
             f'<line x1="{surf[0]:.1f}" y1="{surf[1]:.1f}" x2="{end[0]:.1f}" y2="{end[1]:.1f}" stroke="{EQ}" stroke-width="1.6"/>'
             f'<line x1="{end[0] - t[0] * 7:.1f}" y1="{end[1] - t[1] * 7:.1f}" x2="{end[0] + t[0] * 7:.1f}" '
             f'y2="{end[1] + t[1] * 7:.1f}" stroke="{EQ}" stroke-width="2.4"/>'
-            f'<text x="{(surf[0] + end[0]) / 2 + t[0] * 14 + (8 if side in ("up", "down") else 0):.1f}" '
-            f'y="{(surf[1] + end[1]) / 2 + t[1] * 14 + (4 if side in ("up", "down") else -4):.1f}" font-size="11" '
-            f'fill="{SUB}" text-anchor="{"start" if side in ("up", "down") else "middle"}" data-inside="1">{esc(nid)}</text></g>')
+            f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="11" fill="{SUB}" text-anchor="{anchor}" '
+            f'data-nozzle-label="1">{esc(nid)}</text></g>')
         self.ports[(tag, nid)] = symbols.Port(end[0], end[1], side, nid)
 
     # ------------------------------------------------------------ line layout
@@ -878,8 +904,25 @@ class SheetBuilder:
             x = P[0] + n[0] * (reach - 6)
             y, anchor, step = P[1] + 44, ("start" if n[0] > 0 else "end"), 15
         for k, t in enumerate(lines):
+            self.label_boxes.append(self._text_box(x, y + k * step, t, 13 if k == 0 else 11, anchor, k == 0))
             self.d.add(f'<text x="{x:.1f}" y="{y + k * step:.1f}" font-size="{13 if k == 0 else 11}" '
                        f'font-weight="{"bold" if k == 0 else "normal"}" fill="{INK}" text-anchor="{anchor}">{esc(t)}</text>')
+
+    @staticmethod
+    def _text_box(x, y, text, size, anchor, bold=False):
+        w = text_width(text, size, bold)
+        x0 = x - w / 2 if anchor == "middle" else (x - w if anchor == "end" else x)
+        return (x0, y - size * 0.8, x0 + w, y + size * 0.25)
+
+    def _text_clear(self, box, clear=4.0):
+        """True when no line runs within `clear` of the text box."""
+        x0, y0, x1, y1 = box[0] - clear, box[1] - clear, box[2] + clear, box[3] + clear
+        for legs in self.legs.values():
+            for pts in legs:
+                for a, b in zip(pts, pts[1:]):
+                    if min(a[0], b[0]) <= x1 and max(a[0], b[0]) >= x0 and min(a[1], b[1]) <= y1 and max(a[1], b[1]) >= y0:
+                        return False
+        return True
 
     def _size_before(self, ln, pl):
         size = ln.size
@@ -903,15 +946,24 @@ class SheetBuilder:
         return spec
 
     def _item_text(self, pl, text, dist, bold=False, below=False, small=False):
-        n = (-pl.n[0], -pl.n[1]) if below else pl.n
+        """A tag or note beside an item, on its usual side unless that side is too close to another
+        line; then on the other side."""
         size = 11 if small else 13
         P = pl.point
-        if abs(n[1]) >= abs(n[0]):
-            x, y = P[0], P[1] + n[1] * dist + (size * 0.8 if n[1] > 0 else 0)
-            anchor = "middle"
-        else:
-            x, y = P[0] + n[0] * dist, P[1] + size * 0.35
-            anchor = "start" if n[0] > 0 else "end"
+        first = (-pl.n[0], -pl.n[1]) if below else pl.n
+        options = []
+        for n in (first, (-first[0], -first[1])):
+            if abs(n[1]) >= abs(n[0]):
+                x, y = P[0], P[1] + n[1] * dist + (size * 0.8 if n[1] > 0 else 0)
+                anchor = "middle"
+            else:
+                x, y = P[0] + n[0] * dist, P[1] + size * 0.35
+                anchor = "start" if n[0] > 0 else "end"
+            options.append((x, y, anchor, self._text_box(x, y, text, size, anchor, bold)))
+        x, y, anchor, box = next((o for o in options if self._text_clear(o[3])), options[0])
+        if not self._text_clear(box):
+            self.issue(f"{text}: too close to a line on both sides; give the run more room or pin the item", P)
+        self.label_boxes.append(box)
         w = "bold" if bold else "normal"
         self.d.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{w}" fill="{INK}" '
                    f'text-anchor="{anchor}">{esc(text)}</text>')
@@ -928,14 +980,59 @@ class SheetBuilder:
             self.d.add(f'<text x="{top[0] + 34:.1f}" y="{top[1] - 4 + k * 15:.1f}" font-size="{13 if k == 0 else 11}" '
                        f'font-weight="{"bold" if k == 0 else "normal"}" fill="{INK}" text-anchor="start">{esc(t)}</text>')
 
-    def _branch_dir(self, pl: Placed):
+    def _branch_dir(self, pl: Placed, ln: Line):
+        """The way a side branch points. The default is up (or left) for vents, taps and roots, down (or
+        right) for drains, bleeds and test connections. A branch that would land on another line is turned
+        the other way when that side is clear; a drain is never turned upwards, because a drain drawn
+        pointing up reads as a vent. layout.branch overrules all of this for one item."""
         it = pl.item
-        if it.role in ("drain", "bleed", "test"):
-            return (-pl.n[0], -pl.n[1])
-        return pl.n
+        key = next((k for k in (it.id, it.tag) if k and k in ln.layout.branch), None)
+        if key:
+            b = VEC[ln.layout.branch[key]]
+            if abs(b[0] * pl.f[0] + b[1] * pl.f[1]) < 0.5:
+                return b
+            self.issue(f"line {ln.seq}: layout.branch for {key} points along the run; it must point across it",
+                       pl.point)
+        b = (-pl.n[0], -pl.n[1]) if it.role in ("drain", "bleed", "test") else pl.n
+        if self._branch_clear(pl.point, b, ln.seq, it):
+            return b
+        other = (-b[0], -b[1])
+        if it.role != "drain" and self._branch_clear(pl.point, other, ln.seq, it):
+            return other
+        what = it.tag or f"{it.role or it.kind} {it.kind if it.role else ''}".strip()
+        self.issue(f"line {ln.seq}: the {what} branch has no clear side - another line is in the way; move it "
+                   f"along the line with layout.pin, set layout.branch, or reroute the other line", pl.point)
+        return b
+
+    def _branch_reach(self, it: Item) -> float:
+        if it.kind in ("tap", "thermowell"):
+            return 22.0 + (26.0 if it.root else 0.0) + 30.0 + 2 * BALLOON_R + 6.0
+        return 22.0 + 40.0 * SIDE_SCALE + (30.0 if END_CLOSURES.get(it.end or "") else 0.0) + 8.0
+
+    def _branch_clear(self, P, b, seq, it: Item) -> bool:
+        """True when no other line's route passes through the band this branch would occupy."""
+        reach = self._branch_reach(it)
+        half = BALLOON_R + 4.0 if it.kind in ("tap", "thermowell") else 18.0
+        q = (P[0] + b[0] * reach, P[1] + b[1] * reach)
+        box = (min(P[0], q[0]) - (half if b[0] == 0 else 0), min(P[1], q[1]) - (half if b[1] == 0 else 0),
+               max(P[0], q[0]) + (half if b[0] == 0 else 0), max(P[1], q[1]) + (half if b[1] == 0 else 0))
+        # the first few units belong to the line the branch leaves
+        if b[0] == 0:
+            box = (box[0], box[1] + (3 if b[1] > 0 else 0), box[2], box[3] - (3 if b[1] < 0 else 0))
+        else:
+            box = (box[0] + (3 if b[0] > 0 else 0), box[1], box[2] - (3 if b[0] < 0 else 0), box[3])
+        for other, legs in self.legs.items():
+            if other == seq:
+                continue
+            for pts in legs:
+                for a, c in zip(pts, pts[1:]):
+                    if (min(a[0], c[0]) <= box[2] and max(a[0], c[0]) >= box[0]
+                            and min(a[1], c[1]) <= box[3] and max(a[1], c[1]) >= box[1]):
+                        return False
+        return True
 
     def _draw_side(self, pl: Placed, ln: Line):
-        b = self._branch_dir(pl)
+        b = self._branch_dir(pl, ln)
         self._side_assembly(pl.item, pl.point, b, along=pl.f, owner=f"line {ln.seq}")
 
     def _side_assembly(self, it: Item, P, b, along, owner):
@@ -1155,21 +1252,22 @@ class SheetBuilder:
                 return
             bports = self._ports_by_preference(b, a["center"])
         best = None
-        for bp in bports:
-            for ap in self._ports_by_preference(a, (bp[0], bp[1])):
-                pts = PID._route_points(ap, bp, (), 18)
-                hits = self._signal_hits(pts, {a_tag, b_tag})
-                if any(_dist_seg(bp, a, b) < 10 for a, b in zip(pts[:-2], pts[1:-1])):
-                    hits += 1
-                score = hits * 1e5 + _polyline_len(pts)
-                if best is None or score < best[0]:
-                    best = (score, ap, bp, hits)
-        _, aport, bport, hits = best
+        for stub in (18, 36, 54):
+            for bp in bports:
+                for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+                    pts = PID._route_points(ap, bp, (), stub)
+                    hits = self._signal_hits(pts, {a_tag, b_tag})
+                    if any(_dist_seg(bp, a, b) < 10 for a, b in zip(pts[:-2], pts[1:-1])):
+                        hits += 1
+                    score = hits * 1e5 + _polyline_len(pts) + stub
+                    if best is None or score < best[0]:
+                        best = (score, ap, bp, hits, stub)
+        _, aport, bport, hits, stub = best
         if hits:
             self.issue(f"signal {a_tag} -> {b_tag} cannot avoid crossing a balloon or equipment; "
                        f"move one of them", (aport[0], aport[1]))
         self.d.add(f"<g {attrs}>")
-        self.d.loop(aport, bport, stub=18)
+        self.d.loop(aport, bport, stub=stub)
         self.d.add("</g>")
 
     @staticmethod
@@ -1200,6 +1298,10 @@ class SheetBuilder:
             if any(seg_near(a, b, ports["center"], BALLOON_R + 6) for a, b in zip(pts, pts[1:])):
                 n += 1
         for box in self.eq_box.values():
+            if any(seg_box(a, b, box) for a, b in zip(pts, pts[1:])):
+                n += 1
+        for x0, y0, x1, y1 in self.label_boxes:
+            box = (x0 - 4, y0 - 4, x1 + 4, y1 + 4)
             if any(seg_box(a, b, box) for a, b in zip(pts, pts[1:])):
                 n += 1
         return n

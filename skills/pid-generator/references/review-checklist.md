@@ -5,9 +5,18 @@ reports, then look at the rendered sheet and its close-ups against the visual
 checklist below. Fix everything in the model or its layout hints, never in the
 SVG, and build again.
 
-Stop after four rounds. Anything still open becomes a numbered HOLD in the
-model's `holds`, so it is printed on the sheet and listed in the delivery. A
-problem left in the drawing must never be dropped silently.
+**Nothing may overlap. This is the one finding that never becomes a hold.**
+Before any set is delivered, every sheet must have zero `check_layout`
+findings and must pass the overlap sweep in section 2, close-up by close-up.
+Nothing touches or sits on anything it is not part of: no valve, cap, branch,
+balloon, label or connector on another line or symbol. If four rounds have not
+cleared an overlap, keep going: move equipment apart, reroute a line, or split
+the sheet. If it still cannot be cleared, do not present the set as finished;
+tell the user what is overlapping and where.
+
+For any other problem, stop after four rounds. Anything still open becomes a
+numbered HOLD in the model's `holds`, so it is printed on the sheet and listed
+in the delivery. A problem left in the drawing must never be dropped silently.
 
 ## 1. What code checks
 
@@ -18,7 +27,7 @@ problem left in the drawing must never be dropped silently.
 | `check_model` | Engineering practice rules (`references/practices/`) | the model: equipment, lines, items, or a `basis` |
 | Builder | Things the sheet builder could not place well: a line too short for its items, a missing layout hint, a signal that cannot avoid a balloon | layout hints |
 | `check_drawing` | The drawing does not say what the model says (codes below) | usually a layout hint; a model error if the model is wrong |
-| `check_layout` | Overlaps, labels on lines, balloons on lines, dangling ends, overshooting signals | layout hints |
+| `check_layout` | Overlaps: a symbol on a symbol; a line through a valve, cap or branch of another line; a branch stub across another line; a line or stub through the wall of equipment, or a nozzle flange inside it; a balloon on a line; text within 3 units of a line. Also dangling ends and overshooting signals | layout hints |
 | `check_set` | Across sheets: connector pairs, partner zones, line numbers, tags on one sheet each, sheet X of Y (codes below) | usually the model's `sheet` fields or a line's `sheet_break`; never the SVG |
 
 ### check_drawing codes
@@ -50,6 +59,20 @@ problem left in the drawing must never be dropped silently.
 ## 2. What only eyes check
 
 Look at the whole sheet first, then each close-up in `out/review/`.
+
+**Overlap sweep (every close-up, every round, before anything else)**
+- [ ] Go across each close-up item by item. Does any valve, cap, plug, blind,
+      vent or drain branch, instrument lead, balloon, label, arrowhead or
+      connector touch or sit on a line or symbol that it is not part of?
+      Branches drawn near a parallel line are the usual culprit: a vent stub
+      pointing up into the line above, a drain pointing down into the line
+      below.
+- [ ] Is there clear white space between every pair of neighbouring things,
+      so that at half size they still read as separate?
+
+The code check catches geometric overlaps. This sweep catches near misses
+that read as connected, and anything the code cannot see. One overlap fails
+the sheet.
 
 **Reading the process**
 - [ ] Can the main flow be followed left to right, or top to bottom, without
@@ -94,6 +117,7 @@ Look at the whole sheet first, then each close-up in `out/review/`.
 | Items crammed on a line, or a line too short | move the equipment apart (`at`), or add `layout.via` to lengthen the run |
 | An item on the wrong run, or a station split by a corner | `layout.pin` the item, or a tee, at a distance along the line |
 | Actuators or side items on the crowded side | `layout.flip` (`true`, `"vertical"` or `"horizontal"`) |
+| A vent, drain, bleed or instrument branch on or against another line | The builder already turns a branch away from another line when the other side is clear. It never turns a drain upward. If it reports that a branch has no clear side: `layout.pin` the item to a clear stretch, `layout.branch` (item id or tag to `up`, `down`, `left` or `right`), or reroute the other line with `layout.via` |
 | A line number in a bad spot | `layout.pin.label` |
 | Two lines parallel and too close | `layout.via` to move one onto its own corridor or band |
 | A nozzle on the wrong face, or nozzles too close together | `Nozzle.side` and `Nozzle.pos`, or a larger `Equipment.box` |

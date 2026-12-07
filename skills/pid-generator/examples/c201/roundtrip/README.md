@@ -37,6 +37,8 @@ python <pid-to-kg>/scripts/eval_kg.py rt/kg roundtrip/gold.json
 `extract/` holds the three page readings, `score.txt` and `score.json` the
 result, and `pid-to-kg-summary.md` the graph's own summary.
 
+**Drawing version.** The readings were made before the overlap fixes of 0.1.0 (head nozzles, the bridle vent, tag positions). Those moved items on the sheets but changed no tag, line or connection.
+
 **Caveat.** Claude read the sheets in the same session that wrote the model. The
 reading followed the procedure and recorded only what the images show, but it is
 not blind. A blind reading, by a separate session that has never seen the

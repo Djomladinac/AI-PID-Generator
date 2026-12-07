@@ -164,3 +164,107 @@ def test_layout_check_catches_a_line_through_a_balloon(tmp_path):
     clear.write_text(sheet(200 + h + 40), encoding="utf-8")
     assert any("runs through" in f for f in check_layout.find(str(hit))[0])
     assert not any("runs through" in f for f in check_layout.find(str(clear))[0])
+
+
+# ------------------------------------------------------------ nothing may overlap
+
+def _bridle_vent(svg):
+    """The C-201 level bridle's vent: its branch stub runs from the line to the valve."""
+    text = svg.read_text(encoding="utf-8")
+    g = re.search(r'<g data-line="2070" data-item="4" data-kind="valve"[^>]*>\s*<line x1="[\d.]+" y1="([\d.]+)" '
+                  r'x2="[\d.]+" y2="([\d.]+)"', text)
+    return float(g.group(1)), float(g.group(2))
+
+
+def test_bridle_vent_is_turned_away_from_the_feed_line(built):
+    """The vent on the bridle's top leg would point up into the LPG feed line just above it. The
+    builder turns it down into the clear space inside the bridle, and every sheet is overlap-free."""
+    _, _, _, files = built
+    y_line, y_tip = _bridle_vent(files["P&ID-101"])
+    assert y_tip > y_line
+    for number, svg in files.items():
+        assert check_layout.find(str(svg))[0] == [], number
+
+
+def test_layout_check_catches_a_branch_on_another_line(tmp_path, monkeypatch):
+    """With the builder's avoidance switched off, the vent lands on the feed line, and the layout
+    check must say so: the check does not rely on the builder getting it right."""
+    from pidgen.sheet import SheetBuilder
+
+    monkeypatch.setattr(SheetBuilder, "_branch_clear", lambda self, *a, **k: True)
+    cli.build(str(C201), tmp_path, render=False)
+    svg = tmp_path / "PID-101.svg"
+    y_line, y_tip = _bridle_vent(svg)
+    assert y_tip < y_line
+    findings = check_layout.find(str(svg))[0]
+    assert any("line 2001 runs through" in f and "line 2070" in f for f in findings), findings
+
+
+def test_layout_check_catches_a_stub_across_another_line(tmp_path):
+    def sheet(y2):
+        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">'
+                '<g data-line="A" data-role="pipe"><path d="M100,200 L900,200" stroke="#000" fill="none"/></g>'
+                '<g data-line="B" data-role="pipe"><path d="M100,300 L900,300" stroke="#000" fill="none"/></g>'
+                f'<g data-line="B" data-item="0"><line x1="500" y1="300" x2="500" y2="{y2}" stroke="#000"/></g>'
+                '</svg>')
+
+    hit, clear = tmp_path / "hit.svg", tmp_path / "clear.svg"
+    hit.write_text(sheet(190), encoding="utf-8")
+    clear.write_text(sheet(330), encoding="utf-8")
+    assert any("a branch of line B crosses or touches line A" in f for f in check_layout.find(str(hit))[0])
+    assert not any("a branch of" in f for f in check_layout.find(str(clear))[0])
+
+
+def test_branch_override_points_a_tap_the_way_it_says(tmp_path):
+    import json
+
+    data = json.loads(C201.read_text(encoding="utf-8"))
+    bridle = next(a for a in data["assemblies"] if a["use"] == "level_bridle")
+    bridle["layout"]["branch"] = {"LT-201": "right"}
+    model = tmp_path / "model.json"
+    model.write_text(json.dumps(data), encoding="utf-8")
+    cli.build(str(model), tmp_path / "out", render=False)
+    text = (tmp_path / "out" / "PID-101.svg").read_text(encoding="utf-8")
+    m = re.search(r'data-tag="LT-201">\s*<line x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"', text)
+    assert float(m.group(2)) > float(m.group(1))
+
+
+def test_layout_check_catches_nozzles_inside_a_curved_head(tmp_path, monkeypatch):
+    """Nozzles on a head are placed on the drawn curve. With that switched off they fall back to the
+    straight-shell line inside the head, and the layout check must catch both the flanges inside the
+    column and the lines crossing its wall."""
+    from pidgen import symbols
+
+    real = symbols.outline
+    with monkeypatch.context() as mp:
+        mp.setattr(symbols, "outline", lambda sid: [])
+        cli.build(str(C201), tmp_path, render=False)
+    assert symbols.outline is real
+    findings = check_layout.find(str(tmp_path / "PID-101.svg"))[0]
+    assert any("nozzle C-201:N1 ends inside C-201" in f for f in findings), findings
+    assert any("line 2060 crosses the wall of C-201" in f for f in findings), findings
+
+
+def test_nozzles_on_heads_start_on_the_curve(built):
+    """Top-head nozzles away from the centreline end on one line above the head, and every nozzle's
+    flange is outside the column (the wall checks find nothing)."""
+    _, _, _, files = built
+    text = files["P&ID-101"].read_text(encoding="utf-8")
+    ends = {m.group(1): float(m.group(2)) for m in
+            re.finditer(r'data-port="C-201:(N[156])" data-at="[\d.]+,([\d.]+)"', text)}
+    assert ends["N1"] == ends["N5"] < ends["N6"]
+    assert not [f for f in check_layout.find(str(files["P&ID-101"]))[0] if "wall" in f or "inside" in f]
+
+
+def test_layout_check_wants_white_space_between_text_and_lines(tmp_path):
+    def sheet(gap):
+        return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">'
+                f'<g data-line="A" data-role="pipe"><path d="M300,300 L700,300" stroke="#000" fill="none"/></g>'
+                f'<text x="500" y="{300 - 2 - gap - 13 * 0.25:.2f}" font-size="13" text-anchor="middle">XV-1</text>'
+                '</svg>')
+
+    touching, clear = tmp_path / "t.svg", tmp_path / "c.svg"
+    touching.write_text(sheet(0.5), encoding="utf-8")
+    clear.write_text(sheet(6), encoding="utf-8")
+    assert any("'XV-1' sits on a pipe" in f for f in check_layout.find(str(touching))[0])
+    assert not any("XV-1" in f for f in check_layout.find(str(clear))[0])

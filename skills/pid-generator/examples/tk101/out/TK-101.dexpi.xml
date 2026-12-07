@@ -2,7 +2,7 @@
 <Model name="TK_101_Hydrolysate_hold_tank_and_transfer_pumps" uri="urn:pid-generator:TK_101_Hydrolysate_hold_tank_and_transfer_pumps">
   <Import prefix="Core" source="https://data.dexpi.org/models/2.0.1/Core.xml"/>
   <Import prefix="Plant" source="https://data.dexpi.org/models/2.0.1/Plant.xml"/>
-  <ConcreteClass name="PipeCap" superTypes="Plant/Piping.PipingComponent"/>
+  <ConcreteClass name="PipeCap" superTypes="Plant/Piping.PipeFitting"/>
   <Object type="Core/EngineeringModel">
     <Components property="ConceptualModel">
       <Object type="Plant/PlantModel" id="PlantModel">
@@ -2524,7 +2524,7 @@
       </Object>
     </Components>
     <Data property="ExportDateTime">
-      <DateTime>2026-12-07T01:21:44Z</DateTime>
+      <DateTime>2026-12-07T14:43:30Z</DateTime>
     </Data>
     <Data property="OriginatingSystemName">
       <String>pid-generator</String>

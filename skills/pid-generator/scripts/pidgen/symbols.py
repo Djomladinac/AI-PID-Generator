@@ -37,6 +37,7 @@ Run this file directly to audit the library:
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import sys
@@ -523,3 +524,159 @@ if __name__ == "__main__":
             d = _read(sid)
             w, h = d["size"]
             print(f"{sid:42s} {int(w):4d}x{int(h):<4d} {sorted(d['anchors'])}")
+
+
+# ---------------------------------------------------------------- outlines
+
+_PATH_TOKEN = re.compile(r"[MmLlHhVvAaQqCcZz]|[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
+_outline_cache: Dict[str, list] = {}
+
+
+def _arc_points(p0, rx, ry, phi, large, sweep, p1, n=24):
+    """Points along an SVG elliptical arc (endpoint form), excluding p0."""
+    if rx == 0 or ry == 0 or p0 == p1:
+        return [p1]
+    rx, ry = abs(rx), abs(ry)
+    cp, sp = math.cos(math.radians(phi)), math.sin(math.radians(phi))
+    dx, dy = (p0[0] - p1[0]) / 2, (p0[1] - p1[1]) / 2
+    x1, y1 = cp * dx + sp * dy, -sp * dx + cp * dy
+    lam = x1 * x1 / (rx * rx) + y1 * y1 / (ry * ry)
+    if lam > 1:
+        rx, ry = rx * math.sqrt(lam), ry * math.sqrt(lam)
+    num = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1
+    den = rx * rx * y1 * y1 + ry * ry * x1 * x1
+    k = math.sqrt(max(0.0, num / den)) * (-1 if large == sweep else 1)
+    cx1, cy1 = k * rx * y1 / ry, -k * ry * x1 / rx
+    cx = cp * cx1 - sp * cy1 + (p0[0] + p1[0]) / 2
+    cy = sp * cx1 + cp * cy1 + (p0[1] + p1[1]) / 2
+
+    def ang(ux, uy, vx, vy):
+        a = math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
+        return a
+
+    t1 = ang(1, 0, (x1 - cx1) / rx, (y1 - cy1) / ry)
+    dt = ang((x1 - cx1) / rx, (y1 - cy1) / ry, (-x1 - cx1) / rx, (-y1 - cy1) / ry)
+    if not sweep and dt > 0:
+        dt -= 2 * math.pi
+    elif sweep and dt < 0:
+        dt += 2 * math.pi
+    out = []
+    for i in range(1, n + 1):
+        t = t1 + dt * i / n
+        x, y = rx * math.cos(t), ry * math.sin(t)
+        out.append((cp * x - sp * y + cx, sp * x + cp * y + cy))
+    return out
+
+
+def _path_polylines(d: str):
+    toks = _PATH_TOKEN.findall(d)
+    i, cmd, cur, start = 0, None, (0.0, 0.0), (0.0, 0.0)
+    lines, pts = [], []
+
+    def num():
+        nonlocal i
+        v = float(toks[i])
+        i += 1
+        return v
+
+    while i < len(toks):
+        if toks[i].isalpha():
+            cmd = toks[i]
+            i += 1
+            if cmd in "Zz":
+                if pts:
+                    pts.append(start)
+                    lines.append(pts)
+                pts, cur = [], start
+                continue
+        rel = cmd.islower()
+        c = cmd.upper()
+        ox, oy = cur if rel else (0.0, 0.0)
+        if c == "M":
+            if pts:
+                lines.append(pts)
+            cur = (ox + num(), oy + num())
+            start, pts = cur, [cur]
+            cmd = "l" if rel else "L"
+        elif c == "L":
+            cur = (ox + num(), oy + num())
+            pts.append(cur)
+        elif c == "H":
+            cur = ((cur[0] if rel else 0.0) + num(), cur[1])
+            pts.append(cur)
+        elif c == "V":
+            cur = (cur[0], (cur[1] if rel else 0.0) + num())
+            pts.append(cur)
+        elif c == "A":
+            rx, ry, phi, large, sweep = num(), num(), num(), num(), num()
+            p1 = (ox + num(), oy + num())
+            pts.extend(_arc_points(cur, rx, ry, phi, int(large), int(sweep), p1))
+            cur = p1
+        elif c == "Q":
+            q = (ox + num(), oy + num())
+            p1 = (ox + num(), oy + num())
+            for k in range(1, 17):
+                t = k / 16
+                pts.append(((1 - t) ** 2 * cur[0] + 2 * (1 - t) * t * q[0] + t * t * p1[0],
+                            (1 - t) ** 2 * cur[1] + 2 * (1 - t) * t * q[1] + t * t * p1[1]))
+            cur = p1
+        elif c == "C":
+            c1 = (ox + num(), oy + num())
+            c2 = (ox + num(), oy + num())
+            p1 = (ox + num(), oy + num())
+            for k in range(1, 17):
+                t = k / 16
+                a, b, cc, dd = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
+                pts.append((a * cur[0] + b * c1[0] + cc * c2[0] + dd * p1[0],
+                            a * cur[1] + b * c1[1] + cc * c2[1] + dd * p1[1]))
+            cur = p1
+        else:
+            i += 1
+    if pts:
+        lines.append(pts)
+    return lines
+
+
+def outline(symbol_id: str):
+    """The visible outer wall of an equipment symbol, as polylines in symbol units.
+
+    Taken from the elements marked class="pid-fill" (the body). Nozzles are placed on
+    this, so a nozzle on a curved head or a domed roof starts on the curve itself, not
+    on the straight-shell line inside it.
+    """
+    if symbol_id in _outline_cache:
+        return _outline_cache[symbol_id]
+    root = ET.parse(_path_for(symbol_id)).getroot()
+    polys = []
+    for el in root.iter():
+        if "pid-fill" not in (el.get("class") or "").split():
+            continue
+        tag = el.tag.rsplit("}", 1)[-1]
+        f = lambda k, d=0.0: float(el.get(k, d))  # noqa: E731
+        if tag == "path":
+            polys.extend(_path_polylines(el.get("d", "")))
+        elif tag == "rect":
+            x, y, w, h = f("x"), f("y"), f("width"), f("height")
+            polys.append([(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)])
+        elif tag in ("circle", "ellipse"):
+            cx, cy = f("cx"), f("cy")
+            rx = f("r") if tag == "circle" else f("rx")
+            ry = f("r") if tag == "circle" else f("ry")
+            polys.append([(cx + rx * math.cos(2 * math.pi * k / 72), cy + ry * math.sin(2 * math.pi * k / 72))
+                          for k in range(73)])
+    _outline_cache[symbol_id] = polys
+    return polys
+
+
+def outline_crossings(polys, axis: str, value: float):
+    """Where the line x=value (axis 'x') or y=value (axis 'y') crosses the outline: the other coordinate
+    of each crossing."""
+    out = []
+    a, b = (0, 1) if axis == "x" else (1, 0)
+    for pts in polys:
+        for p, q in zip(pts, pts[1:]):
+            if (p[a] - value) * (q[a] - value) > 0 or p[a] == q[a]:
+                continue
+            t = (value - p[a]) / (q[a] - p[a])
+            out.append(p[b] + t * (q[b] - p[b]))
+    return out
