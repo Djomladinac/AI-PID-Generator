@@ -19,3 +19,8 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: python skills/pid-generator/scripts/pidgen/symbols.py --check
       - run: pytest -q
+      - name: Build the examples (quality gate)
+        working-directory: skills/pid-generator
+        run: |
+          python -m pidgen build examples/tk101/model.json -o /tmp/tk101 --no-render
+          python -m pidgen build examples/c201/model.json -o /tmp/c201 --no-render

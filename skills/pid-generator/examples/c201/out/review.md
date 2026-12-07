@@ -107,6 +107,21 @@ Connector pairs:
 - signal LIC-201>LV-201: TO on P&ID-101 (A7) -> P&ID-103 (B3); FROM on P&ID-103 (B3) -> P&ID-101 (A7)
 - signal TIC-203>FIC-202: TO on P&ID-101 (B3) -> P&ID-102 (B3); FROM on P&ID-102 (B3) -> P&ID-101 (B3)
 
+## Outputs
+
+```
+DEXPI 2.0.1 export: 1094 objects, valid (XSD 0 errors, metamodel 0 errors)
+Local classes (no DEXPI 2.0.1 class): PipeCap
+Not carried by DEXPI here (design_conditions_as_text): 4: C-201, E-201, V-202, E-203
+Not carried by DEXPI here (insulation_code): 6: 2010 (IH), 2050 (IH), 2051 (IH), 5001 (IP), 5002 (IP), 5001B (IP)
+Not carried by DEXPI here (set_pressure): 1: PSV-201 (20 barg)
+Not carried by DEXPI here (valve_position): 7: line 2060 item 0 gate (CSO), line 2060 item 3 gate (CSO), line 2001B item 0 globe (NC), line 2040B item 0 globe (NC), line 2030B item 0 globe (NC), line 5001B item 0 globe (NC), line 2090B item 0 globe (NC)
+```
+
+Lists: `lists/equipment-list.csv`, `lists/line-list.csv`, `lists/instrument-index.csv`, `lists/valve-list.csv`, `lists/connector-list.csv`, `lists/lists.xlsx`
+
+PDF: C-201-set.pdf: 4 pages, vector
+
 ## Assumptions register
 
 - E-201 (REL-01): Shell side has no isolation from C-201, so PSV-201 protects it

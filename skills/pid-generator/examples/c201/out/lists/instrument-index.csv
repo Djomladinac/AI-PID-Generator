@@ -1,0 +1,19 @@
+﻿Tag,Measured variable,Functions,Location,SIS,Alarms,Service,Mounted on,Loop,Interlock,Sheet
+FIC-201,flow,"indicate, control",dcs,,,,,F-201,,P&ID-101
+PT-201,pressure,transmit,field,,H,,C-201 nozzle N2,,,P&ID-101
+TT-203,temperature,transmit,field,,,,C-201 nozzle N3,T-203,,P&ID-101
+TIC-203,temperature,"indicate, control",dcs,,,,,T-203,,P&ID-101
+LIC-201,level,"indicate, control",dcs,,H L,,,L-201,,P&ID-101
+FIC-202,flow,"indicate, control",dcs,,,,,"T-203, F-202",,P&ID-102
+LIC-202,level,"indicate, control",dcs,,H L,,,L-202,,P&ID-102
+FIC-203,flow,"indicate, control",dcs,,,,,F-203,,P&ID-103
+LT-201,level,transmit,field,,,,line 2070,L-201,,P&ID-101
+LG-201,level,glass/gauge,field,,,,line 2070,,,P&ID-101
+LT-202,level,transmit,field,,,,line 2071,L-202,,P&ID-102
+PI-202B,pressure,indicate,field,,,,line 2030,,,P&ID-102
+PI-202A,pressure,indicate,field,,,,line 2031,,,P&ID-102
+PI-203B,pressure,indicate,field,,,,line 2090,,,P&ID-103
+PI-203A,pressure,indicate,field,,,,line 2091,,,P&ID-103
+FT-201,flow,transmit,field,,,,line 2001,F-201,,P&ID-101
+FT-203,flow,transmit,field,,,,line 5001,F-203,,P&ID-103
+FT-202,flow,transmit,field,,,,line 2030,F-202,,P&ID-102

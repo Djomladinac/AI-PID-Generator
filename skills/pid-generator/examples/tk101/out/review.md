@@ -37,6 +37,23 @@ Look at `PID-101.png` whole, then at each close-up, against `references/review-c
 
 None.
 
+## Outputs
+
+```
+DEXPI 2.0.1 export: 496 objects, valid (XSD 0 errors, metamodel 0 errors)
+Local classes (no DEXPI 2.0.1 class): PipeCap
+Not carried by DEXPI here (design_conditions_as_text): 1: TK-101
+Not carried by DEXPI here (insulation_code): 10: 1001 (IH), 2001 (IP), 2003 (IP), 1002 (IH), 1003 (IH), 1005 (IH), 1004 (IH), 1008 (IH) ...
+Not carried by DEXPI here (interlock_as_function): 1: I-101
+Not carried by DEXPI here (set_pressure): 1: PSV-101 (3.5 barg)
+Not carried by DEXPI here (sis_as_text): 1: LSHH-103
+Not carried by DEXPI here (valve_position): 4: line 1009 item 0 gate (CSO), line 1009 item 3 gate (CSO), line 2002 item 0 globe (NC), line 1007 item 0 globe (NC)
+```
+
+Lists: `lists/equipment-list.csv`, `lists/line-list.csv`, `lists/instrument-index.csv`, `lists/valve-list.csv`, `lists/connector-list.csv`, `lists/lists.xlsx`
+
+PDF: TK-101-set.pdf: 1 pages, vector
+
 ## Assumptions register
 
 - line 1001 XV-103 (CV-02): On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass

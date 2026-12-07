@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code. DEXPI export and lists follow. See `docs/PLAN.md`.
+P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
 - Symbol library: the 52 CC0 symbols from the PFD generator (local `main`, 79ae93a), with the same file contract, so new symbols can flow back.
 - Drawing engine: `pidgen.draw` (the PFD generator's `pid_lib.py`), `pidgen.symbols`, `pidgen.check_layout` and `pidgen.contact_sheet`, now importable as one package.
@@ -51,3 +51,8 @@ P&ID sets of one or more sheets, drawn from a checked model and reviewed, with t
 - `check_layout` catches a process line running through or grazing an instrument balloon.
 - The builder puts an eccentric pump-suction reducer on the horizontal run into the pump and reports a run too short for it; a battery-limit marker sits in the gap before the first item; an exchanger's tag moves clear of the nozzles below it; a pinned line number keeps the order of the items around it; a pin just past a corner lands after it.
 - Example `examples/c201/`: a depropanizer on three sheets plus the legend, with five line and two signal connector pairs, built with no findings.
+- DEXPI 2.0.1 export (`pidgen.dexpi.map_model`): equipment with nozzles; a piping system per line number with segments split at spec breaks, items in flow order joined by pipes, and side items on branch segments off tees; nozzle-mounted items; pipe and signal off-page connector pairs that reference each other, as on the drawing; instrument functions with their sensing locations; loops, cascades, actuating functions with fail action, and interlocks. Written only when it passes the XSD and the metamodel check. What DEXPI 2.0.1 cannot carry here (valve positions, set pressures, insulation codes) is listed in the report.
+- Lists (`pidgen.lists`): equipment list, line list, instrument index, valve and specialty item list and off-page connector list, as CSV and one `lists.xlsx`.
+- The set as one PDF (`pidgen.pdf`), one page per sheet at sheet size, vector through cairosvg or headless Chrome/Edge, raster only as a last resort.
+- `pidgen build` now writes the DEXPI file, the lists and the PDF, and a DEXPI file that does not validate counts as a blocking finding. CI builds both examples as a quality gate.
+- `openpyxl` and `pypdf` are now dependencies.

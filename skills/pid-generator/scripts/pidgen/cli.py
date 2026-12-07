@@ -8,14 +8,20 @@ One build is one round of the review loop:
 2. Each sheet is drawn to ``out/<drawing number>.svg``.
 3. ``check_drawing``: the drawing says what the model says.
 4. ``check_layout``: nothing overlaps, crosses or dangles.
-5. Unless ``--no-render``, each sheet is rendered to PNG and cut into close-up
+5. ``check_set``: connector pairs, zones and tags across the sheets.
+6. The deliverables from the same model: ``<title>.dexpi.xml`` (written only
+   when it passes the XSD and the metamodel check), the lists as CSV and
+   ``lists.xlsx`` in ``out/lists/``, and, unless ``--no-render``, the set as
+   one PDF.
+7. Unless ``--no-render``, each sheet is rendered to PNG and cut into close-up
    crops in ``out/review/`` for the visual review.
-6. ``out/review.md`` lists every finding with its zone, the crops to look at,
-   and the assumptions register.
+8. ``out/review.md`` lists every finding with its zone, the crops to look at,
+   the outputs, and the assumptions register.
 
 Fix what the review finds in the model or its layout hints, never in the SVG,
 and build again. The exit code is the number of findings that block issue:
-model errors plus drawing, layout and builder findings, capped at 125. Model
+model errors plus drawing, layout, builder and set findings, and a DEXPI
+file that does not validate, capped at 125. Model
 warnings are listed but do not count.
 """
 
@@ -29,7 +35,8 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from . import check_drawing, check_layout, check_model, check_set, draw
+from . import check_drawing, check_layout, check_model, check_set, draw, lists, pdf
+from .dexpi import map_model
 from . import legend as legend_mod
 from . import sheets as sheets_mod
 from .model import load
@@ -74,6 +81,19 @@ def _crops(png, out_dir, stem, geometry, width):
     return made
 
 
+def place_connectors(views, profile, offset=0, count=None) -> None:
+    """Pass 1 of a build: draw each sheet once to find where its connectors land, then give every
+    connector its partner's zone. Pass 2 draws each sheet with those zones."""
+    count = count or len(views) + offset
+    positions = {}
+    for no, v in enumerate(views, 1 + offset):
+        b = SheetBuilder(v.model, profile, v.number, sheet_no=no, sheet_count=count, connectors=v.connectors)
+        b.build()
+        for (cid, which), P in b.conn_pos.items():
+            positions[(v.number, cid, which)] = b.g.zone_of(*P)
+    sheets_mod.fill_zones(views, positions)
+
+
 def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -104,14 +124,7 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     offset = 1 if legend_on else 0
     connectors = [c for v in views for c in v.connectors]
 
-    # Pass 1 places every connector; pass 2 draws each with its partner's zone.
-    positions = {}
-    for no, v in enumerate(views, 1 + offset):
-        b = SheetBuilder(v.model, profile, v.number, sheet_no=no, sheet_count=count, connectors=v.connectors)
-        b.build()
-        for (cid, which), P in b.conn_pos.items():
-            positions[(v.number, cid, which)] = b.g.zone_of(*P)
-    sheets_mod.fill_zones(views, positions)
+    place_connectors(views, profile, offset, count)
 
     summary = []
     drawn_sheets = {}
@@ -172,6 +185,23 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
                                                      f"({c.partner_zone})" for c in ends))
     md.append("")
 
+    # Deliverables, from the same model and the same connector zones as the sheets.
+    md += ["## Outputs", ""]
+    ex = map_model.write(model, profile, out / f"{_file_stem(model.title.split()[0])}.dexpi.xml")
+    if not ex.validation.ok:
+        blocking += 1
+    md += ["```", ex.report(), "```", ""]
+    written = lists.write(lists.build_lists(model, profile, views), out / "lists", model.title)
+    md += ["Lists: " + ", ".join(f"`lists/{p.name}`" for p in written), ""]
+    pdf_line = "PDF: not made (--no-render)"
+    if render:
+        order = ([out / f"{_file_stem(legend_no)}.svg"] if legend_on else []) + list(drawn_sheets.values())
+        try:
+            pdf_line = "PDF: " + pdf.make_set(order, out / f"{_file_stem(model.title.split()[0])}-set.pdf")
+        except Exception as e:  # the PDF is a convenience; the checks are not
+            pdf_line = f"PDF: failed ({e})"
+    md += [pdf_line, ""]
+
     reg = check_model.basis_register(model)
     md += ["## Assumptions register", ""]
     md += [f"- {w} ({r}): {why}" for w, r, why in reg] or ["None recorded."]
@@ -183,6 +213,8 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     for number, nb, nd, nl in summary:
         print(f"{number}: builder {nb}, drawing {nd}, layout {nl}")
     print(f"set: {len(set_findings)} findings, {len(pairs)} connector pairs")
+    print(ex.report().splitlines()[0])
+    print(f"lists: {len(written)} files; {pdf_line}")
     print(f"review: {out / 'review.md'}")
     return min(blocking, 125)
 

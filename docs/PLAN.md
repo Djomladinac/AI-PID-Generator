@@ -401,6 +401,7 @@ If a machine can read the drawing back into the same topology, the drawing is un
 6. **Multiple sheets.** Build `sheets.py`, connector pairing, zone back-fill, `check_set.py` and the legend sheet `P&ID-000`. The example is the C-201 depropanizer split across 3–4 sheets (column, overhead and reflux, reboiler and bottoms pumps), with connectors.
    - *Done.* The model is split into one view per sheet; a line between sheets is cut at its `sheet_break` and its two halves get a TO/FROM connector pair, and so does a loop or interlock signal. The build runs twice: the first pass records where each connector landed, the second prints each partner's drawing and zone. `check_set` codes SET-01 to SET-06. The legend sheet is generated from the symbols, line types, codes and letters the set uses. The C-201 example is three sheets plus the legend, with five line pairs and two signal pairs, and builds with no findings.
 7. **Outputs.** Build DEXPI `map_model.py` with validation, the lists in CSV and XLSX, and the multi-page PDF.
+   - *Done.* `map_model` maps straight from the model, using the sheet split so pipe and signal off-page connectors are paired as on the drawing; spec breaks start a new segment with the new piping class. Both examples export with no XSD or metamodel errors. The PDF is vector, printed by headless Chrome where Cairo is not installed. `pidgen build` makes all of it in the same round as the sheets.
 8. **Inputs and checks.**
    - Build `from_pfd.py` and the round-trip test against pid-to-kg.
    - Tier 2 symbols.

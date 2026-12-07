@@ -1,0 +1,101 @@
+﻿Tag or id,Kind,Body / type,Size (in),Role,Normal position,Fail position,SIS,On,Origin,Sheet
+line 2001/1,valve,gate,3,block,,,,line 2001,battery_limit,P&ID-101
+line 2001/2,valve,ball,,bleed,,,,line 2001,battery_limit,P&ID-101
+line 2001/3,blind,spectacle,3,,,,,line 2001,battery_limit,P&ID-101
+FE-201,flow element,orifice,3,,,,,line 2001,orifice_run:FE-201,P&ID-101
+FT-201 root,valve,needle,,root,,,,line 2001,orifice_run:FE-201,P&ID-101
+line 2001/7,valve,gate,3,block,,,,line 2001,cv_station:FV-201,P&ID-101
+line 2001/8,valve,ball,,bleed,,,,line 2001,cv_station:FV-201,P&ID-101
+FV-201,control valve,globe,2,,,FC,,line 2001,cv_station:FV-201,P&ID-101
+line 2001/12,valve,ball,,bleed,,,,line 2001,cv_station:FV-201,P&ID-101
+line 2001/13,valve,gate,3,block,,,,line 2001,cv_station:FV-201,P&ID-101
+line 2040/2,valve,gate,2,block,,,,line 2040,cv_station:LV-202,P&ID-102
+line 2040/3,valve,ball,,bleed,,,,line 2040,cv_station:LV-202,P&ID-102
+LV-202,control valve,globe,2,,,FC,,line 2040,cv_station:LV-202,P&ID-102
+line 2040/5,valve,ball,,bleed,,,,line 2040,cv_station:LV-202,P&ID-102
+line 2040/6,valve,gate,2,block,,,,line 2040,cv_station:LV-202,P&ID-102
+line 2040/8,blind,spectacle,2,,,,,line 2040,battery_limit,P&ID-102
+line 2040/9,valve,ball,,bleed,,,,line 2040,battery_limit,P&ID-102
+line 2040/10,valve,gate,2,block,,,,line 2040,battery_limit,P&ID-102
+line 2060/1,valve,gate,3,block,CSO,,,line 2060,psv_station:PSV-201,P&ID-101
+PSV-201,psv,,3,,,,,line 2060,psv_station:PSV-201,P&ID-101
+line 2060/4,valve,gate,3,block,CSO,,,line 2060,psv_station:PSV-201,P&ID-101
+line 4001/1,valve,butterfly,6,block,,,,line 4001,,P&ID-102
+line 4002/1,valve,butterfly,6,block,,,,line 4002,,P&ID-102
+line 5001/1,valve,gate,3,block,,,,line 5001,,P&ID-103
+FE-203,flow element,orifice,3,,,,,line 5001,orifice_run:FE-203,P&ID-103
+FT-203 root,valve,needle,,root,,,,line 5001,orifice_run:FE-203,P&ID-103
+line 5001/5,valve,gate,3,block,,,,line 5001,cv_station:FV-203,P&ID-103
+line 5001/6,valve,ball,,bleed,,,,line 5001,cv_station:FV-203,P&ID-103
+FV-203,control valve,globe,2,,,FC,,line 5001,cv_station:FV-203,P&ID-103
+line 5001/10,valve,gate,3,block,,,,line 5001,cv_station:FV-203,P&ID-103
+line 5002/1,valve,ball,1-1/2,block,,,,line 5002,trap_station,P&ID-103
+line 5002/2,strainer,y,1-1/2,,,,,line 5002,trap_station,P&ID-103
+line 5002/3,steam trap,ft,1-1/2,,,,,line 5002,trap_station,P&ID-103
+line 5002/4,valve,ball,,test,,,,line 5002,trap_station,P&ID-103
+line 5002/5,check valve,lift,1-1/2,,,,,line 5002,trap_station,P&ID-103
+line 5002/6,valve,ball,1-1/2,block,,,,line 5002,trap_station,P&ID-103
+line 2070/1,valve,gate,2,block,,,,line 2070,level_bridle:C-201,P&ID-101
+line 2070/2,valve,ball,,drain,,,,line 2070,level_bridle:C-201,P&ID-101
+LT-201 root,valve,ball,,root,,,,line 2070,level_bridle:C-201,P&ID-101
+LG-201 root,valve,ball,,root,,,,line 2070,level_bridle:C-201,P&ID-101
+line 2070/5,valve,ball,,vent,,,,line 2070,level_bridle:C-201,P&ID-101
+line 2070/6,valve,gate,2,block,,,,line 2070,level_bridle:C-201,P&ID-101
+line 2071/1,valve,gate,2,block,,,,line 2071,level_bridle:V-202,P&ID-102
+line 2071/2,valve,ball,,drain,,,,line 2071,level_bridle:V-202,P&ID-102
+LT-202 root,valve,ball,,root,,,,line 2071,level_bridle:V-202,P&ID-102
+line 2071/4,valve,ball,,vent,,,,line 2071,level_bridle:V-202,P&ID-102
+line 2071/5,valve,gate,2,block,,,,line 2071,level_bridle:V-202,P&ID-102
+line 2020/1,valve,gate,4,block,,,,line 2020,pump_set:P-202A/P-202B,P&ID-102
+line 2020/3,valve,gate,4,block,,,,line 2020,pump_set:P-202A/P-202B,P&ID-102
+line 2020/4,strainer,temporary,4,,,,,line 2020,pump_set:P-202A/P-202B,P&ID-102
+line 2021/1,valve,gate,4,block,,,,line 2021,pump_set:P-202A/P-202B,P&ID-102
+line 2021/2,strainer,temporary,4,,,,,line 2021,pump_set:P-202A/P-202B,P&ID-102
+PI-202B root,valve,ball,,root,,,,line 2030,pump_set:P-202A/P-202B,"P&ID-101, P&ID-102"
+line 2030/3,check valve,swing,3,,,,,line 2030,pump_set:P-202A/P-202B,"P&ID-101, P&ID-102"
+line 2030/4,valve,gate,3,block,,,,line 2030,pump_set:P-202A/P-202B,"P&ID-101, P&ID-102"
+FE-202,flow element,orifice,3,,,,,line 2030,orifice_run:FE-202,"P&ID-101, P&ID-102"
+FT-202 root,valve,needle,,root,,,,line 2030,orifice_run:FE-202,"P&ID-101, P&ID-102"
+line 2030/10,valve,gate,3,block,,,,line 2030,cv_station:FV-202,"P&ID-101, P&ID-102"
+line 2030/11,valve,ball,,bleed,,,,line 2030,cv_station:FV-202,"P&ID-101, P&ID-102"
+FV-202,control valve,globe,2,,,FO,,line 2030,cv_station:FV-202,"P&ID-101, P&ID-102"
+line 2030/15,valve,ball,,bleed,,,,line 2030,cv_station:FV-202,"P&ID-101, P&ID-102"
+line 2030/16,valve,gate,3,block,,,,line 2030,cv_station:FV-202,"P&ID-101, P&ID-102"
+PI-202A root,valve,ball,,root,,,,line 2031,pump_set:P-202A/P-202B,P&ID-102
+line 2031/3,check valve,swing,3,,,,,line 2031,pump_set:P-202A/P-202B,P&ID-102
+line 2031/4,valve,gate,3,block,,,,line 2031,pump_set:P-202A/P-202B,P&ID-102
+line 2080/1,valve,gate,4,block,,,,line 2080,pump_set:P-203A/P-203B,P&ID-103
+line 2080/3,valve,gate,4,block,,,,line 2080,pump_set:P-203A/P-203B,P&ID-103
+line 2080/4,strainer,temporary,4,,,,,line 2080,pump_set:P-203A/P-203B,P&ID-103
+line 2081/1,valve,gate,4,block,,,,line 2081,pump_set:P-203A/P-203B,P&ID-103
+line 2081/2,strainer,temporary,4,,,,,line 2081,pump_set:P-203A/P-203B,P&ID-103
+PI-203B root,valve,ball,,root,,,,line 2090,pump_set:P-203A/P-203B,P&ID-103
+line 2090/3,check valve,swing,3,,,,,line 2090,pump_set:P-203A/P-203B,P&ID-103
+line 2090/4,valve,gate,3,block,,,,line 2090,pump_set:P-203A/P-203B,P&ID-103
+line 2090/8,valve,gate,3,block,,,,line 2090,cv_station:LV-201,P&ID-103
+line 2090/9,valve,ball,,bleed,,,,line 2090,cv_station:LV-201,P&ID-103
+LV-201,control valve,globe,2,,,FC,,line 2090,cv_station:LV-201,P&ID-103
+line 2090/13,valve,ball,,bleed,,,,line 2090,cv_station:LV-201,P&ID-103
+line 2090/14,valve,gate,3,block,,,,line 2090,cv_station:LV-201,P&ID-103
+line 2090/16,blind,spectacle,3,,,,,line 2090,battery_limit,P&ID-103
+line 2090/17,valve,ball,,bleed,,,,line 2090,battery_limit,P&ID-103
+line 2090/18,valve,gate,3,block,,,,line 2090,battery_limit,P&ID-103
+PI-203A root,valve,ball,,root,,,,line 2091,pump_set:P-203A/P-203B,P&ID-103
+line 2091/3,check valve,swing,3,,,,,line 2091,pump_set:P-203A/P-203B,P&ID-103
+line 2091/4,valve,gate,3,block,,,,line 2091,pump_set:P-203A/P-203B,P&ID-103
+RO-203,restriction orifice,,2,,,,,line 2095,pump_set:P-203A/P-203B,"P&ID-101, P&ID-103"
+line 2095/2,valve,gate,2,block,,,,line 2095,pump_set:P-203A/P-203B,"P&ID-101, P&ID-103"
+line 2001B/1,valve,globe,3,bypass,NC,,,line 2001B,cv_station:FV-201,P&ID-101
+line 2040B/1,valve,globe,2,bypass,NC,,,line 2040B,cv_station:LV-202,P&ID-102
+line 5001B/1,valve,globe,3,bypass,NC,,,line 5001B,cv_station:FV-203,P&ID-103
+line 2030B/1,valve,globe,3,bypass,NC,,,line 2030B,cv_station:FV-202,P&ID-102
+line 2090B/1,valve,globe,3,bypass,NC,,,line 2090B,cv_station:LV-201,P&ID-103
+PT-201 root,valve,ball,,root,,,,C-201 N2,,
+C-201 N5/1,valve,ball,,vent,,,,C-201 N5,vessel_basics:C-201,
+C-201 N6/1,valve,gate,,drain,,,,C-201 N6,vessel_basics:C-201,
+E-201 N1/1,valve,ball,,vent,,,,E-201 N1,vessel_basics:E-201,
+E-201 N2/1,valve,gate,,drain,,,,E-201 N2,vessel_basics:E-201,
+V-202 N1/1,valve,ball,,vent,,,,V-202 N1,vessel_basics:V-202,
+V-202 N2/1,valve,gate,,drain,,,,V-202 N2,vessel_basics:V-202,
+E-203 N1/1,valve,ball,,vent,,,,E-203 N1,vessel_basics:E-203,
+E-203 N2/1,valve,gate,,drain,,,,E-203 N2,vessel_basics:E-203,

@@ -151,7 +151,7 @@ class _Split:
             tags = e.origin.split(":", 1)[1].split("/")
             stem = os.path.commonprefix(tags)
             name = e.name.replace(" (spare)", "")
-            return f"{stem}{'/'.join(t[len(stem):] for t in tags)} {name}S" if len(tags) > 1 else f"{tag} {name}"
+            return f"{stem}{'/'.join(t[len(stem):] for t in tags)} {name}s" if len(tags) > 1 else f"{tag} {name}"
         return f"{tag} {e.name}"
 
     def split_lines(self):

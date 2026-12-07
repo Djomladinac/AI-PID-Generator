@@ -1,6 +1,5 @@
-"""DEXPI 2.0.1 writer and two-layer validator (XSD + metamodel).
+"""DEXPI 2.0.1: the mapping from the P&ID model, the writer and the two-layer validator (XSD + metamodel).
 
 writer.py, metamodel.py and validate.py are copied unchanged from pid-to-kg.
-The mapping from the P&ID model to DEXPI classes (map_model.py) comes in a later
-milestone; until then this package exposes the writer and validator only.
+map_model.py maps a P&ID model to DEXPI and writes the file only when it validates.
 """
