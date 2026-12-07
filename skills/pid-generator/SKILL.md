@@ -5,7 +5,7 @@ description: Under development. Draws single-sheet P&IDs today; will generate mu
 
 # P&ID Generator (in development)
 
-This skill is at milestone 4 of 9. It can **design, check and draw** a single-sheet P&ID. Multi-sheet sets with off-page connector pairs, templates, DEXPI export and the line and instrument lists come in later milestones.
+This skill is at milestone 5 of 9. It can **design, check and draw** a single-sheet P&ID, using templates for the arrangements P&IDs repeat. Multi-sheet sets with off-page connector pairs, DEXPI export and the line and instrument lists come in later milestones.
 
 The design and milestones are in `docs/PLAN.md` at the repository root.
 
@@ -24,11 +24,14 @@ Work in this order:
    - Give every fluid its phase and hazards.
    - Give every equipment item its nozzles, contents and relief path.
    - Give every line its size, service, piping class and ordered items, from the profile's codes (`assets/profiles/isa-ansi-d.json`).
+   - **Use a template wherever one fits** (`references/templates.md`): `cv_station`, `pump_set`, `psv_station`, `trap_station`, `orifice_run`, `battery_limit`, `dbb`, `utility_connection`, `sample_point`, `vessel_basics`, `level_bridle`, `utility_station`. A template call is one line in the model and expands to the complete arrangement. `python -m pidgen expand --list` shows the options; `python -m pidgen expand model.json` shows the result.
 3. **Record judgment.** Whenever you choose something a reviewer could question, add a `basis` with the reason. That includes departing from a practice rule (name the rule), choosing a fail position, or leaving out a bypass. Don't silence a rule without a real engineering reason.
-4. **Check.** Run this, and fix every error:
+4. **Elaborate, then check.** Run:
    ```
-   python -m pidgen.check_model model.json --basis
+   python -m pidgen elaborate model.json -o model.json
+   python -m pidgen check model.json --basis
    ```
+   `elaborate` makes the changes that have one obvious answer (a missing drain, root valve, strainer, PI, bleed, CSO mark, eccentric reducer, battery-limit blind) and marks each one as an assumption in the register. It never decides judgment calls such as a fail position or whether a vessel needs relief; it lists those. Decide each, then fix the model or record a `basis`.
    Each finding names a rule ID, so look the rule up before changing the model. Then go through the `review` rules for the topics involved yourself, because code cannot check those.
 5. **Lay it out.** Give each equipment item a sheet position (`at`, or a zone `slot`) and each nozzle a face (`side`, `pos`). Give each line that starts or ends off the sheet a `layout.start` or `layout.end`. Leave everything else to the builder. Sheet units are 100 to the inch; the drawing area of an ANSI D sheet is about x 80-2700, y 340-2120.
 6. **Build and review.** Each build is one round of review:
@@ -39,17 +42,18 @@ Work in this order:
    Stop after four rounds. Put anything still open in the model's `holds`, so it is printed on the sheet.
 7. **Report.** Report the sheet, the assumptions register and the holds.
 
-`examples/tk101/model.json` is a complete, clean example, and `examples/tk101/out/` is its build: the sheet, its render and its review. It shows a pump set, a control valve station, a steam trap station, relief, DBB on a utility connection and an SIS trip.
+`examples/tk101/model.json` is a complete, clean example, and `examples/tk101/out/` is its build: the sheet, its render and its review. It is written with templates: a pump set, two control valve stations, an orifice run, a steam trap station, a PSV station, battery limits, DBB on a utility connection, vessel vents and drains, and an SIS trip.
 
 ## What is here
 
 - `references/practices/`: the engineering practices rulebook (59 rules, 36 checked automatically).
 - `scripts/pidgen/model.py`, `profile.py`, `rules/`, `check_model.py`: the model, the standard profile and the checks.
+- `scripts/pidgen/templates.py`, `references/templates.md`: the templates. `scripts/pidgen/elaborate.py`: the mechanical fixes.
 - `assets/symbols/`: 94 symbols (CC0). That is the PFD generator's 52 plus 42 for P&ID detail: off-page connectors, battery limits, spec breaks, needle, knife-gate, pinch and angle bodies, check variants, integral DBB, PVRV, blinds, caps, plugs, strainers, flowmeters and level instruments. See `references/symbol-index.md` and `examples/symbol-library.png`.
 - `scripts/pidgen/symbol_map.py`: which symbol draws each model item. A type with no symbol is a model finding.
 - `scripts/pidgen/sheet.py`, `furniture.py`: the sheet builder (equipment, nozzles, routes, items spaced along lines, balloons, signals, line numbers, line hops) and the sheet furniture (zoned border, title block, revisions, notes and holds, equipment description strip).
 - `scripts/pidgen/check_drawing.py`: drawing against model, codes DRW-01 to DRW-10.
-- `scripts/pidgen/cli.py`: `python -m pidgen build`, one review round.
+- `scripts/pidgen/cli.py`: `python -m pidgen build` (one review round), `check`, `elaborate` and `expand`.
 - `references/review-checklist.md`: what code checks, what only eyes check, and which hint fixes what.
 - `scripts/pidgen/draw.py`, `symbols.py`, `check_layout.py`: SVG drawing primitives, the symbol loader and the layout checker.
 - `scripts/pidgen/isa.py`: the ISA-5.1 tag parser.

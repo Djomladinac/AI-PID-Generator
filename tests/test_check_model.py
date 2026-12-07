@@ -9,11 +9,12 @@ import pytest
 
 from conftest import EXAMPLES, SCRIPTS
 from pidgen.check_model import basis_register
-from pidgen.model import PidModel
+from pidgen.model import PidModel, load
 from pidgen.rules import run
 
 EXAMPLE = EXAMPLES / "tk101" / "model.json"
-BASE = json.loads(EXAMPLE.read_text(encoding="utf-8"))
+# The example is written with templates; the seeded errors mutate its expansion.
+BASE = load(EXAMPLE).model_dump(by_alias=True, exclude_none=True)
 
 
 def line(d, seq):
@@ -106,7 +107,7 @@ MUTATIONS = {
     "unknown piping class": ("LIN-01", lambda d: line(d, "1001").update(spec="ZZZ")),
     # structure
     "undefined fluid": ("MODEL", lambda d: line(d, "1001").update(fluid="XYZ")),
-    "tap for an undefined instrument": ("MODEL", lambda d: d["instruments"].remove({"tag": "PT-102", "location": "field", "alarms": ["H"]})),
+    "tap for an undefined instrument": ("MODEL", lambda d: d["instruments"].remove(next(i for i in d["instruments"] if i["tag"] == "PT-102"))),
 }
 
 

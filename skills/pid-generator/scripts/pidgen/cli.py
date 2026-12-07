@@ -143,8 +143,23 @@ def _zone_in(finding, g):
     return g.zone_of(float(m.group(1)), float(m.group(2))) if m else ""
 
 
+#: Subcommands that are another module's command line.
+DELEGATES = {
+    "check": ("check_model", "check the model against the practice rules"),
+    "elaborate": ("elaborate", "add what the practice rules demand and the model lacks"),
+    "expand": ("templates", "expand template calls; --list shows the templates"),
+}
+
+
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="pidgen", description=__doc__.split("\n\n")[0])
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in DELEGATES:
+        import importlib
+
+        mod = importlib.import_module(f".{DELEGATES[argv[0]][0]}", __package__)
+        return mod.main(argv[1:])
+    ap = argparse.ArgumentParser(prog="pidgen", description=__doc__.split("\n\n")[0],
+                                 epilog="Also: " + "; ".join(f"pidgen {k}: {v[1]}" for k, v in DELEGATES.items()))
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="draw every sheet, check it and write review.md")
     b.add_argument("model")

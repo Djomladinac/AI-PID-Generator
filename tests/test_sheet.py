@@ -5,6 +5,7 @@ no drawing findings and no layout findings. The seeded-error tests then prove
 that check_drawing catches each kind of mismatch between drawing and model.
 """
 
+import json
 import re
 
 import pytest
@@ -198,11 +199,10 @@ def test_build_command_writes_sheet_and_review(tmp_path):
 
 
 def test_build_command_counts_blocking_findings(tmp_path):
-    text = TK101.read_text(encoding="utf-8")
-    # Drop the discharge check valve on P-101A: a PMP rule error.
-    bad = text.replace('{"kind": "tap", "tag": "PI-104A", "root": "ball"},\n        {"kind": "check_valve", "type": "swing"},',
-                       '{"kind": "tap", "tag": "PI-104A", "root": "ball"},', 1)
-    assert bad != text
+    d = json.loads(TK101.read_text(encoding="utf-8"))
+    # A gate valve used to throttle steam: a VLV-02 error, which must count as blocking.
+    steam = next(ln for ln in d["lines"] if ln["seq"] == "2001")
+    steam["items"].append({"kind": "valve", "type": "gate", "role": "throttle"})
     m = tmp_path / "model.json"
-    m.write_text(bad, encoding="utf-8")
+    m.write_text(json.dumps(d), encoding="utf-8")
     assert cli.build(m, tmp_path / "out", render=False) >= 1

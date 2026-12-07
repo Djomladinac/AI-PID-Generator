@@ -214,17 +214,27 @@ def _suppressed(rule_id: str, subjects) -> bool:
     return False
 
 
-def run(model: PidModel, profile: Optional[Profile] = None, only: Optional[set[str]] = None) -> list[Finding]:
+def run_detailed(model: PidModel, profile: Optional[Profile] = None, only: Optional[set[str]] = None):
+    """[(finding, subjects)] and the Context they refer to (over the expanded model)."""
     from . import checks  # noqa: F401  (registers the rules)
 
     profile = profile or Profile.load(model.profile)
+    if not model.expanded:
+        from ..templates import expand
+
+        model = expand(model, profile)
     ctx = Context(model, profile)
-    findings: list[Finding] = []
+    out = []
     for rid, rd in RULES.items():
         if only and rid not in only:
             continue
         for message, where, subjects in rd.fn(ctx):
             if not _suppressed(rid, subjects):
-                findings.append(Finding(rid, rd.severity, where, message))
+                out.append((Finding(rid, rd.severity, where, message), tuple(subjects or ())))
     order = {"error": 0, "warning": 1}
-    return sorted(findings, key=lambda f: (order.get(f.severity, 2), f.rule, f.where))
+    out.sort(key=lambda fs: (order.get(fs[0].severity, 2), fs[0].rule, fs[0].where))
+    return out, ctx
+
+
+def run(model: PidModel, profile: Optional[Profile] = None, only: Optional[set[str]] = None) -> list[Finding]:
+    return [f for f, _ in run_detailed(model, profile, only)[0]]

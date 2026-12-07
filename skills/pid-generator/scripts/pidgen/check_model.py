@@ -25,16 +25,25 @@ def check(model: PidModel, profile: Profile | None = None) -> list[Finding]:
 
 
 def basis_register(model: PidModel) -> list[tuple[str, str, str]]:
-    """(where, rule, reason) for every basis recorded in the model."""
+    """(where, rule, reason) for every basis recorded in the model, and every change elaborate made."""
+    if not model.expanded:
+        from .templates import expand
+
+        model = expand(model)
     out = []
 
     def add(where, obj):
-        for b in obj.basis:
+        for b in getattr(obj, "basis", None) or ():
             out.append((where, b.rule or "-", b.reason))
+        origin = getattr(obj, "origin", None) or ""
+        if origin.startswith("elaborate:"):
+            out.append((where, origin.split(":", 1)[1].split()[0], "Added or changed by elaborate: an assumption to confirm"))
 
     for e in model.equipment:
         add(e.tag, e)
         for n in e.nozzles:
+            if n.origin:
+                add(f"{e.tag}:{n.id}", n)
             for it in n.items:
                 add(f"{e.tag}:{n.id} {it.tag or it.kind}", it)
     for ln in model.lines:

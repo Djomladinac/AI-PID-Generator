@@ -75,10 +75,10 @@ ItemKind = Literal[
     "restriction_orifice", "tee", "cap", "plug", "hose_connection", "flame_arrester",
     "expansion_joint", "other",
 ]
-Role = Literal["block", "bypass", "throttle", "bleed", "drain", "vent", "test", "root"]
+Role = Literal["block", "bypass", "throttle", "bleed", "drain", "vent", "test", "root", "sample"]
 Position = Literal["NO", "NC", "LO", "LC", "CSO", "CSC"]
 Fail = Literal["FO", "FC", "FL", "FI"]
-End = Literal["plug", "cap", "blind", "closed", "open", "hub"]
+End = Literal["plug", "cap", "blind", "closed", "open", "hub", "sample"]
 Location = Literal["field", "panel", "aux-panel", "dcs", "plc", "sis"]
 EquipmentKind = Literal[
     "vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
@@ -87,7 +87,7 @@ EquipmentKind = Literal[
 ]
 
 #: Roles whose items hang off the line instead of sitting in the flow path.
-SIDE_ROLES = frozenset({"bleed", "drain", "vent", "test", "root"})
+SIDE_ROLES = frozenset({"bleed", "drain", "vent", "test", "root", "sample"})
 #: Kinds that are always off the flow path.
 SIDE_KINDS = frozenset({"tap", "thermowell"})
 #: Equipment that contains pressure and so needs a relief path, vents and drains.
@@ -156,6 +156,7 @@ class Item(_M):
     set_pressure_barg: Optional[float] = None
     note: Optional[str] = None
     basis: list[Basis] = []
+    origin: Optional[str] = Field(None, description="Set by code: the template or elaborate rule that added it")
 
     @property
     def in_path(self) -> bool:
@@ -170,6 +171,7 @@ class Nozzle(_M):
     pos: Optional[float] = Field(None, description="Layout: 0..1 along that face (left to right, or top to bottom)")
     fluid: Optional[str] = Field(None, description="Fluid on this nozzle's side (coil, jacket, tube side) when it is not the main contents")
     items: list[Item] = []
+    origin: Optional[str] = Field(None, description="Set by code: the template or elaborate rule that added it")
 
 
 class Equipment(_M):
@@ -192,9 +194,22 @@ class Equipment(_M):
     box: Optional[Point] = Field(None, description="Layout: width and height to draw it at")
     notes: list[str] = []
     basis: list[Basis] = []
+    origin: Optional[str] = Field(None, description="Set by code: the template that added it")
 
     def nozzle(self, nid: str) -> Optional[Nozzle]:
         return next((n for n in self.nozzles if n.id == nid), None)
+
+
+class Use(BaseModel):
+    """A template call: ``{"use": "cv_station", "tag": "LV-101", "fail": "FC"}``.
+
+    In a line's ``items`` it expands to items (and sometimes extra lines, such
+    as a bypass). In ``assemblies`` it expands to equipment, lines and
+    instruments. ``pidgen.templates`` documents each template's options.
+    """
+
+    model_config = ConfigDict(extra="allow")
+    use: str
 
 
 class Line(_M):
@@ -206,11 +221,12 @@ class Line(_M):
     fluid: str
     from_: str = Field(alias="from")
     to: str
-    items: list[Item] = []
+    items: list[Union[Item, Use]] = []
     sheet: Optional[str] = None
     layout: LineLayout = LineLayout()
     notes: list[str] = []
     basis: list[Basis] = []
+    origin: Optional[str] = Field(None, description="Set by code: the template that added it")
 
 
 class Instrument(_M):
@@ -222,6 +238,7 @@ class Instrument(_M):
     at: Optional[Point] = Field(None, description="Layout: balloon centre for an instrument with no process tap")
     note: Optional[str] = None
     basis: list[Basis] = []
+    origin: Optional[str] = Field(None, description="Set by code: the template or elaborate rule that added it")
 
 
 class Loop(_M):
@@ -274,11 +291,24 @@ class PidModel(_M):
     sheets: list[Sheet] = []
     notes: list[str] = []
     holds: list[str] = []
+    assemblies: list[Use] = Field([], description="Template calls that add equipment and lines: pump_set, vessel_basics ...")
+
+    @property
+    def expanded(self) -> bool:
+        return not self.assemblies and not any(isinstance(it, Use) for ln in self.lines for it in ln.items)
 
 
-def load(path) -> PidModel:
+def load_raw(path) -> PidModel:
+    """The model as written, with template calls not yet expanded."""
     with open(path, encoding="utf-8") as f:
         return PidModel.model_validate(json.load(f))
+
+
+def load(path, profile=None) -> PidModel:
+    """The model with every template call expanded: what the checks, sheets and exports use."""
+    from .templates import expand
+
+    return expand(load_raw(path), profile)
 
 
 def schema() -> dict:

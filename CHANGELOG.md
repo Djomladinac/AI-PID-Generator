@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-Single-sheet P&IDs, drawn from a checked model and reviewed. Multi-sheet sets, templates, DEXPI export and lists follow. See `docs/PLAN.md`.
+Single-sheet P&IDs, drawn from a checked model and reviewed, with templates for repeated arrangements. Multi-sheet sets, DEXPI export and lists follow. See `docs/PLAN.md`.
 
 - Symbol library: the 52 CC0 symbols from the PFD generator (local `main`, 79ae93a), with the same file contract, so new symbols can flow back.
 - Drawing engine: `pidgen.draw` (the PFD generator's `pid_lib.py`), `pidgen.symbols`, `pidgen.check_layout` and `pidgen.contact_sheet`, now importable as one package.
@@ -36,3 +36,11 @@ Single-sheet P&IDs, drawn from a checked model and reviewed. Multi-sheet sets, t
 - `references/review-checklist.md`: the code checks, the visual checks, and which layout hint fixes which problem.
 - Model layout hints: `Equipment.at`, `box`; `Nozzle.side`, `pos`; `Line.layout` (start, end, via, pin, flip); `Instrument.at`; `Interlock.at`; sheet revisions and status.
 - The TK-101 example is laid out and built (`examples/tk101/out/`), with no findings from any check.
+- Templates (`pidgen.templates`, `references/templates.md`): twelve arrangements written once from the practice rules and called from the model with `{"use": ...}`:
+  - in a line: `cv_station`, `dbb`, `battery_limit`, `orifice_run`, `trap_station`, `psv_station`, `utility_connection`, `sample_point`
+  - as assemblies: `pump_set`, `vessel_basics`, `level_bridle`, `utility_station`
+  - options are validated per template; company defaults (station style, bypass size limit, block valve body by size, closures) come from the profile's `policy`
+  - everything a template adds carries `origin`; `pidgen expand` writes or lists the expansion
+- `pidgen elaborate`: fixes findings that have one obvious answer (missing vents and drains, root valves, suction strainers, discharge gauges, CV bleeds, relief CSO marks, eccentric suction reducers, battery-limit isolation) in the model as written, marks each as an assumption in the register, and lists the judgment calls it leaves alone.
+- `pidgen check`, `pidgen elaborate` and `pidgen expand` subcommands.
+- The TK-101 example is written with templates.

@@ -1,6 +1,6 @@
 # Review: TK-101 Hydrolysate hold tank and transfer pumps
 
-Model: `../examples/tk101/model.json`
+Model: `examples/tk101/model.json`
 
 ## 1. Engineering practices (check_model)
 

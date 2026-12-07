@@ -4,219 +4,624 @@
   "title": "TK-101 Hydrolysate hold tank and transfer pumps",
   "profile": "isa-ansi-d",
   "fluids": [
-    {"id": "HYD", "name": "Hydrolysate", "phase": "liquid", "hazards": ["corrosive", "hot"]},
-    {"id": "HYDV", "name": "Hydrolysate vapour", "phase": "vapor", "hazards": ["corrosive", "hot"]},
-    {"id": "LPS", "name": "Low-pressure steam, 3.5 barg", "phase": "steam", "hazards": ["hot"], "utility": true},
-    {"id": "SC", "name": "Steam condensate", "phase": "condensate", "hazards": ["hot"], "utility": true},
-    {"id": "N2", "name": "Nitrogen", "phase": "gas", "hazards": ["asphyxiant"], "utility": true}
-  ],
-  "sheets": [
-    {"number": "P&ID-101", "title": "TK-101 Hold tank and P-101A/B transfer pumps",
-     "revisions": [{"rev": "A", "date": "2026-12-06", "description": "Issued for review", "by": "Claude"}]}
-  ],
-  "equipment": [
     {
-      "tag": "TK-101", "kind": "vessel", "name": "Hydrolysate hold tank",
-      "contents": "HYD", "design_p_barg": 3.5, "design_t_c": 150, "material": "SS316L",
-      "size": "2.4 m ID x 4.0 m T/T", "relief": "PSV-101", "sheet": "P&ID-101", "at": [1200, 1150], "box": [380, 650],
-      "nozzles": [
-        {"id": "N1", "side": "up", "pos": 0.0, "service": "inlet", "size": 3},
-        {"id": "N2", "side": "down", "pos": 0.4, "service": "outlet", "size": 4},
-        {"id": "N3", "side": "left", "pos": 0.75, "service": "coil inlet", "size": 2, "fluid": "LPS"},
-        {"id": "N4", "side": "left", "pos": 1.0, "service": "coil outlet", "size": 1, "fluid": "SC"},
-        {"id": "N5", "side": "up", "pos": 0.55, "service": "relief", "size": 2},
-        {"id": "N6", "side": "right", "pos": 0.1, "service": "recycle return", "size": 1},
-        {"id": "N7", "side": "up", "pos": 0.3, "service": "blanket gas", "size": 1},
-        {"id": "N8", "side": "up", "pos": 1.0, "service": "vent", "size": 1, "items": [
-          {"kind": "valve", "type": "ball", "role": "vent", "end": "blind"}
-        ]},
-        {"id": "N9", "side": "down", "pos": 0.8, "service": "drain", "size": 2, "items": [
-          {"kind": "valve", "type": "ball", "role": "drain", "end": "blind"}
-        ]},
-        {"id": "N10", "side": "right", "pos": 0.7, "service": "instrument", "size": 2, "items": [
-          {"kind": "tap", "tag": "LT-101", "root": "ball"}
-        ]},
-        {"id": "N11", "side": "left", "pos": 0.35, "service": "instrument", "size": 1, "items": [
-          {"kind": "thermowell", "tag": "TT-101"}
-        ]},
-        {"id": "N12", "side": "right", "pos": 0.25, "service": "instrument", "size": 1, "items": [
-          {"kind": "tap", "tag": "PT-102", "root": "ball"}
-        ]},
-        {"id": "N13", "side": "right", "pos": 0.45, "service": "instrument", "size": 2, "items": [
-          {"kind": "tap", "tag": "LSHH-103", "root": "ball"}
-        ]},
-        {"id": "M1", "side": "left", "pos": 0.6, "service": "manway", "size": 24}
+      "id": "HYD",
+      "name": "Hydrolysate",
+      "phase": "liquid",
+      "hazards": [
+        "corrosive",
+        "hot"
       ]
     },
     {
-      "tag": "P-101A", "kind": "pump-centrifugal", "name": "Hydrolysate transfer pump",
-      "contents": "HYD", "driver": "motor 7.5 kW", "size": "20 m3/h @ 35 m",
-      "min_flow_risk": true, "sheet": "P&ID-101", "at": [1560, 1960],
-      "nozzles": [{"id": "suction", "size": 3}, {"id": "discharge", "size": 2}]
+      "id": "HYDV",
+      "name": "Hydrolysate vapour",
+      "phase": "vapor",
+      "hazards": [
+        "corrosive",
+        "hot"
+      ]
     },
     {
-      "tag": "P-101B", "kind": "pump-centrifugal", "name": "Hydrolysate transfer pump (spare)",
-      "contents": "HYD", "driver": "motor 7.5 kW", "size": "20 m3/h @ 35 m",
-      "min_flow_risk": true, "sheet": "P&ID-101", "at": [1900, 1960],
-      "nozzles": [{"id": "suction", "size": 3}, {"id": "discharge", "size": 2}]
+      "id": "LPS",
+      "name": "Low-pressure steam, 3.5 barg",
+      "phase": "steam",
+      "hazards": [
+        "hot"
+      ],
+      "utility": true
+    },
+    {
+      "id": "SC",
+      "name": "Steam condensate",
+      "phase": "condensate",
+      "hazards": [
+        "hot"
+      ],
+      "utility": true
+    },
+    {
+      "id": "N2",
+      "name": "Nitrogen",
+      "phase": "gas",
+      "hazards": [
+        "asphyxiant"
+      ],
+      "utility": true
+    }
+  ],
+  "sheets": [
+    {
+      "number": "P&ID-101",
+      "title": "TK-101 Hold tank and P-101A/B transfer pumps",
+      "revisions": [
+        {
+          "rev": "A",
+          "date": "2026-12-06",
+          "description": "Issued for review",
+          "by": "Claude"
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "tag": "TK-101",
+      "kind": "vessel",
+      "name": "Hydrolysate hold tank",
+      "contents": "HYD",
+      "design_p_barg": 3.5,
+      "design_t_c": 150,
+      "material": "SS316L",
+      "size": "2.4 m ID x 4.0 m T/T",
+      "relief": "PSV-101",
+      "sheet": "P&ID-101",
+      "at": [
+        1200,
+        1150
+      ],
+      "box": [
+        380,
+        650
+      ],
+      "nozzles": [
+        {
+          "id": "N1",
+          "side": "up",
+          "pos": 0.0,
+          "service": "inlet",
+          "size": 3
+        },
+        {
+          "id": "N2",
+          "side": "down",
+          "pos": 0.4,
+          "service": "outlet",
+          "size": 4
+        },
+        {
+          "id": "N3",
+          "side": "left",
+          "pos": 0.75,
+          "service": "coil inlet",
+          "size": 2,
+          "fluid": "LPS"
+        },
+        {
+          "id": "N4",
+          "side": "left",
+          "pos": 1.0,
+          "service": "coil outlet",
+          "size": 1,
+          "fluid": "SC"
+        },
+        {
+          "id": "N5",
+          "side": "up",
+          "pos": 0.55,
+          "service": "relief",
+          "size": 2
+        },
+        {
+          "id": "N6",
+          "side": "right",
+          "pos": 0.1,
+          "service": "recycle return",
+          "size": 1
+        },
+        {
+          "id": "N7",
+          "side": "up",
+          "pos": 0.3,
+          "service": "blanket gas",
+          "size": 1
+        },
+        {
+          "id": "N10",
+          "side": "right",
+          "pos": 0.7,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LT-101",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "side": "left",
+          "pos": 0.35,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "thermowell",
+              "tag": "TT-101"
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "side": "right",
+          "pos": 0.25,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "PT-102",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "side": "right",
+          "pos": 0.45,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LSHH-103",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "M1",
+          "side": "left",
+          "pos": 0.6,
+          "service": "manway",
+          "size": 24
+        }
+      ]
     }
   ],
   "lines": [
     {
-      "seq": "1001", "layout": {"start": [200, 640], "start_dir": "right", "pin": {"XV-103": 760}}, "size": 3, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "bl:Feed from hydrolysis reactor R-100", "to": "TK-101:N1",
+      "seq": "1001",
+      "layout": {
+        "start": [
+          200,
+          640
+        ],
+        "start_dir": "right",
+        "pin": {
+          "XV-103": 760
+        }
+      },
+      "size": 3,
+      "service": "PL",
+      "spec": "B1A",
+      "insulation": "IH",
+      "fluid": "HYD",
+      "from": "bl:Feed from hydrolysis reactor R-100",
+      "to": "TK-101:N1",
       "items": [
-        {"kind": "valve", "type": "ball", "role": "block"},
-        {"kind": "valve", "type": "ball", "role": "bleed", "end": "cap"},
-        {"kind": "blind", "type": "spectacle"},
-        {"kind": "control_valve", "tag": "XV-103", "type": "ball", "fail": "FC", "sis": true,
-         "basis": [{"rule": "CV-02", "reason": "On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass"}]}
+        {
+          "use": "battery_limit"
+        },
+        {
+          "kind": "control_valve",
+          "tag": "XV-103",
+          "type": "ball",
+          "fail": "FC",
+          "sis": true,
+          "basis": [
+            {
+              "rule": "CV-02",
+              "reason": "On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass"
+            }
+          ]
+        }
       ]
     },
     {
-      "seq": "1002", "layout": {"via": [[null, 1640], [1700, null]], "pin": {"T1": 360}}, "size": 4, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "TK-101:N2", "to": "P-101B:suction",
+      "seq": "1009",
+      "layout": {
+        "end": [
+          2560,
+          560
+        ],
+        "end_dir": "right",
+        "pin": {
+          "PSV-101": 190
+        }
+      },
+      "size": 2,
+      "service": "FL",
+      "spec": "B1A",
+      "fluid": "HYDV",
+      "from": "TK-101:N5",
+      "to": "utility:Flare header",
       "items": [
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "tee", "id": "T1"},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "strainer", "type": "temporary"},
-        {"kind": "reducer", "type": "eccentric", "size": 3}
+        {
+          "use": "psv_station",
+          "tag": "PSV-101",
+          "set_pressure_barg": 3.5,
+          "outlet_size": 3
+        }
       ]
     },
     {
-      "seq": "1003", "layout": {"pin": {"label": 110}}, "size": 4, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "tee:T1", "to": "P-101A:suction",
+      "seq": "2001",
+      "layout": {
+        "start": [
+          200,
+          null
+        ],
+        "start_dir": "right"
+      },
+      "size": 2,
+      "service": "LS",
+      "spec": "S1A",
+      "insulation": "IP",
+      "fluid": "LPS",
+      "from": "utility:LP steam header",
+      "to": "TK-101:N3",
       "items": [
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "strainer", "type": "temporary"},
-        {"kind": "reducer", "type": "eccentric", "size": 3}
+        {
+          "kind": "valve",
+          "type": "gate",
+          "role": "block"
+        },
+        {
+          "use": "orifice_run",
+          "fe": "FE-201"
+        },
+        {
+          "use": "cv_station",
+          "tag": "FV-201",
+          "fail": "FC",
+          "size": 1,
+          "bypass_seq": "2002"
+        }
       ]
     },
     {
-      "seq": "1004", "layout": {"pin": {"PI-104A": 140}}, "size": 3, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "P-101A:discharge", "to": "tee:T3",
+      "seq": "2003",
+      "layout": {
+        "end": [
+          200,
+          1560
+        ],
+        "end_dir": "left",
+        "via": [
+          [
+            985,
+            null
+          ]
+        ]
+      },
+      "size": 1,
+      "service": "SC",
+      "spec": "S1A",
+      "insulation": "IP",
+      "fluid": "SC",
+      "from": "TK-101:N4",
+      "to": "utility:LP condensate return",
       "items": [
-        {"kind": "reducer", "type": "concentric", "size": 3},
-        {"kind": "tap", "tag": "PI-104A", "root": "ball"},
-        {"kind": "check_valve", "type": "swing"},
-        {"kind": "valve", "type": "gate", "role": "block"}
+        {
+          "use": "trap_station"
+        }
       ]
     },
     {
-      "seq": "1005", "layout": {"via": [[null, 1200]], "end": [2585, 1200], "end_dir": "right", "pin": {"PI-104B": 140, "T3": 435, "T5": 560, "T6": 765}, "flip": "vertical"}, "size": 3, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "P-101B:discharge", "to": "bl:Product to storage tank TK-200",
+      "seq": "3001",
+      "layout": {
+        "start": [
+          200,
+          520
+        ],
+        "start_dir": "right",
+        "pin": {
+          "label": 300
+        }
+      },
+      "size": 1,
+      "service": "N",
+      "spec": "G1A",
+      "fluid": "N2",
+      "from": "utility:Nitrogen header",
+      "to": "TK-101:N7",
       "items": [
-        {"kind": "reducer", "type": "concentric", "size": 3},
-        {"kind": "tap", "tag": "PI-104B", "root": "ball"},
-        {"kind": "check_valve", "type": "swing"},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "tee", "id": "T3"},
-        {"kind": "tee", "id": "T5"},
-        {"kind": "tee", "id": "T6"},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "valve", "type": "ball", "role": "bleed", "end": "cap"},
-        {"kind": "reducer", "type": "concentric", "size": 2},
-        {"kind": "control_valve", "tag": "LV-101", "type": "globe", "fail": "FC", "size": 2,
-         "basis": [{"reason": "Fail closed holds inventory; on air failure the tank cannot drain the pumps dry, and LSHH-103 trips the feed on high level"}]},
-        {"kind": "reducer", "type": "concentric", "size": 3},
-        {"kind": "valve", "type": "ball", "role": "bleed", "end": "cap"},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "tee", "id": "T7"},
-        {"kind": "valve", "type": "ball", "role": "block"},
-        {"kind": "valve", "type": "ball", "role": "bleed", "end": "cap"},
-        {"kind": "blind", "type": "spectacle"}
-      ]
-    },
-    {
-      "seq": "1007", "size": 3, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "tee:T6", "to": "tee:T7",
-      "items": [{"kind": "valve", "type": "globe", "role": "bypass", "position": "NC"}]
-    },
-    {
-      "seq": "1008", "layout": {"via": [[1540, null]], "pin": {"label": 120}}, "size": 1, "service": "PL", "spec": "B1A", "insulation": "IH", "fluid": "HYD",
-      "from": "tee:T5", "to": "TK-101:N6",
-      "items": [
-        {"kind": "restriction_orifice", "tag": "RO-101"},
-        {"kind": "valve", "type": "ball", "role": "block"}
-      ],
-      "notes": ["Minimum-flow recycle sized for the larger pump's minimum continuous flow"]
-    },
-    {
-      "seq": "1009", "layout": {"end": [2560, 560], "end_dir": "right", "pin": {"PSV-101": 190}}, "size": 2, "service": "FL", "spec": "B1A", "fluid": "HYDV",
-      "from": "TK-101:N5", "to": "utility:Flare header",
-      "items": [
-        {"kind": "valve", "type": "gate", "role": "block", "position": "CSO"},
-        {"kind": "psv", "tag": "PSV-101", "set_pressure_barg": 3.5},
-        {"kind": "reducer", "type": "concentric", "size": 3},
-        {"kind": "valve", "type": "gate", "role": "block", "position": "CSO"}
-      ]
-    },
-    {
-      "seq": "2001", "layout": {"start": [200, null], "start_dir": "right"}, "size": 2, "service": "LS", "spec": "S1A", "insulation": "IP", "fluid": "LPS",
-      "from": "utility:LP steam header", "to": "TK-101:N3",
-      "items": [
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "flow_element", "tag": "FE-201", "type": "orifice"},
-        {"kind": "tap", "tag": "FT-201", "root": "needle"},
-        {"kind": "tee", "id": "T8"},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "valve", "type": "ball", "role": "drain", "end": "cap"},
-        {"kind": "reducer", "type": "concentric", "size": 1},
-        {"kind": "control_valve", "tag": "FV-201", "type": "globe", "fail": "FC", "size": 1},
-        {"kind": "reducer", "type": "concentric", "size": 2},
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "tee", "id": "T9"}
-      ]
-    },
-    {
-      "seq": "2002", "size": 2, "service": "LS", "spec": "S1A", "insulation": "IP", "fluid": "LPS",
-      "from": "tee:T8", "to": "tee:T9",
-      "items": [{"kind": "valve", "type": "globe", "role": "bypass", "position": "NC"}]
-    },
-    {
-      "seq": "2003", "layout": {"end": [200, 1560], "end_dir": "left", "via": [[985, null]]}, "size": 1, "service": "SC", "spec": "S1A", "insulation": "IP", "fluid": "SC",
-      "from": "TK-101:N4", "to": "utility:LP condensate return",
-      "items": [
-        {"kind": "valve", "type": "gate", "role": "block"},
-        {"kind": "strainer", "type": "y"},
-        {"kind": "steam_trap", "type": "ft"},
-        {"kind": "valve", "type": "ball", "role": "test", "end": "open"},
-        {"kind": "check_valve", "type": "lift"},
-        {"kind": "valve", "type": "gate", "role": "block"}
-      ]
-    },
-    {
-      "seq": "3001", "layout": {"start": [200, 520], "start_dir": "right", "pin": {"label": 300}}, "size": 1, "service": "N", "spec": "G1A", "fluid": "N2",
-      "from": "utility:Nitrogen header", "to": "TK-101:N7",
-      "items": [
-        {"kind": "valve", "type": "ball", "role": "block"},
-        {"kind": "valve", "type": "ball", "role": "bleed", "end": "cap"},
-        {"kind": "valve", "type": "ball", "role": "block"},
-        {"kind": "check_valve", "type": "lift"}
+        {
+          "use": "utility_connection"
+        }
       ]
     }
   ],
   "instruments": [
-    {"tag": "LT-101", "location": "field"},
-    {"tag": "LIC-101", "location": "dcs", "alarms": ["H", "L"], "at": [1740, 1060]},
-    {"tag": "TT-101", "location": "field"},
-    {"tag": "TIC-101", "location": "dcs", "alarms": ["H"], "at": [800, 900]},
-    {"tag": "FT-201", "location": "field"},
-    {"tag": "FIC-201", "location": "dcs", "at": [600, 1020]},
-    {"tag": "PI-104A", "location": "field"},
-    {"tag": "PI-104B", "location": "field"},
-    {"tag": "PT-102", "location": "field", "alarms": ["H"]},
-    {"tag": "LSHH-103", "location": "sis", "sis": true}
+    {
+      "tag": "LT-101",
+      "location": "field"
+    },
+    {
+      "tag": "LIC-101",
+      "location": "dcs",
+      "alarms": [
+        "H",
+        "L"
+      ],
+      "at": [
+        1740,
+        1060
+      ]
+    },
+    {
+      "tag": "TT-101",
+      "location": "field"
+    },
+    {
+      "tag": "TIC-101",
+      "location": "dcs",
+      "alarms": [
+        "H"
+      ],
+      "at": [
+        800,
+        900
+      ]
+    },
+    {
+      "tag": "FIC-201",
+      "location": "dcs",
+      "at": [
+        600,
+        1020
+      ]
+    },
+    {
+      "tag": "PT-102",
+      "location": "field",
+      "alarms": [
+        "H"
+      ]
+    },
+    {
+      "tag": "LSHH-103",
+      "location": "sis",
+      "sis": true
+    }
   ],
   "loops": [
-    {"id": "L-101", "measurement": "LT-101", "controller": "LIC-101", "final": ["LV-101"]},
-    {"id": "T-101", "kind": "cascade", "measurement": "TT-101", "controller": "TIC-101", "final": ["FIC-201"]},
-    {"id": "F-201", "kind": "cascade", "measurement": "FT-201", "controller": "FIC-201", "final": ["FV-201"], "master": "T-101"}
+    {
+      "id": "L-101",
+      "measurement": "LT-101",
+      "controller": "LIC-101",
+      "final": [
+        "LV-101"
+      ]
+    },
+    {
+      "id": "T-101",
+      "kind": "cascade",
+      "measurement": "TT-101",
+      "controller": "TIC-101",
+      "final": [
+        "FIC-201"
+      ]
+    },
+    {
+      "id": "F-201",
+      "kind": "cascade",
+      "measurement": "FT-201",
+      "controller": "FIC-201",
+      "final": [
+        "FV-201"
+      ],
+      "master": "T-101"
+    }
   ],
   "interlocks": [
-    {"id": "I-101", "causes": ["LSHH-103"], "effects": ["XV-103"], "sis": true, "note": "High-high level closes the feed", "at": [1610, 745]}
+    {
+      "id": "I-101",
+      "causes": [
+        "LSHH-103"
+      ],
+      "effects": [
+        "XV-103"
+      ],
+      "sis": true,
+      "note": "High-high level closes the feed",
+      "at": [
+        1610,
+        745
+      ]
+    }
   ],
-  "notes": ["HPV and LPD per piping specification."],
-  "holds": ["PSV-101 set pressure and size pending relief study."]
+  "notes": [
+    "HPV and LPD per piping specification."
+  ],
+  "holds": [
+    "PSV-101 set pressure and size pending relief study."
+  ],
+  "assemblies": [
+    {
+      "use": "vessel_basics",
+      "equipment": "TK-101",
+      "vent": {
+        "side": "up",
+        "pos": 1.0,
+        "size": 1,
+        "type": "ball"
+      },
+      "drain": {
+        "side": "down",
+        "pos": 0.8,
+        "size": 2,
+        "type": "ball"
+      }
+    },
+    {
+      "use": "pump_set",
+      "tags": [
+        "P-101A",
+        "P-101B"
+      ],
+      "name": "Hydrolysate transfer pump",
+      "contents": "HYD",
+      "driver": "motor 7.5 kW",
+      "size": "20 m3/h @ 35 m",
+      "min_flow_risk": true,
+      "sheet": "P&ID-101",
+      "at": [
+        [
+          1560,
+          1960
+        ],
+        [
+          1900,
+          1960
+        ]
+      ],
+      "from": "TK-101:N2",
+      "to": "bl:Product to storage tank TK-200",
+      "suction_nozzle": 3,
+      "discharge_nozzle": 2,
+      "gauges": [
+        "PI-104A",
+        "PI-104B"
+      ],
+      "suction": {
+        "seq": "1002",
+        "size": 4,
+        "service": "PL",
+        "spec": "B1A",
+        "insulation": "IH",
+        "fluid": "HYD",
+        "layout": {
+          "via": [
+            [
+              null,
+              1640
+            ],
+            [
+              1700,
+              null
+            ]
+          ],
+          "pin": {
+            "P-101A-S": 360
+          }
+        }
+      },
+      "suction_branches": [
+        {
+          "seq": "1003",
+          "size": 4,
+          "service": "PL",
+          "spec": "B1A",
+          "insulation": "IH",
+          "fluid": "HYD",
+          "layout": {
+            "pin": {
+              "label": 110
+            }
+          }
+        }
+      ],
+      "discharge": {
+        "seq": "1005",
+        "size": 3,
+        "service": "PL",
+        "spec": "B1A",
+        "insulation": "IH",
+        "fluid": "HYD",
+        "layout": {
+          "via": [
+            [
+              null,
+              1200
+            ]
+          ],
+          "end": [
+            2585,
+            1200
+          ],
+          "end_dir": "right",
+          "pin": {
+            "PI-104B": 140,
+            "P-101A-D": 435,
+            "P-101B-MF": 560,
+            "LV-101-T1": 765
+          },
+          "flip": "vertical"
+        },
+        "items": [
+          {
+            "use": "cv_station",
+            "tag": "LV-101",
+            "fail": "FC",
+            "size": 2,
+            "bypass_seq": "1007",
+            "basis": [
+              {
+                "reason": "Fail closed holds inventory; on air failure the tank cannot drain the pumps dry, and LSHH-103 trips the feed on high level"
+              }
+            ]
+          },
+          {
+            "use": "battery_limit"
+          }
+        ]
+      },
+      "discharge_branches": [
+        {
+          "seq": "1004",
+          "size": 3,
+          "service": "PL",
+          "spec": "B1A",
+          "insulation": "IH",
+          "fluid": "HYD",
+          "layout": {
+            "pin": {
+              "PI-104A": 140
+            }
+          }
+        }
+      ],
+      "min_flow": {
+        "to": "TK-101:N6",
+        "seq": "1008",
+        "size": 1,
+        "ro": "RO-101",
+        "layout": {
+          "via": [
+            [
+              1540,
+              null
+            ]
+          ],
+          "pin": {
+            "label": 120
+          }
+        }
+      }
+    }
+  ]
 }
