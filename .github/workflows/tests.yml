@@ -1,4 +1,4 @@
-name: Tests
+name: tests
 
 on:
   push:
@@ -7,20 +7,28 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e ".[dev]"
-      - run: python skills/pid-generator/scripts/pidgen/symbols.py --check
-      - run: pytest -q
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Check the symbol library
+        run: python skills/pid-generator/scripts/pidgen/symbols.py --check
+      - name: Test
+        run: python -m pytest -q
       - name: Build the examples (quality gate)
         working-directory: skills/pid-generator
+        shell: bash
         run: |
-          python -m pidgen build examples/tk101/model.json -o /tmp/tk101 --no-render
-          python -m pidgen build examples/c201/model.json -o /tmp/c201 --no-render
+          python -m pidgen build examples/tk101/model.json -o "$RUNNER_TEMP/tk101" --no-render
+          python -m pidgen build examples/c201/model.json -o "$RUNNER_TEMP/c201" --no-render
