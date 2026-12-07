@@ -2,7 +2,7 @@
   "name": "pid-generator symbols",
   "version": "1.1.0",
   "license": "CC0-1.0",
-  "count": 94,
+  "count": 126,
   "frame": {
     "valve_process_line_y": 32,
     "valve_faces_x": [
@@ -38,6 +38,48 @@
         "outlet": [
           120.0,
           29.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/bag-filter",
+      "file": "equipment/bag-filter.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        156.0
+      ],
+      "anchors": {
+        "clean-out": [
+          52.0,
+          4.0
+        ],
+        "dust-out": [
+          52.0,
+          152.0
+        ],
+        "inlet": [
+          4.0,
+          70.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/bin",
+      "file": "equipment/bin.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        112.0
+      ],
+      "anchors": {
+        "discharge": [
+          48.0,
+          108.0
+        ],
+        "top": [
+          48.0,
+          4.0
         ]
       }
     },
@@ -188,6 +230,90 @@
       }
     },
     {
+      "id": "equipment/compressor-reciprocating",
+      "file": "equipment/compressor-reciprocating.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        88.0
+      ],
+      "anchors": {
+        "discharge": [
+          64.0,
+          4.0
+        ],
+        "suction": [
+          40.0,
+          84.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/compressor-screw",
+      "file": "equipment/compressor-screw.svg",
+      "category": "equipment",
+      "size": [
+        112.0,
+        72.0
+      ],
+      "anchors": {
+        "discharge": [
+          108.0,
+          36.0
+        ],
+        "suction": [
+          4.0,
+          36.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/conveyor-belt",
+      "file": "equipment/conveyor-belt.svg",
+      "category": "equipment",
+      "size": [
+        160.0,
+        64.0
+      ],
+      "anchors": {
+        "discharge": [
+          156.0,
+          44.0
+        ],
+        "feed": [
+          24.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/cooling-tower",
+      "file": "equipment/cooling-tower.svg",
+      "category": "equipment",
+      "size": [
+        120.0,
+        140.0
+      ],
+      "anchors": {
+        "blowdown": [
+          60.0,
+          136.0
+        ],
+        "makeup": [
+          4.0,
+          104.0
+        ],
+        "water-in": [
+          116.0,
+          48.0
+        ],
+        "water-out": [
+          116.0,
+          122.0
+        ]
+      }
+    },
+    {
       "id": "equipment/cyclone",
       "file": "equipment/cyclone.svg",
       "category": "equipment",
@@ -211,6 +337,98 @@
       }
     },
     {
+      "id": "equipment/driver-motor",
+      "file": "equipment/driver-motor.svg",
+      "category": "equipment",
+      "size": [
+        64.0,
+        48.0
+      ],
+      "anchors": {
+        "shaft": [
+          60.0,
+          24.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/driver-steam-turbine",
+      "file": "equipment/driver-steam-turbine.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        72.0
+      ],
+      "anchors": {
+        "exhaust": [
+          68.0,
+          68.0
+        ],
+        "shaft": [
+          92.0,
+          36.0
+        ],
+        "steam-in": [
+          28.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/drum-knockout-boot",
+      "file": "equipment/drum-knockout-boot.svg",
+      "category": "equipment",
+      "size": [
+        168.0,
+        104.0
+      ],
+      "anchors": {
+        "drain": [
+          84.0,
+          100.0
+        ],
+        "inlet": [
+          36.0,
+          4.0
+        ],
+        "side": [
+          164.0,
+          40.0
+        ],
+        "vapour-out": [
+          132.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/dryer-rotary",
+      "file": "equipment/dryer-rotary.svg",
+      "category": "equipment",
+      "size": [
+        176.0,
+        96.0
+      ],
+      "anchors": {
+        "feed": [
+          20.0,
+          4.0
+        ],
+        "gas-in": [
+          4.0,
+          52.0
+        ],
+        "gas-out": [
+          172.0,
+          30.0
+        ],
+        "product": [
+          156.0,
+          92.0
+        ]
+      }
+    },
+    {
       "id": "equipment/ejector",
       "file": "equipment/ejector.svg",
       "category": "equipment",
@@ -230,6 +448,60 @@
         "suction": [
           34.0,
           68.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/exchanger-double-pipe",
+      "file": "equipment/exchanger-double-pipe.svg",
+      "category": "equipment",
+      "size": [
+        128.0,
+        56.0
+      ],
+      "anchors": {
+        "shell-in": [
+          100.0,
+          4.0
+        ],
+        "shell-out": [
+          28.0,
+          52.0
+        ],
+        "tube-in": [
+          4.0,
+          28.0
+        ],
+        "tube-out": [
+          124.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/exchanger-hairpin",
+      "file": "equipment/exchanger-hairpin.svg",
+      "category": "equipment",
+      "size": [
+        128.0,
+        72.0
+      ],
+      "anchors": {
+        "shell-in": [
+          36.0,
+          4.0
+        ],
+        "shell-out": [
+          36.0,
+          68.0
+        ],
+        "tube-in": [
+          4.0,
+          22.0
+        ],
+        "tube-out": [
+          4.0,
+          50.0
         ]
       }
     },
@@ -380,6 +652,63 @@
       }
     },
     {
+      "id": "equipment/pump-diaphragm",
+      "file": "equipment/pump-diaphragm.svg",
+      "category": "equipment",
+      "size": [
+        72.0,
+        88.0
+      ],
+      "anchors": {
+        "discharge": [
+          36.0,
+          4.0
+        ],
+        "suction": [
+          36.0,
+          84.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-gear",
+      "file": "equipment/pump-gear.svg",
+      "category": "equipment",
+      "size": [
+        68.0,
+        72.0
+      ],
+      "anchors": {
+        "discharge": [
+          64.0,
+          36.0
+        ],
+        "suction": [
+          4.0,
+          36.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-metering",
+      "file": "equipment/pump-metering.svg",
+      "category": "equipment",
+      "size": [
+        72.0,
+        80.0
+      ],
+      "anchors": {
+        "discharge": [
+          36.0,
+          4.0
+        ],
+        "suction": [
+          36.0,
+          76.0
+        ]
+      }
+    },
+    {
       "id": "equipment/pump-positive-displacement",
       "file": "equipment/pump-positive-displacement.svg",
       "category": "equipment",
@@ -395,6 +724,63 @@
         "suction": [
           4.0,
           53.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-screw",
+      "file": "equipment/pump-screw.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        56.0
+      ],
+      "anchors": {
+        "discharge": [
+          100.0,
+          28.0
+        ],
+        "suction": [
+          4.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-submersible",
+      "file": "equipment/pump-submersible.svg",
+      "category": "equipment",
+      "size": [
+        56.0,
+        104.0
+      ],
+      "anchors": {
+        "discharge": [
+          28.0,
+          4.0
+        ],
+        "suction": [
+          28.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/pump-vertical-inline",
+      "file": "equipment/pump-vertical-inline.svg",
+      "category": "equipment",
+      "size": [
+        64.0,
+        96.0
+      ],
+      "anchors": {
+        "discharge": [
+          60.0,
+          74.0
+        ],
+        "suction": [
+          4.0,
+          74.0
         ]
       }
     },
@@ -457,6 +843,79 @@
       }
     },
     {
+      "id": "equipment/scrubber",
+      "file": "equipment/scrubber.svg",
+      "category": "equipment",
+      "size": [
+        96.0,
+        196.0
+      ],
+      "anchors": {
+        "gas-in": [
+          4.0,
+          152.0
+        ],
+        "gas-out": [
+          48.0,
+          4.0
+        ],
+        "liquid-in": [
+          92.0,
+          44.0
+        ],
+        "liquid-out": [
+          48.0,
+          192.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/silo",
+      "file": "equipment/silo.svg",
+      "category": "equipment",
+      "size": [
+        104.0,
+        164.0
+      ],
+      "anchors": {
+        "discharge": [
+          52.0,
+          160.0
+        ],
+        "top": [
+          52.0,
+          4.0
+        ],
+        "vent": [
+          80.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/sphere",
+      "file": "equipment/sphere.svg",
+      "category": "equipment",
+      "size": [
+        120.0,
+        136.0
+      ],
+      "anchors": {
+        "bottom": [
+          60.0,
+          132.0
+        ],
+        "side": [
+          116.0,
+          60.0
+        ],
+        "top": [
+          60.0,
+          4.0
+        ]
+      }
+    },
+    {
       "id": "equipment/tank-agitated",
       "file": "equipment/tank-agitated.svg",
       "category": "equipment",
@@ -503,6 +962,71 @@
         "top": [
           52.0,
           10.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/tank-dome-roof",
+      "file": "equipment/tank-dome-roof.svg",
+      "category": "equipment",
+      "size": [
+        112.0,
+        136.0
+      ],
+      "anchors": {
+        "bottom": [
+          56.0,
+          130.0
+        ],
+        "side": [
+          104.0,
+          60.0
+        ],
+        "top": [
+          56.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/tank-floating-roof",
+      "file": "equipment/tank-floating-roof.svg",
+      "category": "equipment",
+      "size": [
+        112.0,
+        130.0
+      ],
+      "anchors": {
+        "bottom": [
+          56.0,
+          124.0
+        ],
+        "side": [
+          104.0,
+          60.0
+        ],
+        "top": [
+          56.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/vacuum-pump",
+      "file": "equipment/vacuum-pump.svg",
+      "category": "equipment",
+      "size": [
+        68.0,
+        68.0
+      ],
+      "anchors": {
+        "discharge": [
+          64.0,
+          34.0
+        ],
+        "suction": [
+          4.0,
+          34.0
         ]
       }
     },
@@ -587,6 +1111,29 @@
         "inlet": [
           4.0,
           32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/desuperheater",
+      "file": "fittings/desuperheater.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        56.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ],
+        "water": [
+          24.0,
+          4.0
         ]
       }
     },
@@ -773,6 +1320,25 @@
       }
     },
     {
+      "id": "fittings/rotary-valve",
+      "file": "fittings/rotary-valve.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        64.0
+      ],
+      "anchors": {
+        "inlet": [
+          24.0,
+          4.0
+        ],
+        "outlet": [
+          24.0,
+          60.0
+        ]
+      }
+    },
+    {
       "id": "fittings/sample-point",
       "file": "fittings/sample-point.svg",
       "category": "fittings",
@@ -807,6 +1373,21 @@
       }
     },
     {
+      "id": "fittings/silencer",
+      "file": "fittings/silencer.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        64.0
+      ],
+      "anchors": {
+        "inlet": [
+          24.0,
+          60.0
+        ]
+      }
+    },
+    {
       "id": "fittings/spec-break",
       "file": "fittings/spec-break.svg",
       "category": "fittings",
@@ -828,6 +1409,25 @@
     {
       "id": "fittings/spectacle-blind",
       "file": "fittings/spectacle-blind.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/static-mixer",
+      "file": "fittings/static-mixer.svg",
       "category": "fittings",
       "size": [
         48.0,
@@ -1193,6 +1793,98 @@
     {
       "id": "instruments/flowmeter-magnetic",
       "file": "instruments/flowmeter-magnetic.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "connection": [
+          24.0,
+          6.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/flowmeter-thermal",
+      "file": "instruments/flowmeter-thermal.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "connection": [
+          24.0,
+          6.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/flowmeter-turbine",
+      "file": "instruments/flowmeter-turbine.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "connection": [
+          24.0,
+          6.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/flowmeter-ultrasonic",
+      "file": "instruments/flowmeter-ultrasonic.svg",
+      "category": "instruments",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "connection": [
+          24.0,
+          6.0
+        ],
+        "inlet": [
+          4.0,
+          32.0
+        ],
+        "outlet": [
+          44.0,
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "instruments/flowmeter-venturi",
+      "file": "instruments/flowmeter-venturi.svg",
       "category": "instruments",
       "size": [
         48.0,

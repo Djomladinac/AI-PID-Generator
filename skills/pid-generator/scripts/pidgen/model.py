@@ -73,7 +73,7 @@ ItemKind = Literal[
     "valve", "check_valve", "control_valve", "psv", "rupture_disc", "reducer", "spec_break",
     "strainer", "steam_trap", "blind", "tap", "thermowell", "flow_element", "sight_glass",
     "restriction_orifice", "tee", "cap", "plug", "hose_connection", "flame_arrester",
-    "expansion_joint", "other",
+    "expansion_joint", "static_mixer", "desuperheater", "silencer", "rotary_valve", "other",
 ]
 Role = Literal["block", "bypass", "throttle", "bleed", "drain", "vent", "test", "root", "sample"]
 Position = Literal["NO", "NC", "LO", "LC", "CSO", "CSC"]
@@ -83,7 +83,8 @@ Location = Literal["field", "panel", "aux-panel", "dcs", "plc", "sis"]
 EquipmentKind = Literal[
     "vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
     "air-cooler", "pump-centrifugal", "pump-pd", "compressor", "blower", "filter", "heater",
-    "agitator", "package", "other",
+    "agitator", "package", "sphere", "scrubber", "cooling-tower", "vacuum-pump", "turbine", "motor",
+    "silo", "bin", "conveyor", "dryer", "other",
 ]
 
 #: Roles whose items hang off the line instead of sitting in the flow path.
@@ -91,7 +92,8 @@ SIDE_ROLES = frozenset({"bleed", "drain", "vent", "test", "root", "sample"})
 #: Kinds that are always off the flow path.
 SIDE_KINDS = frozenset({"tap", "thermowell"})
 #: Equipment that contains pressure and so needs a relief path, vents and drains.
-VESSEL_KINDS = frozenset({"vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser"})
+VESSEL_KINDS = frozenset({"vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
+                          "sphere", "scrubber"})
 PUMP_KINDS = frozenset({"pump-centrifugal", "pump-pd"})
 
 
@@ -142,7 +144,7 @@ class Item(_M):
         description="Valve body (gate, globe, ball, butterfly, plug, diaphragm, needle, knife-gate, pinch, angle, "
                     "three-way, dbb, arc); check valve (swing, lift, piston, ball, dual-plate, nozzle, stop-check); "
                     "reducer (concentric, eccentric); strainer (temporary, y, basket); "
-                    "blind (spectacle, spade, spacer, blind-flange); flow element (orifice, magnetic, coriolis, vortex); "
+                    "blind (spectacle, spade, spacer, blind-flange); flow element (orifice, magnetic, coriolis, vortex, venturi, ultrasonic, turbine, thermal); "
                     "trap (ft, ib, td, thermostatic). The full list is pidgen/symbol_map.py")
     role: Optional[Role] = None
     size: Optional[float] = Field(None, description="Inches. For a reducer: the size after it, in flow direction")

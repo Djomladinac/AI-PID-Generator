@@ -64,6 +64,14 @@ EQUIPMENT = {
     "air-cooler": "HeatExchanger", "heater": "HeatExchanger",
     "pump-centrifugal": "CentrifugalPump", "pump-pd": "ReciprocatingPump",
     "compressor": "Compressor", "blower": "Blower", "filter": "Filter", "agitator": "Agitator",
+    "sphere": "Vessel", "scrubber": "ProcessColumn", "cooling-tower": "CoolingTower",
+    "vacuum-pump": "RotaryCompressor", "turbine": "SteamTurbine", "motor": "AlternatingCurrentMotor",
+    "silo": "Silo", "bin": "Silo", "conveyor": "Conveyor", "dryer": "Dryer",
+}
+#: A more exact class where the symbol says more than the kind (a gear pump is a pump-pd).
+EQUIPMENT_BY_SYMBOL = {
+    "equipment/pump-gear": "RotaryPump", "equipment/pump-screw": "RotaryPump",
+    "equipment/compressor-reciprocating": "ReciprocatingCompressor", "equipment/compressor-screw": "RotaryCompressor",
 }
 BODIES = {
     "gate": "GateValve", "knife-gate": "GateValve", "globe": "GlobeValve", "ball": "BallValve",
@@ -71,22 +79,26 @@ BODIES = {
 }
 CHECKS = {"swing": "SwingCheckValve", "stop-check": "GlobeCheckValve"}
 FLOW_ELEMENTS = {"magnetic": "ElectromagneticFlowMeter", "coriolis": "MassFlowMeasuringElement",
-                 "vortex": "VolumeFlowMeasuringElement"}
+                 "vortex": "VolumeFlowMeasuringElement", "venturi": "VenturiTube", "turbine": "TurbineFlowMeter",
+                 "ultrasonic": "VolumeFlowMeasuringElement", "thermal": "MassFlowMeasuringElement"}
 BLINDS = {"blind-flange": "BlindFlange", "spade": "PipeFlangeSpade", "spacer": "PipeFlangeSpacer"}
 SIMPLE_ITEMS = {
     "rupture_disc": "RuptureDisc", "reducer": "PipeReducer", "steam_trap": "SteamTrap", "sight_glass": "SightGlass",
     "restriction_orifice": "RestrictionOrifice", "tee": "PipeTee", "hose_connection": "Hose",
     "flame_arrester": "FlameArrestor", "expansion_joint": "Compensator", "psv": "SpringLoadedGlobeSafetyValve",
+    "silencer": "Silencer",
 }
 CLOSURES = {"blind": "BlindFlange", "cap": "PipeCap", "plug": "PipePlug"}
 
 #: Classes this export declares itself, for things DEXPI 2.0.1 has no class for.
 LOCAL_CLASSES = {
     "UnclassifiedEquipment": "Plant/ProcessEquipment.ProcessEquipment",
-    "UnclassifiedPipingComponent": "Plant/Piping.PipingComponent",
-    "PipeCap": "Plant/Piping.PipingComponent",
-    "PipePlug": "Plant/Piping.PipingComponent",
-    "SpecBreak": "Plant/Piping.PipingComponent",
+    # PipeFitting, not PipingComponent: it is the class that carries PipingComponentName, so a
+    # tagged item DEXPI has no class for (a static mixer, a desuperheater) keeps its tag.
+    "UnclassifiedPipingComponent": "Plant/Piping.PipeFitting",
+    "PipeCap": "Plant/Piping.PipeFitting",
+    "PipePlug": "Plant/Piping.PipeFitting",
+    "SpecBreak": "Plant/Piping.PipeFitting",
 }
 LOCATION = {"field": "Field", "panel": "ControlPanel", "aux-panel": "ControlPanel",
             "dcs": "CentralLocation", "plc": "CentralLocation", "sis": "CentralLocation"}
@@ -205,7 +217,7 @@ class Mapper:
 
     def _equipment(self) -> None:
         for e in self.m.equipment:
-            simple = EQUIPMENT.get(e.kind, "UnclassifiedEquipment")
+            simple = EQUIPMENT_BY_SYMBOL.get(e.symbol or "") or EQUIPMENT.get(e.kind, "UnclassifiedEquipment")
             o = self.obj(simple, e.tag).set("TagName", e.tag)
             design = None
             if e.design_p_barg is not None or e.design_t_c is not None:

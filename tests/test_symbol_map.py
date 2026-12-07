@@ -56,3 +56,15 @@ def test_unknown_type_is_a_model_finding():
     d["lines"][0]["items"][1]["type"] = "sluice"   # XV-103 on line 1001
     got = [f for f in run(PidModel.model_validate(d)) if f.rule == "MODEL"]
     assert any("sluice" in f.message for f in got)
+
+
+def test_every_equipment_kind_has_a_default_symbol():
+    from pidgen import symbols
+    from pidgen.model import EquipmentKind
+    from pidgen.sheet import DEFAULT_SYMBOL
+
+    for kind in typing.get_args(EquipmentKind):
+        if kind in ("agitator", "package", "other"):
+            continue
+        assert kind in DEFAULT_SYMBOL, kind
+        assert DEFAULT_SYMBOL[kind] in symbols.catalog(), DEFAULT_SYMBOL[kind]

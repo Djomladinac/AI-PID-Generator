@@ -53,6 +53,8 @@ BY_KIND_TYPE = {
               None: "fittings/spectacle-blind"},
     "flow_element": {"orifice": "instruments/orifice-plate", "magnetic": "instruments/flowmeter-magnetic",
                      "coriolis": "instruments/flowmeter-coriolis", "vortex": "instruments/flowmeter-vortex",
+                     "venturi": "instruments/flowmeter-venturi", "ultrasonic": "instruments/flowmeter-ultrasonic",
+                     "turbine": "instruments/flowmeter-turbine", "thermal": "instruments/flowmeter-thermal",
                      None: "instruments/orifice-plate"},
     "steam_trap": {"ft": "fittings/steam-trap", "ib": "fittings/steam-trap", "td": "fittings/steam-trap",
                    "thermostatic": "fittings/steam-trap", None: "fittings/steam-trap"},
@@ -69,6 +71,10 @@ BY_KIND = {
     "hose_connection": "fittings/hose-connection",
     "flame_arrester": "fittings/flame-arrester",
     "expansion_joint": "fittings/expansion-joint",
+    "static_mixer": "fittings/static-mixer",
+    "desuperheater": "fittings/desuperheater",
+    "silencer": "fittings/silencer",
+    "rotary_valve": "fittings/rotary-valve",
 }
 
 #: Kinds drawn as something other than a library symbol on the line.

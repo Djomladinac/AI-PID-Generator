@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140"
+     color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
+     data-symbol="equipment/cooling-tower"
+     data-anchor-water-in="116,48" data-anchor-water-out="116,122" data-anchor-makeup="4,104" data-anchor-blowdown="60,136" data-shell="12,20,108,128">
+  <title>Cooling tower, induced draft</title>
+  <desc>Warm water is sprayed over fill and cooled by air drawn up by the fan. The basin
+        needs makeup on level control, blowdown to hold the cycles of concentration, and
+        chemical treatment. Show the fan with its vibration trip.</desc>
+  <style>
+    /* Standalone preview only. scripts/symbols.py strips this on load; the sheet
+       supplies one copy for the whole drawing. */
+    .pid-bg     { fill: #ffffff; }
+    .pid-fill   { fill: #f7f8fa; }
+    .pid-aid    { opacity: 0.7; }
+    .pid-flange { stroke: currentColor; }
+  </style>
+
+  <path d="M20,28 L100,28 L108,112 L12,112 Z" class="pid-bg" fill="#ffffff"/>
+  <rect x="12" y="112" width="96" height="16" class="pid-fill" fill="#f7f8fa"/>
+  <line x1="30" y1="20" x2="90" y2="20" stroke-width="2"/>
+  <line x1="60" y1="20" x2="60" y2="28" stroke-width="1.6"/>
+  <path d="M24,64 L96,64 M22,76 L98,76" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M40,46 L40,52 M60,46 L60,52 M80,46 L80,52" stroke-width="1"/>
+  <g data-nozzle="water-in">
+    <line x1="102" y1="48" x2="116" y2="48"/>
+    <line class="pid-flange" x1="116" y1="43" x2="116" y2="53" stroke-width="2"/>
+  </g>
+  <g data-nozzle="water-out">
+    <line x1="108" y1="122" x2="116" y2="122"/>
+    <line class="pid-flange" x1="116" y1="117" x2="116" y2="127" stroke-width="2"/>
+  </g>
+  <g data-nozzle="makeup">
+    <line x1="12" y1="104" x2="4" y2="104"/>
+    <line class="pid-flange" x1="4" y1="99" x2="4" y2="109" stroke-width="2"/>
+  </g>
+  <g data-nozzle="blowdown">
+    <line x1="60" y1="128" x2="60" y2="136"/>
+    <line class="pid-flange" x1="55" y1="136" x2="65" y2="136" stroke-width="2"/>
+  </g>
+</svg>

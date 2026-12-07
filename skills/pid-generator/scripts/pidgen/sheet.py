@@ -47,6 +47,10 @@ DEFAULT_SYMBOL = {
     "air-cooler": "equipment/air-cooler", "pump-centrifugal": "equipment/pump-centrifugal",
     "pump-pd": "equipment/pump-positive-displacement", "compressor": "equipment/compressor-centrifugal",
     "blower": "equipment/blower-fan", "filter": "equipment/filter", "heater": "equipment/fired-heater",
+    "sphere": "equipment/sphere", "scrubber": "equipment/scrubber", "cooling-tower": "equipment/cooling-tower",
+    "vacuum-pump": "equipment/vacuum-pump", "turbine": "equipment/driver-steam-turbine",
+    "motor": "equipment/driver-motor", "silo": "equipment/silo", "bin": "equipment/bin",
+    "conveyor": "equipment/conveyor-belt", "dryer": "equipment/dryer-rotary",
 }
 DEFAULT_NOZZLE_SIDE = {
     "inlet": "up", "outlet": "down", "vent": "up", "relief": "up", "drain": "down",
