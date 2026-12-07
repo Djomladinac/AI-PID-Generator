@@ -406,12 +406,13 @@ If a machine can read the drawing back into the same topology, the drawing is un
    - Build `from_pfd.py` and the round-trip test against pid-to-kg.
    - Tier 2 symbols.
    - Write the README in house style with the github-repo skill.
-   - *Done, except the README and a blind round trip.* `from_pfd` reads all three PFD-generator examples; the C-201 round trip through pid-to-kg scores 1.00 on tags and flow, 12/12 placement, 6/6 loops (`examples/c201/roundtrip/`); 32 Tier 2 symbols drawn and wired into the model and DEXPI.
+   - *Done, except a blind round trip.* README written in house style. `from_pfd` reads all three PFD-generator examples; the C-201 round trip through pid-to-kg scores 1.00 on tags and flow, 12/12 placement, 6/6 loops (`examples/c201/roundtrip/`); 32 Tier 2 symbols drawn and wired into the model and DEXPI.
 9. **PFD-side follow-ups.** These are separate changes in the PFD repo:
    - Push its local `main`.
    - Narrow the PFD SKILL.md description so it no longer triggers on "P&ID".
    - Remove the `renames: pid-generator → pfd-generator` entry from its marketplace.json. It would hijack the new skill's name.
    - Fix the "50 symbols" text, which should say 52.
+   - *Done as a pull request* (ScottDuncanAI/claude-manufacturing-skills#4): local `main` merged with GitHub's rebrand, the description narrowed, the rename entry already gone after the rebrand, 52 symbols in the text. Merging it is the owner's call.
 
 ## Verification
 - `pytest`:
