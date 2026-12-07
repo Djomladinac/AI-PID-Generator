@@ -461,6 +461,8 @@ class LineData(_P):
     insulation: Optional[str] = None
     fluid: Optional[str] = None
     layout: Optional[LineLayout] = None
+    continued: Optional[LineLayout] = Field(None, description="Layout of the part on the 'to' sheet")
+    sheet_break: Optional[str] = None
     items: list = Field([], description="Extra items (or calls) appended after the template's own")
 
 
@@ -471,6 +473,7 @@ class MinFlow(_P):
     ro: Optional[str] = Field(None, description="Restriction orifice tag; omit for an ARC or FIC recycle given in items")
     items: list = []
     layout: Optional[LineLayout] = None
+    continued: Optional[LineLayout] = Field(None, description="Layout of the part on the 'to' sheet")
     tee: Optional[str] = None
 
 
@@ -545,6 +548,7 @@ def pump_set(ctx: _Ctx, a: PumpSet):
         return Line(seq=ctx.seq(d.seq if d else None, seq_base), size=data.size, service=data.service, spec=data.spec,
                     insulation=data.insulation, fluid=data.fluid or fluid, **{"from": frm}, to=to, sheet=a.sheet,
                     layout=(d.layout if d else None) or LineLayout(),
+                    continued=(d.continued if d else None) or LineLayout(), sheet_break=d.sheet_break if d else None,
                     items=items + _items_or_calls(d.items if d else [], o), origin=o)
 
     def suction_tail():
@@ -603,7 +607,8 @@ def pump_set(ctx: _Ctx, a: PumpSet):
         ctx.lines.append(Line(seq=ctx.seq(mf.seq, dis.seq), size=mf.size, service=a.discharge.service,
                               spec=a.discharge.spec, insulation=a.discharge.insulation,
                               fluid=a.discharge.fluid or fluid, **{"from": f"tee:{mf_tee}"}, to=mf.to, sheet=a.sheet,
-                              layout=mf.layout or LineLayout(), items=mf_items, origin=o,
+                              layout=mf.layout or LineLayout(), continued=mf.continued or LineLayout(),
+                              items=mf_items, origin=o,
                               notes=["Minimum-flow recycle sized for the larger pump's minimum continuous flow"]))
     ctx.lines += relief_lines
 

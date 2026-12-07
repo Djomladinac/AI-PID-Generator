@@ -142,7 +142,7 @@ def check(model: PidModel, svg_path, profile: Profile | None = None, sheet: str 
             continue
         for which, ep, pt in (("from", ln.from_, pipe["start"]), ("to", ln.to, pipe["end"])):
             kind = ep.split(":", 1)[0]
-            if kind in ("bl", "utility"):
+            if kind in ("bl", "utility", "offpage"):
                 if f"{ln.seq}:{which}" not in sh.connectors:
                     f("DRW-02", where, f"'{ep}' end has no off-page connector")
             elif kind == "open":

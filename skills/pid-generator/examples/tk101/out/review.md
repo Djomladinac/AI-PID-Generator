@@ -33,6 +33,10 @@ Look at `PID-101.png` whole, then at each close-up, against `references/review-c
 - `review/PID-101-B6-A4.png` (zones B6 to A4)
 - `review/PID-101-B4-A2.png` (zones B4 to A2)
 
+## The set (check_set)
+
+None.
+
 ## Assumptions register
 
 - line 1001 XV-103 (CV-02): On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass

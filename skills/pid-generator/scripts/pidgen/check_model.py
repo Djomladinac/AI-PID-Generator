@@ -18,6 +18,7 @@ from pydantic import ValidationError
 from .model import PidModel, load
 from .profile import Profile
 from .rules import Finding, run
+from .templates import TemplateError
 
 
 def check(model: PidModel, profile: Profile | None = None) -> list[Finding]:
@@ -65,7 +66,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         model = load(a.model)
-    except ValidationError as e:
+    except (ValidationError, TemplateError) as e:
         print(f"model does not validate:\n{e}")
         return 1
     profile = Profile.load(a.profile or model.profile)

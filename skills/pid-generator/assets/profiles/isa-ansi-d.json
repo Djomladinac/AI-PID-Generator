@@ -11,7 +11,8 @@
     "width_in": 34,
     "height_in": 22,
     "zone_rows": "DCBA",
-    "zone_cols": 8
+    "zone_cols": 8,
+    "legend_number": "P&ID-000"
   },
   "line_number": {
     "format": "{size}\"-{service}-{seq}-{spec}",

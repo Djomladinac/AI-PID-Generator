@@ -58,6 +58,8 @@ SPAN = {"valve": 52, "check_valve": 52, "control_valve": 60, "reducer": 46, "str
         "spec_break": 40, "tee": 22, "flow_element": 54, "restriction_orifice": 46, "steam_trap": 54,
         "thermowell": 46, "sight_glass": 50, "psv": 70, "rupture_disc": 48}
 SIDE_SPAN = 34
+#: Line ends that are not on equipment or a tee: placed from the line's layout.
+FREE_ENDS = ("bl", "utility", "open", "offpage")
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -194,8 +196,10 @@ class Placed:
 
 class SheetBuilder:
     def __init__(self, model: PidModel, profile: Profile, sheet_number: Optional[str] = None,
-                 sheet_no: int = 1, sheet_count: int = 1):
+                 sheet_no: int = 1, sheet_count: int = 1, connectors=()):
         self.m, self.p = model, profile
+        self.connectors = {(c.id, c.which): c for c in connectors}
+        self.conn_pos: dict[tuple[str, str], tuple] = {}            # (id, which) -> where it was drawn
         self.g = furniture.Geometry()
         self.sheet = next((s for s in model.sheets if s.number == sheet_number), None) if sheet_number else \
             (model.sheets[0] if model.sheets else None)
@@ -234,6 +238,7 @@ class SheetBuilder:
         for e in equipment:
             self._nozzle_items(e)
         self._instruments()
+        self._signal_connectors()
         self._loops()
         self._interlocks()
         self._sheet_text(equipment)
@@ -334,7 +339,7 @@ class SheetBuilder:
         ep = ln.from_ if which == "from" else ln.to
         lay = ln.layout
         kind = ep.split(":", 1)[0] if ":" in ep else ""
-        if kind in ("bl", "utility", "open"):
+        if kind in FREE_ENDS:
             pt = lay.start if which == "from" else lay.end
             if pt is not None and (pt[0] is None or pt[1] is None):
                 if other is None:
@@ -399,7 +404,7 @@ class SheetBuilder:
         if kf == "tee" and ln.from_[4:] not in self.tees or kt == "tee" and ln.to[4:] not in self.tees:
             return False
         # Ends first, each aware of where the other is.
-        free = ("bl", "utility", "open")
+        free = FREE_ENDS
         a0 = self._endpoint_port(ln, "from") if kf not in free + ("tee",) else None
         b0 = self._endpoint_port(ln, "to") if kt not in free + ("tee",) else None
         if kf in free:
@@ -462,8 +467,8 @@ class SheetBuilder:
             total = _polyline_len(pts)
             usable = []
             for k, (s0, s1, _, _) in enumerate(segs):
-                m0 = 120.0 if leg_no == 0 and ln.from_.startswith("bl:") else END_MARGIN
-                m1 = 120.0 if leg_no == len(legs) - 1 and ln.to.startswith("bl:") else END_MARGIN
+                m0 = 170.0 if leg_no == 0 and ln.from_.startswith("bl:") else END_MARGIN
+                m1 = 170.0 if leg_no == len(legs) - 1 and ln.to.startswith("bl:") else END_MARGIN
                 lo = s0 + (m0 if k == 0 else CORNER_MARGIN)
                 hi = s1 - (m1 if k == len(segs) - 1 else CORNER_MARGIN)
                 if leg_no == 1 or (psv_i is not None and k == len(segs) - 1 and leg_no == 0):
@@ -481,7 +486,15 @@ class SheetBuilder:
                 if pin_lab is None:
                     k = len(entries) // 2
                 else:
-                    k = sum(1 for key, _, _ in entries if key in ln.layout.pin and ln.layout.pin[key] < pin_lab)
+                    # Just before the first item pinned beyond the label, so unpinned items keep their order.
+                    # Before the first item pinned beyond the label, and after the first pinned before it;
+                    # between those, where an even spread would put that distance.
+                    hi_k = next((j for j, (key, _, _) in enumerate(entries)
+                                 if key in ln.layout.pin and ln.layout.pin[key] > pin_lab), len(entries))
+                    lo_k = max((j + 1 for j, (key, _, _) in enumerate(entries)
+                                if key in ln.layout.pin and ln.layout.pin[key] <= pin_lab), default=0)
+                    est = round(len(entries) * pin_lab / max(total, 1.0))
+                    k = min(max(est, lo_k), hi_k)
                 trial = entries[:k] + [("label", tw, None)] + entries[k:]
                 # Only when it leaves room to breathe; otherwise the label goes in the best gap left over.
                 room = 1.0 if pin_lab is not None else 0.9
@@ -496,6 +509,23 @@ class SheetBuilder:
             for j, (key, _, ref) in enumerate(entries):
                 if key and key in ln.layout.pin and (ref is None or ref[1].kind != "psv"):
                     pins[j] = ln.layout.pin[key]
+            # An eccentric reducer at a pump suction belongs on the horizontal run into the pump
+            # (flat side up, so no vapour pocket); pin it there unless the model already placed it.
+            last = segs[-1] if segs else None
+            if last and leg_no == len(legs) - 1 and abs(last[2][1] - last[3][1]) < 1e-6 and usable:
+                for j, (key, span, ref) in enumerate(entries):
+                    if ref is None or j in pins:
+                        continue
+                    it = ref[1]
+                    later = [e for e in entries[j + 1:] if e[2] is not None and e[2][1].in_path]
+                    if it.kind == "reducer" and it.type == "eccentric" and not later:
+                        lo, hi = usable[-1]
+                        if hi - lo >= span and lo >= last[0] - 1e-6:
+                            pins[j] = (lo + hi) / 2
+                        elif "pump" in (next((e.kind for e in self.m.equipment if e.tag == ln.to.split(":", 1)[0]), "")):
+                            self.issue(f"line {ln.seq}: the eccentric suction reducer needs a horizontal run of at "
+                                       f"least {span + END_MARGIN + CORNER_MARGIN:.0f} into the pump; this one is "
+                                       f"{last[1] - last[0]:.0f}", last[3])
             centers = self._spread(spans, usable, pins)
             for (key, _, ref), s in zip(entries, centers):
                 if ref is None:
@@ -530,8 +560,10 @@ class SheetBuilder:
             return u
 
         def u_to_s(u):
-            for lo, hi in usable:
-                if u <= hi - lo:
+            # A point exactly at a run's end belongs to the next run: a pin just past a corner
+            # must land after the corner, not before it.
+            for k, (lo, hi) in enumerate(usable):
+                if u < hi - lo or (k == len(usable) - 1 and u <= hi - lo + 1e-6):
                     return lo + u
                 u -= hi - lo
             return usable[-1][1]
@@ -626,9 +658,12 @@ class SheetBuilder:
     def _ends(self, ln, legs, col):
         for which, ep in (("from", ln.from_), ("to", ln.to)):
             kind = ep.split(":", 1)[0]
-            if kind not in ("bl", "utility", "open"):
+            if kind not in FREE_ENDS:
                 continue
             text = ep.split(":", 1)[1].strip()
+            conn = self.connectors.get((ln.seq, which)) if kind == "offpage" else None
+            if kind == "offpage" and conn is None:
+                self.issue(f"line {ln.seq}: off-page end has no connector pair")
             pts = legs[0] if which == "from" else legs[-1]
             if which == "from":
                 P, f = pts[0], _unit((pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]))
@@ -639,6 +674,7 @@ class SheetBuilder:
                 self._label_at(P, n, ("TO " if which == "to" else "FROM ") + text.upper(), 13, attrs=f' data-end="{esc(ln.seq)}:{which}"')
                 continue
             sid = SHEET["offpage-utility"] if kind == "utility" else SHEET["offpage"]
+            self.conn_pos[(ln.seq, which)] = P
             back, tip = symbols.anchor(sid, "back"), symbols.anchor(sid, "tip")
             if which == "from":
                 xf = _xf_for((1, 0), (0, -1), f, n, tip, P)
@@ -646,7 +682,12 @@ class SheetBuilder:
                 xf = _xf_for((1, 0), (0, -1), f, n, back, P)
             mid = xf(((back[0] + tip[0]) / 2, back[1]))
             word = "FROM" if which == "from" else "TO"
-            self.d.add(f'<g data-connector="{esc(ln.seq)}:{which}" data-kind="{kind}">'
+            extra = ""
+            if conn is not None:
+                extra = (f' data-partner="{esc(conn.partner_sheet)}" data-partner-zone="{esc(conn.partner_zone or "")}"'
+                         f' data-line-number="{esc(conn.line_number or "").replace(chr(34), "&quot;")}"')
+                text = conn.remote
+            self.d.add(f'<g data-connector="{esc(ln.seq)}:{which}" data-kind="{kind}" data-at="{P[0]:.1f},{P[1]:.1f}"{extra}>'
                        f'<g transform="{xf.svg()}">{symbols.place(sid)}</g></g>')
             self.d.add(f'<text x="{mid[0]:.1f}" y="{mid[1] + 5:.1f}" font-size="12" font-weight="bold" fill="{INK}" '
                        f'text-anchor="middle" data-inside="1">{word}</text>')
@@ -661,8 +702,18 @@ class SheetBuilder:
                 y = mid[1] - 24 - 16 * (len(rows) - 1 - k)
                 self.d.add(f'<text x="{tx:.1f}" y="{y:.1f}" font-size="13" fill="{INK}" text-anchor="{anchor}" '
                            f'data-end-label="{esc(ln.seq)}:{which}">{esc(row)}</text>')
+            if conn is not None:
+                ref = f"{conn.partner_sheet} ({conn.partner_zone or '?'})"
+                self.d.add(f'<text x="{tx:.1f}" y="{mid[1] + 36:.1f}" font-size="13" font-weight="bold" fill="{INK}" '
+                           f'text-anchor="{anchor}" data-connector-ref="{esc(ln.seq)}:{which}">{esc(ref)}</text>')
             if kind == "bl":
-                bp = (P[0] + f[0] * 70, P[1] + f[1] * 70) if which == "from" else (P[0] - f[0] * 70, P[1] - f[1] * 70)
+                # The boundary goes midway between the connector and the nearest item on the line.
+                sgn = 1 if which == "from" else -1
+                gaps = [sgn * ((pl.point[0] - P[0]) * f[0] + (pl.point[1] - P[1]) * f[1]) - self._span(pl.item) / 2
+                        for pl in self.placed.get(ln.seq, [])]
+                gaps = [g for g in gaps if g > 0]
+                dist = max(30.0, min(110.0, min(gaps) / 2)) if gaps else 110.0
+                bp = (P[0] + sgn * f[0] * dist, P[1] + sgn * f[1] * dist)
                 xf2 = _xf_for((1, 0), (0, -1), f, n, (24, 32), bp)
                 self.d.add(f'<g data-boundary="{esc(ln.seq)}:{which}"><g transform="{xf2.svg()}">'
                            f'{symbols.place(SHEET["battery-limit"])}</g></g>')
@@ -701,7 +752,7 @@ class SheetBuilder:
                 occupied = sorted([(p.s - self._span(p.item) / 2, p.s + self._span(p.item) / 2)
                                    for p in placed if p.leg == k and s0 <= p.s <= s1] +
                                   [(cs - 12, cs + 12) for ck, cs in cross if ck == k and s0 <= cs <= s1])
-                free_start = k == 0 and s0 == 0 and ln.from_.split(":", 1)[0] in ("bl", "utility", "open")
+                free_start = k == 0 and s0 == 0 and ln.from_.split(":", 1)[0] in FREE_ENDS
                 cur = s0 + (8 if free_start else 30)
                 gaps = []
                 for lo, hi in occupied + [(s1 - 30, s1)]:
@@ -722,7 +773,7 @@ class SheetBuilder:
         P, f = _at(pts, s)
         n = _side_normal(f, not ln.layout.flip)
         if g_len < text_width(text, size) + 2:
-            free = [w for w, ep in (("from", ln.from_), ("to", ln.to)) if ep.split(":", 1)[0] in ("bl", "utility")]
+            free = [w for w, ep in (("from", ln.from_), ("to", ln.to)) if ep.split(":", 1)[0] in ("bl", "utility", "offpage")]
             if free:
                 pts_end = legs[0] if free[0] == "from" else legs[-1]
                 Q = pts_end[0] if free[0] == "from" else pts_end[-1]
@@ -1003,6 +1054,78 @@ class SheetBuilder:
                 return c
         return (ref[0], ref[1] - 110)
 
+    def _signal_connectors(self):
+        """Signal off-page connectors, drawn beside the instrument or valve on this sheet and used like balloons."""
+        sid = SHEET["offpage-signal"]
+        w, h = symbols.size(sid)
+        for (cid, which), c in self.connectors.items():
+            if c.kind != "signal":
+                continue
+            ref = self._local_point(c.local)
+            P = c.at or self._free_spot(ref)
+            if P is None:
+                self.issue(f"signal connector {cid}: {c.local} is not drawn, so the connector has no place")
+                continue
+            if not c.at:
+                self.issue(f"signal connector {cid} placed automatically; give the loop's offpage[{c.local!r}] "
+                           f"if it crowds", P)
+            # Point away from the local end for 'to', toward it for 'from'.
+            away = 1.0 if ref is None or P[0] >= ref[0] else -1.0
+            f = (away, 0.0) if which == "to" else (-away, 0.0)
+            back, tip = symbols.anchor(sid, "back"), symbols.anchor(sid, "tip")
+            mid = ((back[0] + tip[0]) / 2, back[1])
+            xf = _xf_for((1, 0), (0, -1), f, (0, -1), mid, P)
+            key = f"SIG:{cid}:{which}"
+            self.conn_pos[(cid, which)] = P
+            self.d.add(f'<g data-connector="{esc(cid)}:{which}" data-kind="signal" data-at="{P[0]:.1f},{P[1]:.1f}" '
+                       f'data-partner="{esc(c.partner_sheet)}" data-partner-zone="{esc(c.partner_zone or "")}">'
+                       f'<g transform="{xf.svg()}">{symbols.place(sid)}</g></g>')
+            word = "TO" if which == "to" else "FROM"
+            self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] + 4:.1f}" font-size="10" font-weight="bold" fill="{INK}" '
+                       f'text-anchor="middle" data-inside="1">{word}</text>')
+            self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] - h / 2 - 6:.1f}" font-size="11.5" fill="{INK}" '
+                       f'text-anchor="middle">{esc(c.remote)}</text>')
+            self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] + h / 2 + 14:.1f}" font-size="11.5" font-weight="bold" fill="{INK}" '
+                       f'text-anchor="middle" data-connector-ref="{esc(cid)}:{which}">'
+                       f'{esc(c.partner_sheet)} ({esc(c.partner_zone or "?")})</text>')
+            hw, hh = (w - 8) / 2, (h - 8) / 2
+            ports = {"left": symbols.Port(P[0] - hw, P[1], "left", "left"),
+                     "right": symbols.Port(P[0] + hw, P[1], "right", "right"),
+                     "up": symbols.Port(P[0], P[1] - hh, "up", "up"),
+                     "down": symbols.Port(P[0], P[1] + hh, "down", "down"), "center": P}
+            self.balloons[key] = ports
+
+    def _local_point(self, tag):
+        if tag in self.balloons:
+            return self.balloons[tag]["center"]
+        if tag in self.item_ports:
+            sp = self.item_ports[tag]["signal"]
+            return (sp[0], sp[1])
+        il = next((x for x in self.m.interlocks if x.id == tag), None)
+        if il is not None and il.at:
+            return il.at
+        return None
+
+    def _free_spot(self, ref):
+        if ref is None:
+            return None
+        cands = [(170, 0), (-170, 0), (0, -110), (0, 110), (170, -110), (-170, -110), (170, 110), (-170, 110),
+                 (280, 0), (-280, 0), (0, -200), (0, 200)]
+        segs = [(a, b) for legs in self.legs.values() for pts in legs for a, b in zip(pts, pts[1:])]
+        x0, y0, x1, y1 = self.g.draw_area
+        for dx, dy in cands:
+            P = (ref[0] + dx, ref[1] + dy)
+            if not (x0 + 80 < P[0] < x1 - 80 and y0 + 40 < P[1] < y1 - 40):
+                continue
+            if any(math.hypot(P[0] - b["center"][0], P[1] - b["center"][1]) < 90 for b in self.balloons.values()):
+                continue
+            if any(bx0 - 60 < P[0] < bx1 + 60 and by0 - 30 < P[1] < by1 + 30 for bx0, by0, bx1, by1 in self.eq_box.values()):
+                continue
+            if any(_dist_seg(P, a, b) < 40 for a, b in segs):
+                continue
+            return P
+        return (ref[0] + 170, ref[1])
+
     def _port_toward(self, ports, target):
         c = ports.get("center")
         if c is None:
@@ -1115,8 +1238,16 @@ class SheetBuilder:
         for e in equipment:
             x0, y0, x1, y1 = self.eq_box[e.tag]
             cx = (x0 + x1) / 2
-            inside = e.kind in VESSEL_KINDS
+            inside = e.kind in ("vessel", "drum", "column", "reactor", "tank")
             ty = (y0 + y1) / 2 + 8 if inside else y1 + 34
+            if not inside:
+                # Below the shell, clear of the nozzles that leave it downwards.
+                half = text_width(e.tag, 22) / 2 + 24
+                below = [p[0] for (t, _), p in self.ports.items() if t == e.tag and p.dir == "down"]
+                for dx in (0, -60, 60, -120, 120, -180, 180, -240, 240):
+                    if all(abs(cx + dx - x) > half for x in below):
+                        cx += dx
+                        break
             extra = ' data-inside="1"' if inside else ""
             d.add(f'<text x="{cx:.1f}" y="{ty:.1f}" font-size="22" font-weight="bold" fill="{INK}" '
                   f'text-anchor="middle" data-equipment-tag="{esc(e.tag)}" data-owner="{x0:g},{y0:g},{x1:g},{y1:g}"{extra}>'

@@ -2,7 +2,7 @@
 
 ## 0.1.0 (unreleased)
 
-Single-sheet P&IDs, drawn from a checked model and reviewed, with templates for repeated arrangements. Multi-sheet sets, DEXPI export and lists follow. See `docs/PLAN.md`.
+P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code. DEXPI export and lists follow. See `docs/PLAN.md`.
 
 - Symbol library: the 52 CC0 symbols from the PFD generator (local `main`, 79ae93a), with the same file contract, so new symbols can flow back.
 - Drawing engine: `pidgen.draw` (the PFD generator's `pid_lib.py`), `pidgen.symbols`, `pidgen.check_layout` and `pidgen.contact_sheet`, now importable as one package.
@@ -44,3 +44,10 @@ Single-sheet P&IDs, drawn from a checked model and reviewed, with templates for 
 - `pidgen elaborate`: fixes findings that have one obvious answer (missing vents and drains, root valves, suction strainers, discharge gauges, CV bleeds, relief CSO marks, eccentric suction reducers, battery-limit isolation) in the model as written, marks each as an assumption in the register, and lists the judgment calls it leaves alone.
 - `pidgen check`, `pidgen elaborate` and `pidgen expand` subcommands.
 - The TK-101 example is written with templates.
+- Multi-sheet sets (`pidgen.sheets`): every equipment item names its sheet; a line whose ends are on two sheets is split at its `sheet_break` (default: after its last item) into two halves with a TO/FROM off-page connector pair; a loop or interlock signal that crosses sheets gets a signal connector pair. The second half is routed by `Line.continued`, signal connectors are placed by `offpage` on the loop or interlock.
+- Each connector names the far end (a pump set by its pair, e.g. "P-202A/B reflux pumps"), the partner drawing and the zone the partner landed in, found by a first build pass.
+- `pidgen.check_set` (SET-01 to SET-06): connector pairs, partner zones, line numbers on both ends, TO and FROM, each tag on one sheet, every line drawn, and drawing numbers and sheet X of Y in the title blocks. `pidgen build` runs it and lists every pair in `review.md`.
+- Legend and drawing index sheet (`pidgen.legend`), drawn first in a set: the drawing index, line types, line number key with the codes used, every symbol used, abbreviations and the instrument letters used.
+- `check_layout` catches a process line running through or grazing an instrument balloon.
+- The builder puts an eccentric pump-suction reducer on the horizontal run into the pump and reports a run too short for it; a battery-limit marker sits in the gap before the first item; an exchanger's tag moves clear of the nozzles below it; a pinned line number keeps the order of the items around it; a pin just past a corner lands after it.
+- Example `examples/c201/`: a depropanizer on three sheets plus the legend, with five line and two signal connector pairs, built with no findings.

@@ -222,8 +222,15 @@ class Line(_M):
     from_: str = Field(alias="from")
     to: str
     items: list[Union[Item, Use]] = []
-    sheet: Optional[str] = None
+    sheet: Optional[str] = Field(None, description="Sheet for a line with no equipment at either end; otherwise "
+                                                   "a line's sheets follow its ends")
+    sheet_break: Optional[str] = Field(None, description="For a line whose ends are on two sheets: the item id or tag "
+                                                         "after which it leaves the first sheet, or 'start'. Default: "
+                                                         "every item stays on the 'from' sheet")
     layout: LineLayout = LineLayout()
+    continued: LineLayout = Field(LineLayout(), description="Layout of the part on the 'to' sheet, for a line that "
+                                                            "crosses sheets: its 'start' is where the off-page "
+                                                            "connector goes")
     notes: list[str] = []
     basis: list[Basis] = []
     origin: Optional[str] = Field(None, description="Set by code: the template that added it")
@@ -236,6 +243,8 @@ class Instrument(_M):
     service: Optional[str] = None
     alarms: list[str] = Field([], description="e.g. ['H', 'HH', 'L']")
     at: Optional[Point] = Field(None, description="Layout: balloon centre for an instrument with no process tap")
+    sheet: Optional[str] = Field(None, description="Sheet for an instrument with no process tap; default: its "
+                                                   "measurement's sheet")
     note: Optional[str] = None
     basis: list[Basis] = []
     origin: Optional[str] = Field(None, description="Set by code: the template or elaborate rule that added it")
@@ -248,6 +257,8 @@ class Loop(_M):
     controller: str
     final: list[str] = Field(description="Tags of final elements: control valves, VFDs, dampers")
     master: Optional[str] = Field(None, description="Loop id whose output is this loop's setpoint")
+    offpage: dict[str, Point] = Field({}, description="Layout: where the signal off-page connector goes beside an "
+                                                     "instrument or valve whose partner is on another sheet, by its tag")
     note: Optional[str] = None
     basis: list[Basis] = []
 
@@ -258,7 +269,9 @@ class Interlock(_M):
     effects: list[str]
     sis: bool = False
     note: Optional[str] = None
+    sheet: Optional[str] = Field(None, description="Sheet for the interlock; default: its first cause's sheet")
     at: Optional[Point] = Field(None, description="Layout: centre of the interlock diamond")
+    offpage: dict[str, Point] = Field({}, description="Layout: signal off-page connector positions by local tag")
 
 
 class Revision(_M):
@@ -292,6 +305,7 @@ class PidModel(_M):
     notes: list[str] = []
     holds: list[str] = []
     assemblies: list[Use] = Field([], description="Template calls that add equipment and lines: pump_set, vessel_basics ...")
+    legend: Optional[bool] = Field(None, description="Draw the legend sheet; default: when there is more than one sheet")
 
     @property
     def expanded(self) -> bool:

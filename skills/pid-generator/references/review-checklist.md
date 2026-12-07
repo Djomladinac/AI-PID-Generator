@@ -18,7 +18,8 @@ problem left in the drawing must never be dropped silently.
 | `check_model` | Engineering practice rules (`references/practices/`) | the model: equipment, lines, items, or a `basis` |
 | Builder | Things the sheet builder could not place well: a line too short for its items, a missing layout hint, a signal that cannot avoid a balloon | layout hints |
 | `check_drawing` | The drawing does not say what the model says (codes below) | usually a layout hint; a model error if the model is wrong |
-| `check_layout` | Overlaps, labels on lines, dangling ends, overshooting signals | layout hints |
+| `check_layout` | Overlaps, labels on lines, balloons on lines, dangling ends, overshooting signals | layout hints |
+| `check_set` | Across sheets: connector pairs, partner zones, line numbers, tags on one sheet each, sheet X of Y (codes below) | usually the model's `sheet` fields or a line's `sheet_break`; never the SVG |
 
 ### check_drawing codes
 
@@ -35,6 +36,17 @@ problem left in the drawing must never be dropped silently.
 | DRW-09 | lacks an item mounted on a nozzle (vent, drain, instrument tap) |
 | DRW-10 | has the wrong drawing number in the title block |
 
+### check_set codes
+
+| Code | The set... |
+|---|---|
+| SET-01 | has a connector with no partner, more than one, or a partner on another sheet than the one it names |
+| SET-02 | has a connector that gives the wrong zone for its partner |
+| SET-03 | has a line connector pair whose ends carry different line numbers |
+| SET-04 | has a pair that is not one TO and one FROM, or both ends on one sheet |
+| SET-05 | draws an equipment item or instrument on no sheet, or on more than one |
+| SET-06 | leaves a line undrawn, repeats a drawing number, or has a title block with the wrong number or sheet X of Y |
+
 ## 2. What only eyes check
 
 Look at the whole sheet first, then each close-up in `out/review/`.
@@ -46,7 +58,10 @@ Look at the whole sheet first, then each close-up in `out/review/`.
       in the flow direction?
 - [ ] Is every crossing a hop, and is no line hidden behind a symbol or a label?
 - [ ] Is every off-page connector labelled with where the line comes from or
-      goes to?
+      goes to, and the drawing and zone of its partner? Open the partner sheet:
+      is the partner there, with the same line number, pointing the other way?
+- [ ] Does each sheet read on its own: does the line leave the sheet at a
+      sensible edge, with its connector clear of the title block and notes?
 
 **Reading the details**
 - [ ] Is each tag, line number and note next to the thing it names and nowhere
@@ -83,4 +98,8 @@ Look at the whole sheet first, then each close-up in `out/review/`.
 | Two lines parallel and too close | `layout.via` to move one onto its own corridor or band |
 | A nozzle on the wrong face, or nozzles too close together | `Nozzle.side` and `Nozzle.pos`, or a larger `Equipment.box` |
 | A signal crossing balloons | move the controller (`Instrument.at`) or the interlock (`Interlock.at`) |
+| A balloon on a line | `layout.pin` the tap elsewhere, or give the run more room so it lands on a clear stretch |
+| An eccentric suction reducer on a vertical run | lengthen the horizontal run into the pump: move the pump, or `layout.pin` the tee that feeds it |
+| A connector in a bad spot, or crowding another | the line's `layout.end` (first half) or `continued.start` (second half); for a signal, the loop's `offpage` |
+| A line split in the wrong place between sheets | the line's `sheet_break` |
 | Anything the drawing gets right but the engineering gets wrong | the model, then `check_model` again |

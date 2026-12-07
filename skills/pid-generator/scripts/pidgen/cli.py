@@ -29,8 +29,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from . import check_drawing, check_layout, check_model, draw
+from . import check_drawing, check_layout, check_model, check_set, draw
+from . import legend as legend_mod
+from . import sheets as sheets_mod
 from .model import load
+from .templates import TemplateError
 from .profile import Profile
 from .sheet import SheetBuilder
 
@@ -76,7 +79,7 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     out.mkdir(parents=True, exist_ok=True)
     try:
         model = load(model_path)
-    except ValidationError as e:
+    except (ValidationError, TemplateError) as e:
         print(f"model does not validate:\n{e}")
         return 1
     profile = Profile.load(profile_name or model.profile)
@@ -90,15 +93,50 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     md += [f"- `{f.severity}` **{f.rule}** {f.where}: {f.message}" for f in findings] or ["None."]
     md.append("")
 
-    sheets = model.sheets or [None]
+    try:
+        views = sheets_mod.split(model, profile)
+    except sheets_mod.SheetError as e:
+        print(f"model cannot be split into sheets: {e}")
+        return 1
+    legend_on = legend_mod.wanted(model)
+    legend_no = legend_mod.legend_number(profile) if legend_on else None
+    count = len(views) + (1 if legend_on else 0)
+    offset = 1 if legend_on else 0
+    connectors = [c for v in views for c in v.connectors]
+
+    # Pass 1 places every connector; pass 2 draws each with its partner's zone.
+    positions = {}
+    for no, v in enumerate(views, 1 + offset):
+        b = SheetBuilder(v.model, profile, v.number, sheet_no=no, sheet_count=count, connectors=v.connectors)
+        b.build()
+        for (cid, which), P in b.conn_pos.items():
+            positions[(v.number, cid, which)] = b.g.zone_of(*P)
+    sheets_mod.fill_zones(views, positions)
+
     summary = []
-    for no, sh in enumerate(sheets, 1):
-        number = sh.number if sh else "P&ID-001"
+    drawn_sheets = {}
+    if legend_on:
+        svg_text, legend_issues = legend_mod.build_legend(
+            model, profile, legend_no, 1, count, [(legend_no, "Legend and drawing index")] +
+            [(v.number, v.model.sheets[0].title if v.model.sheets else v.number) for v in views], connectors)
+        legend_svg = out / f"{_file_stem(legend_no)}.svg"
+        legend_svg.write_text(svg_text, encoding="utf-8", newline="\n")
+        layout, _ = check_layout.find(str(legend_svg))
+        blocking += len(legend_issues) + len(layout)
+        summary.append((legend_no, len(legend_issues), 0, len(layout)))
+        md += [f"## {legend_no} (legend)", "", f"Sheet: `{legend_svg.name}`", ""]
+        md += [f"- {x}" for x in legend_issues + layout] or ["No findings."]
+        md.append("")
+        if render:
+            _render(legend_svg, out / f"{_file_stem(legend_no)}.png", width, md)
+    for no, v in enumerate(views, 1 + offset):
+        number = v.number
         stem = _file_stem(number)
-        b = SheetBuilder(model, profile, number if sh else None, sheet_no=no, sheet_count=len(sheets))
+        b = SheetBuilder(v.model, profile, number, sheet_no=no, sheet_count=count, connectors=v.connectors)
         svg = out / f"{stem}.svg"
         b.save(svg)
-        drawn = check_drawing.check(model, svg, profile, number if sh else None)
+        drawn_sheets[number] = svg
+        drawn = check_drawing.check(v.model, svg, profile, number)
         layout, _ = check_layout.find(str(svg))
         blocking += len(b.issues) + len(drawn) + len(layout)
         summary.append((number, len(b.issues), len(drawn), len(layout)))
@@ -111,8 +149,7 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
         md += [f"- {x} [zone {_zone_in(x, b.g)}]" if _zone_in(x, b.g) else f"- {x}" for x in layout] or ["None."]
         if render:
             png = out / f"{stem}.png"
-            try:
-                draw.render(str(svg), str(png), width=width)
+            if _render(svg, png, width, md):
                 rev = out / "review"
                 rev.mkdir(exist_ok=True)
                 crops = _crops(png, rev, stem, b.g, width)
@@ -120,9 +157,20 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
                        f"Look at `{png.name}` whole, then at each close-up, against "
                        "`references/review-checklist.md`:", ""]
                 md += [f"- `review/{n}` (zones {z})" for n, z in crops]
-            except Exception as e:  # rendering is optional; the checks above are not
-                md += ["", f"Rendering failed: {e}"]
         md.append("")
+
+    set_findings = check_set.check(model, drawn_sheets, legend=legend_no)
+    blocking += len(set_findings)
+    md += ["## The set (check_set)", ""]
+    md += [f"- **{f.rule}** {f.where}: {f.message}" for f in set_findings] or ["None."]
+    pairs = sorted({(c.id, c.kind) for c in connectors})
+    if pairs:
+        md += ["", "Connector pairs:", ""]
+        for cid, kind in pairs:
+            ends = sorted((c for c in connectors if c.id == cid), key=lambda c: c.which != "to")
+            md.append(f"- {kind} {cid}: " + "; ".join(f"{c.which.upper()} on {c.sheet} ({c.zone}) -> {c.partner_sheet} "
+                                                     f"({c.partner_zone})" for c in ends))
+    md.append("")
 
     reg = check_model.basis_register(model)
     md += ["## Assumptions register", ""]
@@ -134,8 +182,18 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     print(f"model: {len(errors)} errors, {len(findings) - len(errors)} warnings")
     for number, nb, nd, nl in summary:
         print(f"{number}: builder {nb}, drawing {nd}, layout {nl}")
+    print(f"set: {len(set_findings)} findings, {len(pairs)} connector pairs")
     print(f"review: {out / 'review.md'}")
     return min(blocking, 125)
+
+
+def _render(svg, png, width, md) -> bool:
+    try:
+        draw.render(str(svg), str(png), width=width)
+        return True
+    except Exception as e:  # rendering is optional; the checks are not
+        md += ["", f"Rendering {svg.name} failed: {e}"]
+        return False
 
 
 def _zone_in(finding, g):

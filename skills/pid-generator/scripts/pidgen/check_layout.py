@@ -425,6 +425,25 @@ def find(svg_path, border=20.0):
                         f"the side it faces")
                 break
 
+    # 6c. a pipe running through, or grazing, an instrument balloon. The balloon then
+    #     reads as an inline element of that line, which it is not.
+    for pipe in pipes:
+        if pipe.get("signal") or pipe.get("internal"):
+            continue
+        ends = (pipe["pts"][0], pipe["pts"][-1])
+        for p in placed:
+            if not p["id"].startswith("instruments/bubble"):
+                continue
+            bx0, by0, bx1, by1 = p["box"]
+            bx0, by0, bx1, by1 = bx0 - 3, by0 - 3, bx1 + 3, by1 + 3   # touching counts: it reads as on the line
+            if any(bx0 - 4 <= e[0] <= bx1 + 4 and by0 - 4 <= e[1] <= by1 + 4 for e in ends):
+                continue
+            for a_, b_ in zip(pipe["pts"], pipe["pts"][1:]):
+                if abs(a_[1] - b_[1]) < 1 and by0 < a_[1] < by1 and min(a_[0], b_[0]) < bx1 and max(a_[0], b_[0]) > bx0                         or abs(a_[0] - b_[0]) < 1 and bx0 < a_[0] < bx1 and min(a_[1], b_[1]) < by1 and max(a_[1], b_[1]) > by0:
+                    findings.append(f"line runs through {p['id']} at ({(bx0 + bx1) / 2:.0f},{(by0 + by1) / 2:.0f}) - "
+                                    f"move the balloon off the line")
+                    break
+
     # 6b. a line that runs past its own endpoint and doubles back onto it.
     #     Always means the line approached from the side the connection does not
     #     face, so it had to overshoot and reverse to land the arrowhead.

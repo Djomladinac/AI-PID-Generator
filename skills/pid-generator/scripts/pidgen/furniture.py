@@ -46,7 +46,7 @@ class Geometry:
         return (x0 + (ci + 0.5) * zw, y0 + (ri + 0.5) * zh)
 
 
-def frame(d, g: Geometry):
+def frame(d, g: Geometry, header: bool = True):
     x0, y0, x1, y1 = g.frame
     d.add(f'<rect x="40" y="40" width="{g.w - 80}" height="{g.h - 80}" fill="none" stroke="{INK}" stroke-width="1.2"/>')
     d.add(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{INK}" stroke-width="2.4"/>')
@@ -73,7 +73,8 @@ def frame(d, g: Geometry):
     d.add("".join(out))
     rc = g.right_col
     d.add(f'<line x1="{rc}" y1="{y0}" x2="{rc}" y2="{y1}" stroke="{INK}" stroke-width="1.6"/>')
-    d.add(f'<line x1="{x0}" y1="{g.header_bottom}" x2="{rc}" y2="{g.header_bottom}" stroke="{HAIR}" stroke-width="1.2"/>')
+    if header:
+        d.add(f'<line x1="{x0}" y1="{g.header_bottom}" x2="{rc}" y2="{g.header_bottom}" stroke="{HAIR}" stroke-width="1.2"/>')
 
 
 def _t(d, x, y, s, size=14, weight="normal", fill=INK, anchor="start", attrs=""):
