@@ -1,0 +1,6 @@
+Tags:   P 1.00  R 1.00  F1 1.00   missed: -   extra: -
+Flow:   P 1.00  R 1.00  F1 1.00   missed: -   extra: -
+Instrument placement: 12/12
+Loops:  recall 1.00, mean member overlap 0.903
+   {'loop': 'T-203', 'found': True, 'member_jaccard': 0.667, 'missing_members': ['FIC-202'], 'extra_members': []}
+   {'loop': 'L-201', 'found': True, 'member_jaccard': 0.75, 'missing_members': ['LV-201'], 'extra_members': []}

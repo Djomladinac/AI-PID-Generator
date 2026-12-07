@@ -56,3 +56,6 @@ P&ID sets of one or more sheets, drawn from a checked model and reviewed, with t
 - The set as one PDF (`pidgen.pdf`), one page per sheet at sheet size, vector through cairosvg or headless Chrome/Edge, raster only as a last resort.
 - `pidgen build` now writes the DEXPI file, the lists and the PDF, and a DEXPI file that does not validate counts as a blocking finding. CI builds both examples as a quality gate.
 - `openpyxl` and `pypdf` are now dependencies.
+- Starting from a PFD (`pidgen from-pfd`): reads a PFD-generator SVG into a starter model, recovering the equipment, every line's two ends (nozzle, pump suction or discharge, tee, battery limit or utility header), control valves with their fail positions, instruments with where they tap in, and loops including cascades, from the symbols, labels, line colours and signal lines. The rule checks then list what a P&ID needs that the PFD left out.
+- Round trip (`pidgen gold`): writes the model as a pid-to-kg gold file. The C-201 set read back with pid-to-kg scores 1.00 on tags and on cross-sheet equipment flow, 12 of 12 on instrument placement and 6 of 6 loops; see `examples/c201/roundtrip/`.
+- `pidgen` subcommands `from-pfd`, `gold`, `dexpi` and `lists`.

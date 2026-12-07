@@ -238,6 +238,10 @@ DELEGATES = {
     "check": ("check_model", "check the model against the practice rules"),
     "elaborate": ("elaborate", "add what the practice rules demand and the model lacks"),
     "expand": ("templates", "expand template calls; --list shows the templates"),
+    "from-pfd": ("from_pfd", "read a PFD-generator SVG into a starter model"),
+    "dexpi": ("dexpi.map_model", "write the model as DEXPI 2.0.1"),
+    "lists": ("lists", "write the equipment, line, instrument, valve and connector lists"),
+    "gold": ("gold", "write the model as a pid-to-kg gold file, to score a reading of the PDF"),
 }
 
 

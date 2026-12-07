@@ -197,6 +197,7 @@ def collect(svg_path):
             tag = child.tag.replace(f"{{{SVG_NS}}}", "")
             t = child.get("transform")
             sid = child.get("data-symbol")
+            full = sid
             if sid and "+" in sid:
                 sid = sid.split("+")[0]
             if sid:
@@ -211,6 +212,7 @@ def collect(svg_path):
                     frame = _box_under(m, w, h)
                     placed.append({
                         "id": sid,
+                        "full": full,   # with any composed parts, e.g. a body + its actuator
                         "box": frame,
                         # The visible body. A frame carries empty margin - up to
                         # 50 units on a column - and a label sitting in that
@@ -269,6 +271,7 @@ def collect(svg_path):
                         # a coil or dip pipe: legitimately inside its equipment
                         "internal": child.get("data-internal") == "1",
                         "arrow": bool(child.get("marker-end")),
+                        "stroke": child.get("stroke"),
                         "w": _num(child.get("stroke-width"), 2.4) * _scale_of(m),
                     })
                 continue

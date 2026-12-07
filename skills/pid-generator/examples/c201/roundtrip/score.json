@@ -1,0 +1,76 @@
+{
+ "tags": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 36,
+  "false_positives": [],
+  "missed": []
+ },
+ "flow": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 12,
+  "false_positives": [],
+  "missed": []
+ },
+ "instrument_placement": {
+  "accuracy": 1.0,
+  "correct": 12,
+  "total": 12,
+  "errors": []
+ },
+ "loops": {
+  "recall": 1.0,
+  "mean_member_jaccard": 0.903,
+  "detail": [
+   {
+    "loop": "F-201",
+    "found": true,
+    "member_jaccard": 1.0,
+    "missing_members": [],
+    "extra_members": []
+   },
+   {
+    "loop": "T-203",
+    "found": true,
+    "member_jaccard": 0.667,
+    "missing_members": [
+     "FIC-202"
+    ],
+    "extra_members": []
+   },
+   {
+    "loop": "F-202",
+    "found": true,
+    "member_jaccard": 1.0,
+    "missing_members": [],
+    "extra_members": []
+   },
+   {
+    "loop": "L-201",
+    "found": true,
+    "member_jaccard": 0.75,
+    "missing_members": [
+     "LV-201"
+    ],
+    "extra_members": []
+   },
+   {
+    "loop": "L-202",
+    "found": true,
+    "member_jaccard": 1.0,
+    "missing_members": [],
+    "extra_members": []
+   },
+   {
+    "loop": "F-203",
+    "found": true,
+    "member_jaccard": 1.0,
+    "missing_members": [],
+    "extra_members": []
+   }
+  ]
+ }
+}
