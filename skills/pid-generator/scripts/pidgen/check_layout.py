@@ -317,6 +317,8 @@ def collect(svg_path):
                             max(c[0] for c in corners), max(c[1] for c in corners)),
                     # tags inside a balloon, level labels inside a vessel
                     "inside": child.get("data-inside") == "1",
+                    # the destination label of an open: line end
+                    "end": child.get("data-end"),
                     # box of the symbol this tag names, when it names one
                     "owner": tuple(_num(v) for v in own.split(",")) if own else None,
                 })
@@ -466,6 +468,11 @@ def find(svg_path, border=20.0):
                 and p["box"][1] - 8 <= end[1] <= p["box"][3] + 8
                 for p in placed)
             if near_symbol:
+                continue
+            # An open: end (a relief discharge to a safe location) stops where its
+            # destination label says it goes.
+            if any(t.get("end") and t["box"][0] - 60 <= end[0] <= t["box"][2] + 60
+                   and t["box"][1] - 60 <= end[1] <= t["box"][3] + 60 for t in texts):
                 continue
             near_line = False
             for other in pipes:

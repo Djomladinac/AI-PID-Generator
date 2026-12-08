@@ -197,6 +197,44 @@
           "pos": 0.6,
           "service": "manway",
           "size": 24
+        },
+        {
+          "id": "N14",
+          "side": "right",
+          "pos": 0.9,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LSLL-104",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "side": "down",
+          "pos": 0.0,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LG-105",
+              "root": "ball"
+            }
+          ]
+        }
+      ],
+      "basis": [
+        {
+          "rule": "SYS-01",
+          "reason": "The vapour space floats on the nitrogen blanket: blanket pressure is set by the regulator at the nitrogen header, PT-102 alarms high, and PSV-101 relieves"
+        },
+        {
+          "rule": "TR-05",
+          "reason": "Coil steam is 3.5 barg saturated (about 148 °C), below the 150 °C design temperature, so the coil cannot overheat the tank; TIC-101 alarms high and PSV-101 covers overpressure"
         }
       ]
     }
@@ -406,6 +444,15 @@
       "tag": "LSHH-103",
       "location": "sis",
       "sis": true
+    },
+    {
+      "tag": "LSLL-104",
+      "location": "sis",
+      "sis": true
+    },
+    {
+      "tag": "LG-105",
+      "location": "field"
     }
   ],
   "loops": [
@@ -452,6 +499,22 @@
         1610,
         745
       ]
+    },
+    {
+      "id": "I-102",
+      "causes": [
+        "LSLL-104"
+      ],
+      "effects": [
+        "P-101A",
+        "P-101B"
+      ],
+      "sis": true,
+      "note": "Low-low level stops the transfer pumps",
+      "at": [
+        1452,
+        1880
+      ]
     }
   ],
   "notes": [
@@ -491,11 +554,11 @@
       "sheet": "P&ID-101",
       "at": [
         [
-          1560,
+          1620,
           1960
         ],
         [
-          1900,
+          1960,
           1960
         ]
       ],
@@ -521,12 +584,13 @@
               1640
             ],
             [
-              1700,
+              1760,
               null
             ]
           ],
           "pin": {
-            "P-101A-S": 360
+            "P-101A-S": 360,
+            "label": 330
           }
         }
       },
@@ -568,11 +632,14 @@
             "PI-104B": 140,
             "P-101A-D": 435,
             "P-101B-MF": 560,
-            "LV-101-T1": 765
+            "LV-101-T1": 705
           },
           "flip": "vertical"
         },
         "items": [
+          {
+            "use": "sample_point"
+          },
           {
             "use": "cv_station",
             "tag": "LV-101",
@@ -621,7 +688,8 @@
             "label": 120
           }
         }
-      }
+      },
+      "seal_plan": "API 682 Plan 11"
     }
   ]
 }

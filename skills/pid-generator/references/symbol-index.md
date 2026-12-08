@@ -54,15 +54,18 @@ Reach them through `d.bubble(...)` rather than by id.
 
 ## Valve bodies (`valves/bodies/`)
 
-A body is never drawn alone. Every valve on a sheet is a body plus an actuator,
-stacked with `compose(body, actuator, ...)` — which is what `cvalve()` and
-`manual_valve()` do for you.
+A body has no stem. A **manual valve is drawn as the body alone**, with no handwheel or
+lever: that is how P&IDs show a hand-operated valve, and an operator symbol on every block
+valve only clutters the sheet. An actuated valve is a body plus an actuator, stacked with
+`compose(body, actuator, ...)`, which draws the stem from the body centre up to the actuator.
+`cvalve()` does this for you. Bodies are told apart by their centre mark: a **solid dot** for
+globe, a **hollow circle** for ball.
 
 | id | reach for it when |
 |---|---|
 | `gate` | on/off isolation, the default block valve |
-| `globe` | throttling, and the default body under a control valve |
-| `ball` | quarter turn, full bore, tight shutoff, low pressure drop |
+| `globe` | throttling, and the default body under a control valve. Bowtie with a solid dot |
+| `ball` | quarter turn, full bore, tight shutoff, low pressure drop. Bowtie with a hollow circle |
 | `butterfly` | large line, low pressure drop, cooling water and vapour |
 | `plug` | slurry or fouling service where a ball would seize |
 | `diaphragm` | clean, corrosive, or sterile; no packing to leak |
@@ -76,16 +79,16 @@ stacked with `compose(body, actuator, ...)` — which is what `cvalve()` and
 
 | id | reach for it when | fail position |
 |---|---|---|
-| `handwheel` | manual rising stem | not applicable |
-| `lever` | manual quarter turn (ball, butterfly, plug) | not applicable |
+| `handwheel` | only where the operator matters: a gear operator, chain wheel or locked valve. Not on ordinary manual valves | not applicable |
+| `lever` | as for `handwheel`: only where the operator is worth showing | not applicable |
 | `diaphragm` | the default control valve actuator | FC / FO |
 | `piston` | high thrust, high dP, or fast stroke | FC / FO |
 | `motor` | MOV; slow, holds position on power loss | FL |
 | `solenoid` | two position trip or vent, or the trip element on an air line | FC typically |
 
-Common pairings: `globe + diaphragm` is the ordinary control valve. `gate + handwheel`
-is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
-`butterfly + motor` is a large MOV. Anything else is legal but worth a note saying why.
+Common pairings: `globe + diaphragm` is the ordinary control valve. A bare `gate` is the
+ordinary block valve and a bare `ball` the ordinary manual quarter turn. `butterfly + motor`
+is a large MOV. Anything else is legal but worth a note saying why.
 
 ## Valves that take no actuator (`valves/`)
 
@@ -95,7 +98,7 @@ is the ordinary block valve. `ball + lever` is the ordinary manual quarter turn.
 | `relief-psv` | bottom inlet, side outlet. Vertical — place with `anchor="inlet"`, not `inline()` |
 | `rupture-disc` | non-reclosing; the bowed disc faces the process side, so orientation carries meaning |
 | `check-lift` | lift or piston check for small lines and frequent reversal; never vertical downflow |
-| `stop-check` | check that can be screwed shut: boiler feed and steam headers. Has a stem for a handwheel |
+| `stop-check` | check that can be screwed shut: boiler feed and steam headers. Solid dot like a globe |
 | `dbb-integral` | two seats and a bleed in one body (chain-line outline); only where the owner accepts integral DBB |
 | `pvrv` | pressure-vacuum breather on a tank nozzle; pair with a flame arrester on flammable service |
 | `vacuum-breaker` | admits air when pressure falls: stops exchanger stall and vessel collapse |
@@ -176,7 +179,8 @@ centres them correctly.
 | id | notes |
 |---|---|
 | `reducer-concentric` | centrelines coincide; the default for vertical runs and gas |
-| `reducer-eccentric` | flat on bottom, so the two anchors sit at **different elevations** — that offset is the point. Use it on a pump suction so vapour cannot collect |
+| `reducer-eccentric` | flat on top (FOT), with both ends level on the line so it never tilts the run. Use it on a pump suction, flat side up, so vapour cannot collect; the builder labels it FOT |
+| `reducer-eccentric-fob` | flat on bottom (FOB): where liquid must drain through, such as a pipe rack run that must not hold a pocket |
 | `strainer` | upstream of every pump, control valve and flowmeter that weld slag would ruin |
 | `steam-trap` | on the condensate side of every steam-heated exchanger, jacket and tracer. Steam into equipment with no trap is an open loop |
 | `spectacle-blind` | positive isolation for a permit. A closed valve is not the same thing |
@@ -184,7 +188,7 @@ centres them correctly.
 | `spec-break` | where the piping class changes; both class names on the sheet |
 | `strainer-basket` | permanent protection for PD pumps, meters and burners |
 | `strainer-temporary` | cone strainer at every centrifugal pump suction for commissioning; note TEMPORARY |
-| `blind-flange` / `cap` / `plug` | close the end of a line, nozzle, vent or drain: the second barrier in hazardous service |
+| `blind-flange` / `cap` / `plug` | close the end of a line, nozzle, vent or drain: the second barrier in hazardous service. The cap is a small closed half-round on the pipe end |
 | `flange-pair` | a joint that matters: removable spool, break-out point |
 | `union` | small-bore break-out point |
 | `hose-connection` | intermittent utility or utility station; capped |
@@ -225,4 +229,4 @@ it is a service and belongs in the tag.
 
 ## Not yet drawn
 
-Everything in the plan's Tier 1 and Tier 2 is drawn (126 symbols). Add a symbol only when its geometry differs from one here (see above).
+Everything in the plan's Tier 1 and Tier 2 is drawn (127 symbols). Add a symbol only when its geometry differs from one here (see above).

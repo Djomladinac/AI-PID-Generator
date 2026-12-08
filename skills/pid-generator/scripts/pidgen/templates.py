@@ -436,6 +436,7 @@ def utility_connection(ctx: _Ctx, run: Run, a: UtilityConnection):
 
 
 class SamplePoint(_P):
+    id: Optional[str] = Field(None, description="Item id, so layout.pin can place it")
     type: Optional[str] = None
     closed: Optional[bool] = Field(None, description="Closed-loop sampling; default in hazardous service")
 
@@ -445,7 +446,7 @@ def sample_point(ctx: _Ctx, run: Run, a: SamplePoint):
     """A sample connection off the line: a root valve and the sample point, noted closed-loop in hazardous
     service (VD-03)."""
     closed = a.closed if a.closed is not None else ctx.hazardous(run.line.fluid)
-    it = Item(kind="valve", type=a.type or ctx.block_type(0.75), role="sample", end="sample",
+    it = Item(kind="valve", id=a.id, type=a.type or ctx.block_type(0.75), role="sample", end="sample",
               note="closed-loop sample" if closed else None, origin="sample_point")
     return [it], []
 
@@ -488,6 +489,8 @@ class PumpSet(_P):
     sheet: Optional[str] = None
     at: list[Point] = []
     min_flow_risk: bool = False
+    seal_plan: Optional[str] = Field(None, description="Seal arrangement for every pump in the set, e.g. "
+                                                       "'API 682 Plan 53A' (TR-09)")
     from_: str = Field(alias="from", description="Source the suction header starts at, e.g. TK-101:N2")
     to: str = Field(description="Where the discharge header ends")
     suction_nozzle: Optional[float] = None
@@ -528,6 +531,7 @@ def pump_set(ctx: _Ctx, a: PumpSet):
         ctx.equipment.append(Equipment(
             tag=tag, kind=a.kind, name=a.name if k == 0 else f"{a.name} (spare)", contents=a.contents,
             driver=a.driver, size=a.size, material=a.material, min_flow_risk=a.min_flow_risk, sheet=a.sheet,
+            seal_plan=a.seal_plan,
             at=a.at[k] if k < len(a.at) else None, origin=o,
             nozzles=[Nozzle(id="suction", service="suction", size=s_noz),
                      Nozzle(id="discharge", service="discharge", size=d_noz)]))
@@ -820,8 +824,35 @@ def expand(model: PidModel, profile: Optional[Profile] = None) -> PidModel:
         more = _expand_line(ctx, ln)
         lines += more
         queue += more
+    _light_ends_drains(ctx, lines)
     return model.model_copy(update={"equipment": ctx.equipment, "lines": lines, "instruments": ctx.instruments,
                                     "assemblies": []})
+
+
+def _light_ends_drains(ctx: "_Ctx", lines: list[Line]) -> None:
+    """Every drain and bleed a template made in light-ends service gets two valves (TR-13).
+
+    One pass at the end, so every template gets it without each one knowing about it. Items written
+    by hand are left alone: check_model reports them and elaborate fixes them, as an assumption.
+    """
+    fluids = {f.id: f for f in ctx.src.fluids}
+
+    def light(fid):
+        f = fluids.get(fid)
+        return f is not None and "light-ends" in f.hazards
+
+    def mark(items):
+        for it in items:
+            if isinstance(it, Item) and it.origin and it.kind == "valve" and it.role in ("drain", "bleed"):
+                it.double = True
+
+    for ln in lines:
+        if light(ln.fluid):
+            mark(ln.items)
+    for e in ctx.equipment:
+        for n in e.nozzles:
+            if light(n.fluid or e.contents):
+                mark(n.items)
 
 
 def describe() -> str:

@@ -91,7 +91,14 @@ Commands:
 ### `sample_point`
 - **Builds:** a valved sample connection off the line.
 - **Hazardous service:** noted as closed-loop.
-- **Rules it satisfies:** VD-03.
+- **Options:** `id`, so `layout.pin` can place it; `type`; `closed`.
+- **Rules it satisfies:** VD-03, SYS-06 (put one on every product line leaving the battery limit).
+
+## Light-ends service
+
+After every template has expanded, drain and bleed valves that a template made on a line whose
+fluid has the `light-ends` hazard (LPG and the like) are set to `double`: two valves in series,
+then the closure (TR-13). Hand-written drains are not changed; `elaborate` fixes those.
 
 ## Assemblies
 
@@ -108,7 +115,9 @@ Commands:
   - `discharge.items` continues the header after the pumps, for example a `cv_station` and a `battery_limit`.
   - `suction_branches` and `discharge_branches` set each spare's seq and layout.
   - `at` places the pumps.
-- **Rules it satisfies:** PMP-01 to PMP-07.
+  - `seal_plan` names the seal arrangement, e.g. `"API 682 Plan 11/52"`, printed under each pump.
+- **Rules it satisfies:** PMP-01 to PMP-07, TR-09 (with `seal_plan`). The low-low level trip the
+  source vessel needs (TR-02) is process design, not piping: add it as an interlock in the model.
 
 ### `vessel_basics`
 - **Adds:** a valved, blinded vent on the top head and a valved, blinded drain at the low point, unless the vessel already has them.

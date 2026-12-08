@@ -18,5 +18,4 @@
 
   <path d="M13,52 L35,52 L24,32 Z" class="pid-bg" fill="#ffffff"/>
   <path d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff"/>
-  <line x1="24" y1="32" x2="24" y2="20"/>
 </svg>

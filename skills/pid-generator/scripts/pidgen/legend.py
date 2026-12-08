@@ -30,7 +30,7 @@ POSITIONS = {"NC": "normally closed", "NO": "normally open", "CSO": "car-sealed 
              "LO": "locked open", "LC": "locked closed"}
 FAILS = {"FC": "fail closed", "FO": "fail open", "FL": "fail last (locked)", "FI": "fail indeterminate"}
 OTHER = {"BL": "battery limit", "TEMP": "temporary strainer", "SET": "relief set pressure", "SIS": "safety instrumented system",
-         "NTS": "not to scale", "HOLD": "unresolved item, see holds"}
+         "NTS": "not to scale", "FOT": "flat on top", "FOB": "flat on bottom", "HOLD": "unresolved item, see holds"}
 
 LABELS = {
     "valves/actuators/diaphragm": "control valve (diaphragm actuator)",
@@ -49,6 +49,8 @@ LABELS = {
     "sheet/offpage-signal": "off-page connector, signal",
     "sheet/battery-limit": "battery limit",
     "fittings/strainer": "Y strainer",
+    "fittings/reducer-eccentric": "reducer, eccentric flat on top (FOT)",
+    "fittings/reducer-eccentric-fob": "reducer, eccentric flat on bottom (FOB)",
     "fittings/strainer-temporary": "temporary (cone) strainer",
 }
 

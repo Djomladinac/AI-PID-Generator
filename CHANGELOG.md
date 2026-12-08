@@ -4,6 +4,35 @@
 
 P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
+- Process design rulebook. Rules are attached by layer: the whole unit (`process-system.md`,
+  SYS-01 to SYS-07), what equipment does (`traits.md`, TR-01 to TR-20), and the equipment family
+  (`columns.md`, `vessels.md`, `exchangers.md`). `pidgen.families` gives each of the 28 equipment
+  kinds a family and traits, with variants such as kettle, thermosiphon and forced reboilers, so one
+  trait rule covers every kind that has the trait. 41 new rules, 16 checked automatically in
+  `pidgen.rules.process`: inventory control on every level and pressure system, complete trips,
+  sample points on products, low-low level pump trips, heat input controlled from the process,
+  tube rupture by the 10/13 rule, coolant-side thermal relief, seal plans, two valves on
+  light-ends drains, and column tray numbers, differential pressure and temperature profile.
+- New model fields: `Equipment.type` (variant), `design_p2_barg` (second side of an exchanger),
+  `seal_plan`, `traits`; `Nozzle.tray`; `Item.double` (two valves in series); the `light-ends`
+  hazard. `pump_set` takes `seal_plan`, `sample_point` takes an `id`, and templates double the
+  drains they make in light-ends service. `elaborate` doubles hand-written ones.
+- Symbols drawn as P&IDs show them: manual valves are the body alone, with no handwheel, lever or
+  stem; a stem is drawn only under an actuator; the globe has a solid dot and the ball a hollow
+  circle; the eccentric reducer is flat on top (FOT), level on its line and labelled, with a new
+  flat-on-bottom variant; the cap is a small half-round. The symbol check rejects a through symbol
+  whose ends are not level, and the builder never tilts one. `tests/test_drafting_conventions.py`
+  guards all of these.
+- The builder draws interlock signals to pumps, a second valve for `double` drains, tray labels
+  outside the column nozzle flange, the seal plan under each pump, and sample points with their
+  closure. The layout check accepts a relief discharge ending at its labelled safe location.
+- C-201 example redesigned to the new rules: column pressure by hot vapour bypass, kettle level
+  control with the column sump floating on it, reboiler steam cascaded from a column temperature,
+  low-low level trips on the reflux drum and kettle, a high pressure steam trip, cooling water
+  relief for tube rupture, sample points, tray numbers, column differential pressure and
+  temperatures, and seal plans. TK-101 gains a low-low level pump trip and a gauge glass. Both
+  build with no findings. The C-201 round-trip score predates this revision.
+
 - Nothing may overlap, and the build now enforces it. The layout check catches a line through a valve,
   cap or branch of another line; a branch stub across another line; a line through the wall of equipment;
   a nozzle flange inside the vessel; and text within 3 units of a line. An overlap is never turned into a

@@ -2,7 +2,7 @@
   "name": "pid-generator symbols",
   "version": "1.1.0",
   "license": "CC0-1.0",
-  "count": 126,
+  "count": 127,
   "frame": {
     "valve_process_line_y": 32,
     "valve_faces_x": [
@@ -1104,7 +1104,7 @@
       "file": "fittings/cap.svg",
       "category": "fittings",
       "size": [
-        32.0,
+        24.0,
         48.0
       ],
       "anchors": {
@@ -1296,7 +1296,26 @@
         ],
         "small": [
           44.0,
-          37.0
+          32.0
+        ]
+      }
+    },
+    {
+      "id": "fittings/reducer-eccentric-fob",
+      "file": "fittings/reducer-eccentric-fob.svg",
+      "category": "fittings",
+      "size": [
+        48.0,
+        48.0
+      ],
+      "anchors": {
+        "large": [
+          4.0,
+          32.0
+        ],
+        "small": [
+          44.0,
+          32.0
         ]
       }
     },

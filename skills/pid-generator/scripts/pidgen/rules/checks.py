@@ -698,3 +698,6 @@ def utility_dbb(ctx: Context):
             why = ", ".join(sorted(hazard)) if hazard else f"class {cls}"
             yield (f"utility into {why} process needs double block and bleed or a blind, not only a check valve",
                    ctx.where(ln), (ln,))
+
+
+from . import process  # noqa: E402,F401  (registers the process design rules)

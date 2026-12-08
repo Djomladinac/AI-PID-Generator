@@ -143,7 +143,7 @@ def test_policy_blocks_only_drops_the_bypass_requirement():
 def test_assumptions_register_lists_every_basis():
     reg = basis_register(PidModel.model_validate(BASE))
     assert ("line 1001 XV-103", "CV-02") in {(w, r) for w, r, _ in reg}
-    assert len(reg) == 2
+    assert len(reg) == 4   # SYS-01 and TR-05 on TK-101, XV-103 (CV-02), LV-101
 
 
 def test_cli_exit_code_counts_errors(tmp_path):

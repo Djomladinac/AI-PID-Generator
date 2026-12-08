@@ -4,7 +4,8 @@
 
 Some findings have one obvious answer: a vessel with no drain needs a valved,
 closed drain; an instrument tap with no root valve needs one; a block valve
-under a relief valve must be car-sealed open. This pass makes those changes, in
+under a relief valve must be car-sealed open; a drain in LPG service needs two
+valves. This pass makes those changes, in
 the model as written, so template calls stay template calls.
 
 Other findings need judgment: a control valve's fail position, whether a vessel
@@ -222,7 +223,17 @@ def _fix_battery_limit(raw: _Raw, ctx: Context, f: Finding, subj):
     return f"added {what} at the battery limit"
 
 
+def _fix_light_ends_drain(raw: _Raw, ctx: Context, f: Finding, subj):
+    it = _subject(subj, Item)
+    if it is None or raw.owner(it) is None:
+        return None
+    it.double = True
+    _mark(it, f.rule)
+    return f"gave the {it.role} two valves in series (light-ends service)"
+
+
 FIXERS: dict[str, Callable] = {
+    "TR-13": _fix_light_ends_drain,
     "VD-01": _fix_vent_drain,
     "PMP-07": _fix_discharge_gauge,
     "PMP-03": _fix_suction_strainer,

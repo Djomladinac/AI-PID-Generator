@@ -138,7 +138,7 @@ def test_lists_cover_the_model(c201_lists):
 def test_connector_list_gives_both_zones(c201_lists):
     _, _, t = c201_lists
     head, rows = t["connector-list"]
-    assert len(rows) == 7
+    assert len(rows) == 9   # 7 lines, plus the TIC-207 and I-203 signals
     for r in rows:
         assert re.fullmatch(r"[A-D][1-8]", r[head.index("TO zone")])
         assert re.fullmatch(r"[A-D][1-8]", r[head.index("FROM zone")])

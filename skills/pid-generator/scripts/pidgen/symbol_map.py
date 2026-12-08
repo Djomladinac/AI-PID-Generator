@@ -13,19 +13,22 @@ from typing import Optional
 
 from .model import Instrument, Item
 
-# Manual valve bodies, and the operator each is normally drawn with.
+# Manual valve bodies. On a P&ID a manual valve is drawn as its body alone: manual operation is
+# the default, so a handwheel or lever is never drawn for it. The handwheel, lever and motor
+# symbols stay in the library for the exceptions that are drawn (gear or chain operators on
+# large valves, motor-operated valves), which are not modelled yet.
 VALVE_BODIES = {
-    "gate": ("valves/bodies/gate", "valves/actuators/handwheel"),
-    "globe": ("valves/bodies/globe", "valves/actuators/handwheel"),
-    "ball": ("valves/bodies/ball", "valves/actuators/lever"),
-    "butterfly": ("valves/bodies/butterfly", "valves/actuators/lever"),
-    "plug": ("valves/bodies/plug", "valves/actuators/lever"),
-    "diaphragm": ("valves/bodies/diaphragm", "valves/actuators/handwheel"),
-    "needle": ("valves/bodies/needle", "valves/actuators/handwheel"),
-    "knife-gate": ("valves/bodies/knife-gate", "valves/actuators/handwheel"),
-    "pinch": ("valves/bodies/pinch", "valves/actuators/handwheel"),
-    "angle": ("valves/bodies/angle", "valves/actuators/handwheel"),
-    "three-way": ("valves/bodies/three-way", "valves/actuators/handwheel"),
+    "gate": ("valves/bodies/gate", None),
+    "globe": ("valves/bodies/globe", None),
+    "ball": ("valves/bodies/ball", None),
+    "butterfly": ("valves/bodies/butterfly", None),
+    "plug": ("valves/bodies/plug", None),
+    "diaphragm": ("valves/bodies/diaphragm", None),
+    "needle": ("valves/bodies/needle", None),
+    "knife-gate": ("valves/bodies/knife-gate", None),
+    "pinch": ("valves/bodies/pinch", None),
+    "angle": ("valves/bodies/angle", None),
+    "three-way": ("valves/bodies/three-way", None),
     "dbb": ("valves/dbb-integral", None),
     "arc": ("valves/bodies/globe", None),  # automatic recirculation valve: self-acting
 }
@@ -45,7 +48,7 @@ CHECK_VALVES = {
 
 BY_KIND_TYPE = {
     "reducer": {"concentric": "fittings/reducer-concentric", "eccentric": "fittings/reducer-eccentric",
-                None: "fittings/reducer-concentric"},
+                "eccentric-fob": "fittings/reducer-eccentric-fob", None: "fittings/reducer-concentric"},
     "strainer": {"y": "fittings/strainer", "basket": "fittings/strainer-basket",
                  "temporary": "fittings/strainer-temporary", None: "fittings/strainer"},
     "blind": {"spectacle": "fittings/spectacle-blind", "spade": "fittings/spectacle-blind",
@@ -82,7 +85,7 @@ NOT_A_SYMBOL = {"tee": "junction on the line", "tap": "instrument balloon on a l
 
 #: How a vent, drain or bleed valve's open end is closed.
 END_CLOSURES = {"plug": "fittings/plug", "cap": "fittings/cap", "blind": "fittings/blind-flange",
-                "hub": "fittings/drain-funnel", "closed": None, "open": None}
+                "hub": "fittings/drain-funnel", "sample": "fittings/sample-point", "closed": None, "open": None}
 
 BALLOONS = {
     "field": "instruments/bubble-field",

@@ -188,25 +188,20 @@
 <g transform="translate(980.333,656) scale(1.16667)" data-symbol="valves/bodies/ball"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="32" x2="30" y2="32" stroke-width="1.3" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="26" x2="24" y2="20" />
 </g></g>
 <text x="1073.3" y="693.0" font-size="13" fill="#111418">BALL VALVE</text>
 <g transform="translate(980.333,726) scale(1.16667)" data-symbol="valves/bodies/butterfly"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="20" y1="26" x2="28" y2="38" stroke-width="1.8" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="20" />
 </g></g>
 <text x="1073.3" y="763.0" font-size="13" fill="#111418">BUTTERFLY VALVE</text>
 <g transform="translate(980.333,796) scale(1.16667)" data-symbol="valves/bodies/gate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="20" />
 </g></g>
 <text x="1073.3" y="833.0" font-size="13" fill="#111418">GATE VALVE</text>
 <g transform="translate(980.333,866) scale(1.16667)" data-symbol="valves/bodies/globe"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
-  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="26" x2="24" y2="20" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="5" fill="currentColor" stroke="none" />
 </g></g>
 <text x="1073.3" y="903.0" font-size="13" fill="#111418">GLOBE VALVE</text>
 <g transform="translate(980.333,936) scale(1.16667)" data-symbol="valves/check"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
@@ -240,8 +235,8 @@
   <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="22" x2="22" y2="42" stroke-width="3" />
 </g></g>
 <text x="1073.3" y="1183.0" font-size="13" fill="#111418">BLIND FLANGE</text>
-<g transform="translate(989.667,1216) scale(1.16667)" data-symbol="fittings/cap"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M16,23 A9,9 0 0 1 16,41 Z" />
+<g transform="translate(994.333,1216) scale(1.16667)" data-symbol="fittings/cap"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="9" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M9,26 A6,6 0 0 1 9,38 Z" fill="currentColor" stroke="none" />
 </g></g>
 <text x="1073.3" y="1253.0" font-size="13" fill="#111418">CAP</text>
 <g transform="translate(980.333,1286) scale(1.16667)" data-symbol="fittings/reducer-concentric"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
@@ -250,48 +245,63 @@
 </g></g>
 <text x="1073.3" y="1323.0" font-size="13" fill="#111418">REDUCER CONCENTRIC</text>
 <g transform="translate(980.333,1356) scale(1.16667)" data-symbol="fittings/reducer-eccentric"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
-  <line xmlns="http://www.w3.org/2000/svg" x1="32" y1="37" x2="44" y2="37" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M16,22 L32,32 L32,42 L16,42 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="32" y1="32" x2="44" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M16,22 L32,22 L32,36 L16,42 Z" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1073.3" y="1393.0" font-size="13" fill="#111418">REDUCER ECCENTRIC</text>
+<text x="1073.3" y="1393.0" font-size="13" fill="#111418">REDUCER, ECCENTRIC FLAT ON TOP (FOT)</text>
 <g transform="translate(980.333,1426) scale(1.16667)" data-symbol="fittings/restriction-orifice"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="22" x2="24" y2="42" stroke-width="2.2" />
 </g></g>
 <text x="1073.3" y="1463.0" font-size="13" fill="#111418">RESTRICTION ORIFICE</text>
-<g transform="translate(980.333,1496) scale(1.16667)" data-symbol="fittings/spectacle-blind"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<g transform="translate(989.667,1496) scale(1.16667)" data-symbol="fittings/sample-point"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="16" y1="4" x2="16" y2="24" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M10,24 L22,24 L16,34 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="16" cy="40" r="2" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1073.3" y="1533.0" font-size="13" fill="#111418">SAMPLE POINT</text>
+<g transform="translate(980.333,1566) scale(1.16667)" data-symbol="fittings/spectacle-blind"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="33" cy="32" r="6" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="19" cy="32" r="6" fill="currentColor" stroke="none" />
 </g></g>
-<text x="1073.3" y="1533.0" font-size="13" fill="#111418">SPECTACLE BLIND</text>
-<g transform="translate(982.667,1566) scale(1.16667)" data-symbol="fittings/steam-trap"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="22" y1="4" x2="22" y2="14" />
+<text x="1073.3" y="1603.0" font-size="13" fill="#111418">SPECTACLE BLIND</text>
+<g transform="translate(982.667,1636) scale(1.16667)" data-symbol="fittings/steam-trap"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="22" y1="4" x2="22" y2="14" />
   <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="34" x2="22" y2="44" />
   <rect xmlns="http://www.w3.org/2000/svg" x="8" y="14" width="28" height="20" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="8" y1="34" x2="36" y2="14" stroke-width="1.4" />
 </g></g>
-<text x="1073.3" y="1603.0" font-size="13" fill="#111418">STEAM TRAP</text>
-<g transform="translate(982.487,1636) scale(1.07692)" data-symbol="fittings/strainer"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<text x="1073.3" y="1673.0" font-size="13" fill="#111418">STEAM TRAP</text>
+<g transform="translate(982.487,1706) scale(1.07692)" data-symbol="fittings/strainer"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <path xmlns="http://www.w3.org/2000/svg" d="M20,32 L34,32 L27,46 Z" class="pid-bg" fill="#ffffff" />
   <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2">
     <line x1="23" y1="37" x2="31" y2="37" />
     <line x1="25" y1="41" x2="29" y2="41" />
   </g>
 </g></g>
-<text x="1073.3" y="1673.0" font-size="13" fill="#111418">Y STRAINER</text>
-<g transform="translate(980.333,1706) scale(1.16667)" data-symbol="fittings/strainer-temporary"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<text x="1073.3" y="1743.0" font-size="13" fill="#111418">Y STRAINER</text>
+<g transform="translate(980.333,1776) scale(1.16667)" data-symbol="fittings/strainer-temporary"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="24" x2="14" y2="40" />
   <line xmlns="http://www.w3.org/2000/svg" x1="34" y1="24" x2="34" y2="40" />
   <path xmlns="http://www.w3.org/2000/svg" d="M14,25 L30,32 L14,39" stroke-width="1.2" stroke-dasharray="2.6,1.8" />
 </g></g>
-<text x="1073.3" y="1743.0" font-size="13" fill="#111418">TEMPORARY (CONE) STRAINER</text>
-<g transform="translate(984.333,1780) scale(1.6)" data-symbol="instruments/bubble-dcs"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+<text x="1073.3" y="1813.0" font-size="13" fill="#111418">TEMPORARY (CONE) STRAINER</text>
+<g transform="translate(984.333,1850) scale(1.6)" data-symbol="instruments/bubble-dcs"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
   <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
 </g></g>
-<text x="1073.3" y="1813.0" font-size="13" fill="#111418">DCS FUNCTION, SHARED DISPLAY</text>
-<g transform="translate(984.333,1850) scale(1.6)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+<text x="1073.3" y="1883.0" font-size="13" fill="#111418">DCS FUNCTION, SHARED DISPLAY</text>
+<g transform="translate(984.333,1920) scale(1.6)" data-symbol="instruments/bubble-field"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1073.3" y="1883.0" font-size="13" fill="#111418">INSTRUMENT, FIELD MOUNTED</text>
-<g transform="translate(980.333,1916) scale(1.16667)" data-symbol="instruments/orifice-plate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<text x="1073.3" y="1953.0" font-size="13" fill="#111418">INSTRUMENT, FIELD MOUNTED</text>
+<g transform="translate(980.333,1986) scale(1.47368)" data-symbol="instruments/bubble-sis"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="36" height="36" class="pid-bg" fill="#ffffff" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="4" y="4" width="30" height="30" stroke-width="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M4,19 L19,4 L34,19 L19,34 Z" />
+</g></g>
+<text x="1073.3" y="2023.0" font-size="13" fill="#111418">SAFETY INSTRUMENTED FUNCTION</text>
+<text x="1816.7" y="218.0" font-size="18" font-weight="bold" fill="#111418">SYMBOLS (CONT.)</text>
+<line x1="1816.7" y1="226.0" x2="2620.0" y2="226.0" stroke="#111418" stroke-width="1"/>
+<g transform="translate(1833.67,236) scale(1.47368)" data-symbol="instruments/interlock"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.5"><path xmlns="http://www.w3.org/2000/svg" d="M1,19 L19,1 L37,19 L19,37 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="273.0" font-size="13" fill="#111418">INTERLOCK (CAUSE AND EFFECT)</text>
+<g transform="translate(1833.67,306) scale(1.16667)" data-symbol="instruments/orifice-plate"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="21" y1="24" x2="21" y2="40" />
   <line xmlns="http://www.w3.org/2000/svg" x1="27" y1="24" x2="27" y2="40" />
   <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="44" stroke-width="2.4" />
@@ -300,55 +310,57 @@
     <line x1="33" y1="32" x2="33" y2="6" />
   </g>
 </g></g>
-<text x="1073.3" y="1953.0" font-size="13" fill="#111418">ORIFICE PLATE</text>
-<g transform="translate(980.333,1986) scale(1.16667)" data-symbol="instruments/thermowell"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<text x="1926.7" y="343.0" font-size="13" fill="#111418">ORIFICE PLATE</text>
+<g transform="translate(1833.67,376) scale(1.16667)" data-symbol="instruments/thermowell"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <path xmlns="http://www.w3.org/2000/svg" d="M20,14 L28,14 L26,36 L22,36 Z" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1073.3" y="2023.0" font-size="13" fill="#111418">THERMOWELL</text>
-<text x="1816.7" y="218.0" font-size="18" font-weight="bold" fill="#111418">SYMBOLS (CONT.)</text>
-<line x1="1816.7" y1="226.0" x2="2620.0" y2="226.0" stroke="#111418" stroke-width="1"/>
-<g transform="translate(1840.67,236) scale(0.875)" data-symbol="sheet/battery-limit"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<text x="1926.7" y="413.0" font-size="13" fill="#111418">THERMOWELL</text>
+<g transform="translate(1840.67,446) scale(0.875)" data-symbol="sheet/battery-limit"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="4" x2="24" y2="60" stroke-width="1.3" stroke-dasharray="9,3,2,3" />
 </g></g>
-<text x="1926.7" y="273.0" font-size="13" fill="#111418">BATTERY LIMIT</text>
-<g transform="translate(1816.67,318.423) scale(0.865385)" data-symbol="sheet/offpage"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
+<text x="1926.7" y="483.0" font-size="13" fill="#111418">BATTERY LIMIT</text>
+<g transform="translate(1816.67,528.423) scale(0.865385)" data-symbol="sheet/offpage"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1926.7" y="343.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, PROCESS</text>
-<g transform="translate(1816.67,389) scale(1.25)" data-symbol="sheet/offpage-signal"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
+<text x="1926.7" y="553.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, PROCESS</text>
+<g transform="translate(1816.67,599) scale(1.25)" data-symbol="sheet/offpage-signal"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1926.7" y="413.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, SIGNAL</text>
-<g transform="translate(1816.67,458.423) scale(0.865385)" data-symbol="sheet/offpage-utility"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
+<text x="1926.7" y="623.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, SIGNAL</text>
+<g transform="translate(1816.67,668.423) scale(0.865385)" data-symbol="sheet/offpage-utility"><g color="#343a46" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="11" y1="6" x2="11" y2="30" />
 </g></g>
-<text x="1926.7" y="483.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, UTILITY</text>
-<text x="1816.7" y="552.0" font-size="18" font-weight="bold" fill="#111418">ABBREVIATIONS</text>
-<line x1="1816.7" y1="560.0" x2="2620.0" y2="560.0" stroke="#111418" stroke-width="1"/>
-<text x="1816.7" y="578.0" font-size="13" font-weight="bold" fill="#111418">CSO</text>
-<text x="1896.7" y="578.0" font-size="13" fill="#111418">car-sealed open</text>
-<text x="1816.7" y="601.0" font-size="13" font-weight="bold" fill="#111418">NC</text>
-<text x="1896.7" y="601.0" font-size="13" fill="#111418">normally closed</text>
-<text x="1816.7" y="624.0" font-size="13" font-weight="bold" fill="#111418">FC</text>
-<text x="1896.7" y="624.0" font-size="13" fill="#111418">fail closed</text>
-<text x="1816.7" y="647.0" font-size="13" font-weight="bold" fill="#111418">FO</text>
-<text x="1896.7" y="647.0" font-size="13" fill="#111418">fail open</text>
-<text x="1816.7" y="670.0" font-size="13" font-weight="bold" fill="#111418">BL</text>
-<text x="1896.7" y="670.0" font-size="13" fill="#111418">battery limit</text>
-<text x="1816.7" y="693.0" font-size="13" font-weight="bold" fill="#111418">TEMP</text>
-<text x="1896.7" y="693.0" font-size="13" fill="#111418">temporary strainer</text>
-<text x="1816.7" y="716.0" font-size="13" font-weight="bold" fill="#111418">SET</text>
-<text x="1896.7" y="716.0" font-size="13" fill="#111418">relief set pressure</text>
-<text x="1816.7" y="739.0" font-size="13" font-weight="bold" fill="#111418">SIS</text>
-<text x="1896.7" y="739.0" font-size="13" fill="#111418">safety instrumented system</text>
-<text x="1816.7" y="762.0" font-size="13" font-weight="bold" fill="#111418">NTS</text>
-<text x="1896.7" y="762.0" font-size="13" fill="#111418">not to scale</text>
-<text x="1816.7" y="785.0" font-size="13" font-weight="bold" fill="#111418">HOLD</text>
-<text x="1896.7" y="785.0" font-size="13" fill="#111418">unresolved item, see holds</text>
-<text x="1816.7" y="836.0" font-size="18" font-weight="bold" fill="#111418">INSTRUMENT LETTERS</text>
-<line x1="1816.7" y1="844.0" x2="2620.0" y2="844.0" stroke="#111418" stroke-width="1"/>
-<text x="1816.7" y="862.0" font-size="12" font-weight="bold" fill="#111418">FIRST</text>
-<text x="1896.7" y="862.0" font-size="12" fill="#111418">F flow, L level, P pressure, T temperature</text>
-<text x="1816.7" y="884.0" font-size="12" font-weight="bold" fill="#111418">THEN</text>
-<text x="1896.7" y="884.0" font-size="12" fill="#111418">C control, E primary element, G glass/gauge, I indicate, S switch, T transmit, V valve/damper</text>
+<text x="1926.7" y="693.0" font-size="13" fill="#111418">OFF-PAGE CONNECTOR, UTILITY</text>
+<text x="1816.7" y="762.0" font-size="18" font-weight="bold" fill="#111418">ABBREVIATIONS</text>
+<line x1="1816.7" y1="770.0" x2="2620.0" y2="770.0" stroke="#111418" stroke-width="1"/>
+<text x="1816.7" y="788.0" font-size="13" font-weight="bold" fill="#111418">CSO</text>
+<text x="1896.7" y="788.0" font-size="13" fill="#111418">car-sealed open</text>
+<text x="1816.7" y="811.0" font-size="13" font-weight="bold" fill="#111418">NC</text>
+<text x="1896.7" y="811.0" font-size="13" fill="#111418">normally closed</text>
+<text x="1816.7" y="834.0" font-size="13" font-weight="bold" fill="#111418">FC</text>
+<text x="1896.7" y="834.0" font-size="13" fill="#111418">fail closed</text>
+<text x="1816.7" y="857.0" font-size="13" font-weight="bold" fill="#111418">FO</text>
+<text x="1896.7" y="857.0" font-size="13" fill="#111418">fail open</text>
+<text x="1816.7" y="880.0" font-size="13" font-weight="bold" fill="#111418">BL</text>
+<text x="1896.7" y="880.0" font-size="13" fill="#111418">battery limit</text>
+<text x="1816.7" y="903.0" font-size="13" font-weight="bold" fill="#111418">TEMP</text>
+<text x="1896.7" y="903.0" font-size="13" fill="#111418">temporary strainer</text>
+<text x="1816.7" y="926.0" font-size="13" font-weight="bold" fill="#111418">SET</text>
+<text x="1896.7" y="926.0" font-size="13" fill="#111418">relief set pressure</text>
+<text x="1816.7" y="949.0" font-size="13" font-weight="bold" fill="#111418">SIS</text>
+<text x="1896.7" y="949.0" font-size="13" fill="#111418">safety instrumented system</text>
+<text x="1816.7" y="972.0" font-size="13" font-weight="bold" fill="#111418">NTS</text>
+<text x="1896.7" y="972.0" font-size="13" fill="#111418">not to scale</text>
+<text x="1816.7" y="995.0" font-size="13" font-weight="bold" fill="#111418">FOT</text>
+<text x="1896.7" y="995.0" font-size="13" fill="#111418">flat on top</text>
+<text x="1816.7" y="1018.0" font-size="13" font-weight="bold" fill="#111418">FOB</text>
+<text x="1896.7" y="1018.0" font-size="13" fill="#111418">flat on bottom</text>
+<text x="1816.7" y="1041.0" font-size="13" font-weight="bold" fill="#111418">HOLD</text>
+<text x="1896.7" y="1041.0" font-size="13" fill="#111418">unresolved item, see holds</text>
+<text x="1816.7" y="1092.0" font-size="18" font-weight="bold" fill="#111418">INSTRUMENT LETTERS</text>
+<line x1="1816.7" y1="1100.0" x2="2620.0" y2="1100.0" stroke="#111418" stroke-width="1"/>
+<text x="1816.7" y="1118.0" font-size="12" font-weight="bold" fill="#111418">FIRST</text>
+<text x="1896.7" y="1118.0" font-size="12" fill="#111418">F flow, L level, P pressure, T temperature, X unclassified</text>
+<text x="1816.7" y="1140.0" font-size="12" font-weight="bold" fill="#111418">THEN</text>
+<text x="1896.7" y="1140.0" font-size="12" fill="#111418">C control, E primary element, G glass/gauge, I indicate, L light/low, S switch, T transmit, V valve/damper</text>
 <g data-furniture="title-block"><rect x="2700" y="1820" width="620" height="300" fill="#ffffff" stroke="#111418" stroke-width="1.6"/>
 <line x1="2700" y1="1880" x2="3320" y2="1880" stroke="#111418" stroke-width="1"/>
 <line x1="2700" y1="1980" x2="3320" y2="1980" stroke="#111418" stroke-width="1"/>

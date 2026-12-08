@@ -16,6 +16,22 @@ Claude reads the relevant files **before** writing or elaborating a model, and c
 | `instruments.md` | INS | Tags, root valves, thermowells, loop completeness, SIS independence |
 | `lines.md` | LIN | Line data, line numbering, spec breaks, reducers |
 | `utilities.md` | UTL | Permanent and temporary utility connections, backflow protection |
+| `process-system.md` | SYS | Inventory control, overpressure causes, fail positions, trips, sampling, equipment families |
+| `traits.md` | TR | Rules by what equipment does: liquid levels, pumps fed, heat input and removal, tube rupture, seals, light ends |
+| `columns.md` | COL | Column pressure control schemes, tray numbers, differential pressure, temperature profile, relief system |
+| `vessels.md` | VSL | Vortex breakers, drum elevation, compressor knock-out drums, water boots |
+| `exchangers.md` | HX | Both sides stated, kettle reboiler level, condensate pots, non-condensable vents, air coolers |
+
+The first ten files cover **piping and its accessories**. The last five cover **process
+design**: what each piece of equipment needs to be controlled, protected and operated. Process
+design rules attach to **traits**, what equipment does, rather than to equipment names, so one
+rule covers every kind of equipment that behaves the same way. `scripts/pidgen/families.py`
+maps each equipment kind to its family and default traits; the model can add or remove a
+trait on one item (`Equipment.traits`, with a `basis`). Equipment with no family gets the
+system and trait rules and a SYS-07 flag asking for a check by hand.
+
+Some rules carry a **Confidence** line where practice varies between companies or the source
+could not be confirmed. Treat those as sound defaults to confirm against the owner's standard.
 
 ## How a rule is written
 
@@ -60,3 +76,8 @@ The rules are written from first principles and general industry practice. Where
 - IEC 61511 / ISA-84: safety instrumented systems.
 - OSHA 29 CFR 1910.147 (lockout/tagout) and 1910.146 (confined spaces).
 - NFPA 30: flammable liquids storage.
+- API 2510: LPG installations. API 2000 and API 2350: tank venting and overfill protection.
+- API 682: pump seals. API 617, 618 and 661: compressors and air coolers.
+- NFPA 85, 86, 652, 68 and 69: combustion systems and combustible dust.
+- TEMA: shell-and-tube exchangers.
+- Process control texts: Luyben and Skogestad (plantwide control), Shinskey and Kister (distillation).

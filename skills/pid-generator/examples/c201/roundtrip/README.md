@@ -43,3 +43,10 @@ result, and `pid-to-kg-summary.md` the graph's own summary.
 reading followed the procedure and recorded only what the images show, but it is
 not blind. A blind reading, by a separate session that has never seen the
 model, is the stronger test and is the next step.
+
+**Process design revision.** The drawing and `gold.json` now include the process design
+changes: column pressure control (PIC-201, PV-201), kettle level control (LIC-204 in
+place of LIC-201), the temperature cascade on the steam (TIC-207), low-low level and high
+pressure trips (I-201 to I-203), the cooling water relief valve (PSV-202) and more column
+instruments. The readings in `extract/` and the scores above are for the drawing before that
+revision, and have not been redone; `gold.json` is regenerated so `pidgen gold` stays tested.

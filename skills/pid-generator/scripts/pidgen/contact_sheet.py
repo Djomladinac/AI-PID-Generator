@@ -30,22 +30,13 @@ STYLE = (".pid-bg{fill:#ffffff}.pid-fill{fill:#f7f8fa}"
 ORDER = ["instruments", "valve bodies", "actuators", "valves",
          "equipment", "fittings", "sheet"]
 
-# A body is never drawn alone on a real sheet, so it is not drawn alone here
-# either - a bare body previews with a stem ending in mid-air, which reads as a
-# broken symbol. Each is shown with the actuator it is normally paired with.
+# Manual valve bodies are shown alone, as they are drawn on a sheet. The bodies that are
+# normally automated are shown with the actuator they are usually paired with.
 DEFAULT_ACTUATOR = {
-    "valves/bodies/gate": "valves/actuators/handwheel",
     "valves/bodies/globe": "valves/actuators/diaphragm",
-    "valves/bodies/ball": "valves/actuators/lever",
     "valves/bodies/butterfly": "valves/actuators/motor",
-    "valves/bodies/plug": "valves/actuators/lever",
-    "valves/bodies/diaphragm": "valves/actuators/handwheel",
     "valves/bodies/three-way": "valves/actuators/diaphragm",
-    "valves/bodies/needle": "valves/actuators/handwheel",
     "valves/bodies/angle": "valves/actuators/diaphragm",
-    "valves/bodies/knife-gate": "valves/actuators/handwheel",
-    "valves/bodies/pinch": "valves/actuators/handwheel",
-    "valves/stop-check": "valves/actuators/handwheel",
 }
 
 

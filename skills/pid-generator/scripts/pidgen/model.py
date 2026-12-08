@@ -66,7 +66,8 @@ class _M(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
 
-Hazard = Literal["flammable", "toxic", "corrosive", "hot", "cryogenic", "asphyxiant", "high-pressure"]
+Hazard = Literal["flammable", "toxic", "corrosive", "hot", "cryogenic", "asphyxiant", "high-pressure",
+                 "light-ends"]
 Phase = Literal["liquid", "gas", "vapor", "two-phase", "slurry", "steam", "condensate"]
 
 ItemKind = Literal[
@@ -135,7 +136,9 @@ class Fluid(_M):
     id: str
     name: str
     phase: Phase
-    hazards: list[Hazard] = []
+    hazards: list[Hazard] = Field([], description="'light-ends' marks a liquid that boils at ambient "
+                                                  "temperature and atmospheric pressure, such as LPG: its drains "
+                                                  "need two valves (TR-13)")
     utility: bool = False
 
 
@@ -159,6 +162,8 @@ class Item(_M):
     root: Optional[str] = Field(None, description="For a tap: the root valve body, e.g. gate, ball, needle")
     integral_strainer: bool = False
     end: Optional[End] = Field(None, description="For vents, drains and bleeds: how the open end is closed off")
+    double: bool = Field(False, description="For vents, drains and bleeds: two valves in series, as light-ends "
+                                            "service needs (TR-13)")
     set_pressure_barg: Optional[float] = None
     note: Optional[str] = None
     basis: list[Basis] = []
@@ -175,6 +180,7 @@ class Nozzle(_M):
     size: Optional[float] = None
     side: Optional[Direction] = Field(None, description="Layout: which face of the equipment; 'up' is the top head")
     pos: Optional[float] = Field(None, description="Layout: 0..1 along that face (left to right, or top to bottom)")
+    tray: Optional[int] = Field(None, description="Columns: the tray the nozzle serves, counted from the top (COL-02)")
     fluid: Optional[str] = Field(None, description="Fluid on this nozzle's side (coil, jacket, tube side) when it is not the main contents")
     items: list[Item] = []
     origin: Optional[str] = Field(None, description="Set by code: the template or elaborate rule that added it")
@@ -183,17 +189,27 @@ class Nozzle(_M):
 class Equipment(_M):
     tag: str
     kind: EquipmentKind
+    type: Optional[str] = Field(None, description="Variant within the kind, which changes the practice rules: "
+                                                  "reboiler kettle | thermosiphon | forced; heater fired | "
+                                                  "electric | steam. See pidgen/families.py")
     name: str
     symbol: Optional[str] = Field(None, description="Symbol library id; defaults by kind")
     contents: Optional[str] = Field(None, description="Fluid id of the main contents")
     design_p_barg: Optional[float] = None
     design_t_c: Optional[float] = None
+    design_p2_barg: Optional[float] = Field(None, description="Exchangers: design pressure of the second side, the "
+                                                              "one whose nozzles carry their own fluid (TR-07)")
     material: Optional[str] = None
     size: Optional[str] = Field(None, description="Free text: '2.4 m ID x 4.0 m T/T', '25 m3/h @ 45 m'")
     driver: Optional[str] = Field(None, description="e.g. 'motor 15 kW'")
     nozzles: list[Nozzle] = []
     relief: Optional[str] = Field(None, description="'PSV-101', 'via V-102' or 'none: <reason>'")
     min_flow_risk: bool = Field(False, description="Pumps: can the process throttle it below minimum flow?")
+    seal_plan: Optional[str] = Field(None, description="Pumps and compressors: the seal arrangement, e.g. "
+                                                       "'API 682 Plan 53A' (TR-09)")
+    traits: list[str] = Field([], description="Override the traits the family gives this item: 'feeds-pump' adds "
+                                              "one, '-liquid-inventory' removes one. Record why in basis. "
+                                              "See pidgen/families.py")
     sheet: Optional[str] = None
     slot: Optional[str] = Field(None, description="Coarse grid zone on its sheet, e.g. C3")
     at: Optional[Point] = Field(None, description="Layout: sheet point for the equipment centre (overrides slot)")

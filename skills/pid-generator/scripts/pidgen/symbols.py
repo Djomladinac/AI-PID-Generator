@@ -262,7 +262,13 @@ def compose(body_id: str, actuator_id: str, at=(0.0, 0.0), scale: float = 1.0,
     bx, by = anchor(body_id, "stem")
     ax, ay = anchor(actuator_id, "stem")
     dx, dy = bx - ax, by - ay
-    inner = (place(body_id) +
+    # Bodies carry no stem of their own, because a manual valve is drawn without one. The stem
+    # runs from the process centreline up to the stem anchor, under the body so its fill hides
+    # the part inside the body.
+    a = anchors(body_id)
+    cy = next((a[k][1] for k in ("outlet", "port-b", "inlet") if k in a), by + 12)
+    stem = f'<line x1="{bx:g}" y1="{cy:g}" x2="{bx:g}" y2="{by:g}"/>'
+    inner = (stem + place(body_id) +
              f'<g transform="translate({dx:g},{dy:g})">{load(actuator_id)[0]}</g>')
     tx, ty = at
     t = f"translate({tx:g},{ty:g})" + (f" scale({scale:g})" if scale != 1.0 else "")
@@ -438,6 +444,20 @@ def check() -> int:
             a = _read(sid)["anchors"]
             if a.get("stem") != (24.0, 20.0):
                 problems.append(f"{sid}: stem anchor is {a.get('stem')}, expected (24, 20)")
+
+    # A symbol that sits in a straight line must have its two through-anchors level, or the
+    # sheet builder would have to tilt it to meet the line (the crooked-reducer bug). The angle
+    # valve, the PSV and the PVRV are angle bodies whose ports are meant to be at right angles;
+    # equipment is placed by its nozzles, never laid on a line.
+    corner = {"valves/bodies/angle", "valves/relief-psv", "valves/pvrv"}
+    for sid in ids:
+        if sid in corner or sid.startswith("equipment/"):
+            continue
+        a = _read(sid)["anchors"]
+        for p, q in (("inlet", "outlet"), ("large", "small"), ("port-a", "port-b")):
+            if p in a and q in a and a[p][0] != a[q][0] and a[p][1] != a[q][1]:
+                problems.append(f"{sid}: through-anchors {p} {a[p]} and {q} {a[q]} are not level; "
+                                f"a symbol on a straight line must not need tilting")
 
     # Equipment with several nozzles must wrap each one in <g data-nozzle="name">
     # so a drawing can drop the ones nothing connects to. A vessel drawn with

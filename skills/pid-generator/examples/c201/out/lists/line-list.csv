@@ -1,28 +1,31 @@
 ﻿Line number,Sequence,Size (in),Service,Service description,Piping class,Insulation,Fluid,Phase,Hazards,From,To,Sheets,Notes
-"3""-PL-2001-A3A",2001,3,PL,Process liquid,A3A,,Mixed C3/C4 LPG,liquid,flammable,battery limit: LPG feed from storage,C-201 nozzle feed,P&ID-101,FE-201: straight run upstream and downstream per meter run requirements
+"3""-PL-2001-A3A",2001,3,PL,Process liquid,A3A,,Mixed C3/C4 LPG,liquid,"flammable, light-ends",battery limit: LPG feed from storage,C-201 nozzle feed,P&ID-101,FE-201: straight run upstream and downstream per meter run requirements
 "8""-PG-2010-A3A-IH",2010,8,PG,Process gas,A3A,IH,Depropanizer overhead vapour,vapor,flammable,C-201 nozzle overhead,E-201 nozzle shell-in,"P&ID-101, P&ID-102",
-"4""-PL-2011-A3A",2011,4,PL,Process liquid,A3A,,Propane,liquid,flammable,E-201 nozzle shell-out,V-202 nozzle top,P&ID-102,
-"2""-PL-2040-A3A",2040,2,PL,Process liquid,A3A,,Propane,liquid,flammable,tee T-PROD,battery limit: Propane product to storage,P&ID-102,
-"6""-PL-2050-A3A-IH",2050,6,PL,Process liquid,A3A,IH,Butanes,liquid,flammable,C-201 nozzle bottoms,E-203 nozzle feed,"P&ID-101, P&ID-103","No valves between C-201 and E-203: gravity flow, and C-201 relief covers the reboiler shell"
-"8""-PG-2051-A3A-IH",2051,8,PG,Process gas,A3A,IH,Butanes,liquid,flammable,E-203 nozzle vapour-out,C-201 nozzle reboiler-return,"P&ID-101, P&ID-103",
+"4""-PL-2011-A3A",2011,4,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",E-201 nozzle shell-out,V-202 nozzle top,P&ID-102,"Condensate enters V-202 below the liquid level (dip pipe), as the hot vapour bypass needs"
+"2""-PL-2040-A3A",2040,2,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",tee T-PROD,battery limit: Propane product to storage,P&ID-102,
+"6""-PL-2050-A3A-IH",2050,6,PL,Process liquid,A3A,IH,Butanes,liquid,"flammable, light-ends",C-201 nozzle bottoms,E-203 nozzle feed,"P&ID-101, P&ID-103","No valves between C-201 and E-203: gravity flow, and C-201 relief covers the reboiler shell"
+"8""-PG-2051-A3A-IH",2051,8,PG,Process gas,A3A,IH,Butanes,liquid,"flammable, light-ends",E-203 nozzle vapour-out,C-201 nozzle reboiler-return,"P&ID-101, P&ID-103",
 "3""-FL-2060-A3A",2060,3,FL,Flare,A3A,,Depropanizer overhead vapour,vapor,flammable,C-201 nozzle N1,utility: Flare header,P&ID-101,
 "6""-CWS-4001-W1A",4001,6,CWS,Cooling water supply,W1A,,Cooling water,liquid,,utility: Cooling water supply,E-201 nozzle tube-in,P&ID-102,
 "6""-CWR-4002-W1A",4002,6,CWR,Cooling water return,W1A,,Cooling water,liquid,,E-201 nozzle tube-out,utility: Cooling water return,P&ID-102,
 "3""-LS-5001-S1A-IP",5001,3,LS,Low-pressure steam,S1A,IP,"Low-pressure steam, 3.5 barg",steam,hot,utility: LP steam header,E-203 nozzle steam-in,P&ID-103,FE-203: straight run upstream and downstream per meter run requirements
 "1-1/2""-SC-5002-S1A-IP",5002,1-1/2,SC,Steam condensate,S1A,IP,Steam condensate,condensate,hot,E-203 nozzle condensate-out,utility: LP condensate return,P&ID-103,
-"2""-P-2070-A3A",2070,2,P,Process,A3A,,Mixed C3/C4 LPG,liquid,flammable,C-201 nozzle L2,C-201 nozzle L1,P&ID-101,Level bridle
-"2""-P-2071-A3A",2071,2,P,Process,A3A,,Propane,liquid,flammable,V-202 nozzle L2,V-202 nozzle L1,P&ID-102,Level bridle
-"4""-PL-2020-A3A",2020,4,PL,Process liquid,A3A,,Propane,liquid,flammable,V-202 nozzle bottom,P-202B nozzle suction,P&ID-102,
-"4""-PL-2021-A3A",2021,4,PL,Process liquid,A3A,,Propane,liquid,flammable,tee P-202A-S,P-202A nozzle suction,P&ID-102,
-"3""-PL-2030-A3A",2030,3,PL,Process liquid,A3A,,Propane,liquid,flammable,P-202B nozzle discharge,C-201 nozzle reflux,"P&ID-101, P&ID-102",FE-202: straight run upstream and downstream per meter run requirements
-"3""-PL-2031-A3A",2031,3,PL,Process liquid,A3A,,Propane,liquid,flammable,P-202A nozzle discharge,tee P-202A-D,P&ID-102,
-"4""-PL-2080-A3A",2080,4,PL,Process liquid,A3A,,Butanes,liquid,flammable,E-203 nozzle bottoms,P-203B nozzle suction,P&ID-103,
-"4""-PL-2081-A3A",2081,4,PL,Process liquid,A3A,,Butanes,liquid,flammable,tee P-203A-S,P-203A nozzle suction,P&ID-103,
-"3""-PL-2090-A3A",2090,3,PL,Process liquid,A3A,,Butanes,liquid,flammable,P-203B nozzle discharge,battery limit: Butane product to storage,P&ID-103,
-"3""-PL-2091-A3A",2091,3,PL,Process liquid,A3A,,Butanes,liquid,flammable,P-203A nozzle discharge,tee P-203A-D,P&ID-103,
-"2""-PL-2095-A3A",2095,2,PL,Process liquid,A3A,,Butanes,liquid,flammable,tee P-203B-MF,C-201 nozzle N4,"P&ID-101, P&ID-103",Minimum-flow recycle sized for the larger pump's minimum continuous flow
-"3""-PL-2001B-A3A",2001B,3,PL,Process liquid,A3A,,Mixed C3/C4 LPG,liquid,flammable,tee FV-201-T1,tee FV-201-T2,P&ID-101,
-"2""-PL-2040B-A3A",2040B,2,PL,Process liquid,A3A,,Propane,liquid,flammable,tee LV-202-T1,tee LV-202-T2,P&ID-102,
+"4""-PG-2012-A3A-IH",2012,4,PG,Process gas,A3A,IH,Depropanizer overhead vapour,vapor,flammable,tee T-HVB,V-202 nozzle N3,P&ID-102,
+"1""-CWR-4003-W1A",4003,1,CWR,Cooling water return,W1A,,Cooling water,liquid,,tee T-CWR,open: Safe location,P&ID-102,PSV-202 covers thermal expansion and E-201 tube rupture (20 barg process into the 10 barg cooling water side); discharge to a safe location
+"2""-P-2070-A3A",2070,2,P,Process,A3A,,Mixed C3/C4 LPG,liquid,"flammable, light-ends",C-201 nozzle L2,C-201 nozzle L1,P&ID-101,Level bridle
+"2""-P-2071-A3A",2071,2,P,Process,A3A,,Propane,liquid,"flammable, light-ends",V-202 nozzle L2,V-202 nozzle L1,P&ID-102,Level bridle
+"4""-PL-2020-A3A",2020,4,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",V-202 nozzle bottom,P-202B nozzle suction,P&ID-102,
+"4""-PL-2021-A3A",2021,4,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",tee P-202A-S,P-202A nozzle suction,P&ID-102,
+"3""-PL-2030-A3A",2030,3,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",P-202B nozzle discharge,C-201 nozzle reflux,"P&ID-101, P&ID-102",FE-202: straight run upstream and downstream per meter run requirements
+"3""-PL-2031-A3A",2031,3,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",P-202A nozzle discharge,tee P-202A-D,P&ID-102,
+"4""-PL-2080-A3A",2080,4,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",E-203 nozzle bottoms,P-203B nozzle suction,P&ID-103,
+"4""-PL-2081-A3A",2081,4,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",tee P-203A-S,P-203A nozzle suction,P&ID-103,
+"3""-PL-2090-A3A",2090,3,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",P-203B nozzle discharge,battery limit: Butane product to storage,P&ID-103,
+"3""-PL-2091-A3A",2091,3,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",P-203A nozzle discharge,tee P-203A-D,P&ID-103,
+"2""-PL-2095-A3A",2095,2,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",tee P-203B-MF,C-201 nozzle N4,"P&ID-101, P&ID-103",Minimum-flow recycle sized for the larger pump's minimum continuous flow
+"3""-PL-2001B-A3A",2001B,3,PL,Process liquid,A3A,,Mixed C3/C4 LPG,liquid,"flammable, light-ends",tee FV-201-T1,tee FV-201-T2,P&ID-101,
+"2""-PL-2040B-A3A",2040B,2,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",tee LV-202-T1,tee LV-202-T2,P&ID-102,
 "3""-LS-5001B-S1A-IP",5001B,3,LS,Low-pressure steam,S1A,IP,"Low-pressure steam, 3.5 barg",steam,hot,tee FV-203-T1,tee FV-203-T2,P&ID-103,
-"3""-PL-2030B-A3A",2030B,3,PL,Process liquid,A3A,,Propane,liquid,flammable,tee FV-202-T1,tee FV-202-T2,P&ID-102,
-"3""-PL-2090B-A3A",2090B,3,PL,Process liquid,A3A,,Butanes,liquid,flammable,tee LV-201-T1,tee LV-201-T2,P&ID-103,
+"4""-PG-2012B-A3A-IH",2012B,4,PG,Process gas,A3A,IH,Depropanizer overhead vapour,vapor,flammable,tee PV-201-T1,tee PV-201-T2,P&ID-102,
+"3""-PL-2030B-A3A",2030B,3,PL,Process liquid,A3A,,Propane,liquid,"flammable, light-ends",tee FV-202-T1,tee FV-202-T2,P&ID-102,
+"3""-PL-2090B-A3A",2090B,3,PL,Process liquid,A3A,,Butanes,liquid,"flammable, light-ends",tee LV-204-T1,tee LV-204-T2,P&ID-103,

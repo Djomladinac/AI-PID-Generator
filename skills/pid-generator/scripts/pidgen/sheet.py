@@ -242,6 +242,7 @@ class SheetBuilder:
             self._draw_items(ln)
         for e in equipment:
             self._nozzle_items(e)
+            self._tray_labels(e)
         self._instruments()
         self._signal_connectors()
         self._loops()
@@ -862,9 +863,15 @@ class SheetBuilder:
             return
         i, o = thr
         c = ((i[0] + o[0]) / 2, (i[1] + o[1]) / 2)
-        u_s = _unit((o[0] - i[0], o[1] - i[1]))
+        # The flow axis is snapped to the symbol's own horizontal or vertical. A symbol on a
+        # straight line is never drawn at an angle, even if its anchors are off by a little.
+        dx, dy = o[0] - i[0], o[1] - i[1]
+        u_s = (1.0 if dx >= 0 else -1.0, 0.0) if abs(dx) >= abs(dy) else (0.0, 1.0 if dy >= 0 else -1.0)
         v_s = _rot_cw(u_s)
-        xf = _xf_for(u_s, v_s, pl.f, pl.n, c, pl.point, scale)
+        n = pl.n
+        if it.kind == "reducer" and (it.type or "").startswith("eccentric") and abs(pl.f[0]) >= abs(pl.f[1]):
+            n = (0.0, -1.0)  # the flat side is a physical top or bottom: never mirrored by layout.flip
+        xf = _xf_for(u_s, v_s, pl.f, n, c, pl.point, scale)
         self.d.add(f'<g transform="{xf.svg()}">{markup}</g>')
         # How far the symbol reaches on the label side, for placing its text.
         w, h = symbols.size(body)
@@ -880,8 +887,9 @@ class SheetBuilder:
             self._item_text(pl, it.tag, 30, bold=True, below=True)
         elif it.kind == "reducer" and it.size:
             vertical = abs(pl.f[1]) > abs(pl.f[0])
-            self._item_text(pl, f'{format_size(self._size_before(ln, pl))}"x{format_size(it.size)}"', 38 if vertical else 32,
-                            below=not vertical, small=True)
+            ecc = {"eccentric": " FOT", "eccentric-fob": " FOB"}.get(it.type or "", "")
+            self._item_text(pl, f'{format_size(self._size_before(ln, pl))}"x{format_size(it.size)}"{ecc}',
+                            38 if vertical else 32, below=not vertical, small=True)
         elif it.kind == "spec_break" and it.spec:
             prev = self._spec_before(ln, pl)
             self._item_text(pl, f"{prev} | {it.spec}", reach_n + 8, small=True)
@@ -1056,6 +1064,13 @@ class SheetBuilder:
             return
         if it.kind == "valve":
             cur = self._small_valve(it.type or "gate", cur, b, n_side, SIDE_SCALE)
+            if it.double:
+                # Two valves in series (light-ends drains, TR-13), with a short spool between them.
+                gap = 10.0 * SIDE_SCALE
+                nxt = (cur[0] + b[0] * gap, cur[1] + b[1] * gap)
+                d.add(f'<line x1="{cur[0]:.1f}" y1="{cur[1]:.1f}" x2="{nxt[0]:.1f}" y2="{nxt[1]:.1f}" '
+                      f'stroke="{EQ}" stroke-width="1.6"/>')
+                cur = self._small_valve(it.type or "gate", nxt, b, n_side, SIDE_SCALE)
             closure = END_CLOSURES.get(it.end or "")
             if closure:
                 gap = 8.0 * SIDE_SCALE
@@ -1063,7 +1078,10 @@ class SheetBuilder:
                 d.add(f'<line x1="{cur[0]:.1f}" y1="{cur[1]:.1f}" x2="{nxt[0]:.1f}" y2="{nxt[1]:.1f}" '
                       f'stroke="{EQ}" stroke-width="1.6"/>')
                 cur = nxt
-                xf = _xf_for((1, 0), (0, -1), b, n_side, symbols.anchor(closure, "inlet"), cur, SIDE_SCALE)
+                if "inlet" in symbols.anchors(closure):
+                    xf = _xf_for((1, 0), (0, -1), b, n_side, symbols.anchor(closure, "inlet"), cur, SIDE_SCALE)
+                else:  # hangs from a 'process' anchor, drawn downwards (the sample point)
+                    xf = _xf_for((0, 1), (1, 0), b, n_side, symbols.anchor(closure, "process"), cur, SIDE_SCALE)
                 d.add(f'<g transform="{xf.svg()}" data-closure="{it.end}">{symbols.place(closure)}</g>')
             if it.position:
                 d.add(f'<text x="{cur[0] + n_side[0] * 26 + 6:.1f}" y="{cur[1] + n_side[1] * 26:.1f}" font-size="11" '
@@ -1080,6 +1098,27 @@ class SheetBuilder:
         xf = _xf_for((1, 0), (0, -1), b, n_side, ((i[0] + o[0]) / 2, (i[1] + o[1]) / 2), c, scale)
         self.d.add(f'<g transform="{xf.svg()}" data-symbol-role="side-valve">{markup}</g>')
         return (P[0] + b[0] * span, P[1] + b[1] * span)
+
+    def _tray_labels(self, e: Equipment):
+        """'TRAY 12' beside each column nozzle that names its tray (COL-02), just outside the
+        flange and above the line."""
+        for nz in e.nozzles:
+            if nz.tray is None:
+                continue
+            port = self.ports.get((e.tag, nz.id))
+            if port is None:
+                continue
+            if port.dir in ("left", "right"):
+                # Just outside the flange, above the incoming line: the stub inside the flange is
+                # shorter than the text, which would then run onto the shell.
+                x, y = port[0] + (-10 if port.dir == "left" else 10), port[1] - 11
+                anchor = "end" if port.dir == "left" else "start"
+            else:
+                x, y, anchor = port[0] + 10, port[1] + (14 if port.dir == "up" else -8), "start"
+            text = f"TRAY {nz.tray}"
+            self.label_boxes.append(self._text_box(x, y, text, 10, anchor))
+            self.d.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="10" fill="{SUB}" text-anchor="{anchor}" '
+                       f'data-tray="{esc(e.tag)}:{esc(nz.id)}">{esc(text)}</text>')
 
     def _nozzle_items(self, e: Equipment):
         for nz in e.nozzles:
@@ -1315,6 +1354,12 @@ class SheetBuilder:
 
     def _interlocks(self):
         for il in self.m.interlocks:
+            for t in il.effects:
+                # A trip of a machine acts on its motor starter: the signal lands on the side of the
+                # machine away from its suction and discharge.
+                if t not in self.item_ports and t in self.eq_box:
+                    x0, y0, x1, y1 = self.eq_box[t]
+                    self.item_ports[t] = {"signal": symbols.Port(x1, y0 + (y1 - y0) * 0.4, "right", "signal")}
             pts = [self.balloons[t]["center"] for t in il.causes if t in self.balloons]
             pts += [(self.item_ports[t]["signal"][0], self.item_ports[t]["signal"][1]) for t in il.effects if t in self.item_ports]
             if not pts:
@@ -1372,6 +1417,8 @@ class SheetBuilder:
                 lines.append(f"MATL {e.material}")
             if e.driver:
                 lines.append(e.driver.upper())
+            if e.seal_plan:
+                lines.append(f"SEAL {e.seal_plan.upper()}")
             entries.append(((x0 + x1) / 2, e.tag, lines))
         if entries:
             furniture.equipment_strip(d, g, entries)

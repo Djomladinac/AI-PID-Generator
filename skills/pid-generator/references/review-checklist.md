@@ -24,7 +24,7 @@ in the delivery. A problem left in the drawing must never be dropped silently.
 
 | Check | What it catches | Fix it in |
 |---|---|---|
-| `check_model` | Engineering practice rules (`references/practices/`) | the model: equipment, lines, items, or a `basis` |
+| `check_model` | Engineering practice rules (`references/practices/`): piping and instrumentation practice, and process design (inventory control, trips, tube rupture, sampling, column detail) | the model: equipment, lines, items, loops, interlocks, or a `basis` |
 | Builder | Things the sheet builder could not place well: a line too short for its items, a missing layout hint, a signal that cannot avoid a balloon | layout hints |
 | `check_drawing` | The drawing does not say what the model says (codes below) | usually a layout hint; a model error if the model is wrong |
 | `check_layout` | Overlaps: a symbol on a symbol; a line through a valve, cap or branch of another line; a branch stub across another line; a line or stub through the wall of equipment, or a nozzle flange inside it; a balloon on a line; text within 3 units of a line. Also dangling ends and overshooting signals | layout hints |
@@ -102,6 +102,22 @@ the sheet.
       the equipment it drains.
 - [ ] Do signals run from the measurement to the controller to the final
       element, with arrowheads on the device that receives them?
+- [ ] Do the symbols read as a process engineer expects? Manual valves are the
+      body alone, with no handwheel; a globe has a solid dot and a ball a hollow
+      circle; a stem appears only under an actuator; caps are small; reducers sit
+      level on their line and pump suction reducers read FOT.
+
+**Reading the process design** (the `review` rules in `process-system.md`,
+`traits.md` and the family files; code cannot check these)
+- [ ] For each pressure system, which relief case governs, and is every other
+      overpressure cause covered or ruled out (SYS-02)? Unconfirmed cases are holds.
+- [ ] On loss of instrument air, do the fail positions together take the unit to
+      a safe state: heat off, cooling and reflux on, nothing blocked in (SYS-03)?
+- [ ] Is the column's pressure control scheme named and sound for its condenser
+      (COL-01)? Is there one relief path for the column and its overhead (COL-05)?
+- [ ] Can each system be purged, drained and depressured for maintenance (SYS-04)?
+- [ ] Is every proposed trip listed as a hold for the safety review, with no SIL
+      assigned?
 
 **The sheet**
 - [ ] Do the title block, revision table, notes and holds match the model?
