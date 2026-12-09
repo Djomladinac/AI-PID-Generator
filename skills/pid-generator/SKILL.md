@@ -54,7 +54,12 @@ Work in this order:
    It draws every sheet, then runs `check_model`, `check_drawing` (each sheet says what its part of the model says), `check_layout` (nothing overlaps, crosses or dangles) and `check_set` (every connector has one partner, on the sheet and in the zone it names, with the same line number). It renders the sheet and cuts it into close-ups, and writes `out/review.md` with every finding and the zone it is in. Fix each finding, then look at the sheet and every close-up against `references/review-checklist.md`, which also says which layout hint fixes which problem. Fix in the model or its hints, never in the SVG, and build again.
    **Nothing may overlap, under any circumstances.** In every round, do the overlap sweep in the review checklist on every close-up: nothing touches or sits on a line or symbol it is not part of. A set is delivered only when `check_layout` reports zero findings on every sheet and the sweep is clean. An overlap is never turned into a hold. If four rounds have not cleared one, keep going: move equipment apart, reroute, or split the sheet. If it still cannot be cleared, tell the user what overlaps and where instead of delivering.
    For any other open problem, stop after four rounds and put it in the model's `holds`, so it is printed on the sheet.
-7. **Deliver.** Give the user:
+   **Look at it as a reader would.** The checks catch geometry; they do not see a signal that vanishes into a pipe, a stem drawn as an arrow, a reducer inside a pump or a line that leads nowhere. Every build writes `out/visual-review.md`, one entry per close-up in `out/review/`, each `pending`. Open each close-up at full size, one at a time, and go through the list at the top of that file. Set its `verdict:` to `clean` only after you have looked at it, or to `defects:` and what is wrong, then fix the model or the builder and build again. Never set verdicts in bulk or from memory of an earlier build: a close-up that changes goes back to `pending` by itself. The first line of `review.md` says whether the set is deliverable.
+7. **Deliver.** Only when this passes:
+   ```
+   python -m pidgen signoff out/
+   ```
+   It fails while any sheet has a blocking finding or any close-up is not `clean`. Then give the user:
    - the set: the SVG sheets and `<title>-set.pdf`
    - `model.json`, the source of everything else
    - `<title>.dexpi.xml`, and what DEXPI could not carry (the Outputs section of `review.md`: valve positions, set pressures, insulation codes are listed there, not lost)

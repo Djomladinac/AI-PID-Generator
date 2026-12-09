@@ -24,7 +24,7 @@ SUB = "#5a6472"
 HAIR = "#d7dce3"
 DOT = "#c2703a"
 
-STYLE = (".pid-bg{fill:#ffffff}.pid-fill{fill:#f7f8fa}"
+STYLE = (".pid-bg{fill:#ffffff}.pid-fill{fill:#ffffff}"
          ".pid-aid{opacity:.7}.pid-flange{stroke:currentColor}")
 
 ORDER = ["instruments", "valve bodies", "actuators", "valves",

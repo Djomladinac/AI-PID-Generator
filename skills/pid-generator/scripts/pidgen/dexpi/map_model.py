@@ -67,6 +67,7 @@ EQUIPMENT = {
     "sphere": "Vessel", "scrubber": "ProcessColumn", "cooling-tower": "CoolingTower",
     "vacuum-pump": "RotaryCompressor", "turbine": "SteamTurbine", "motor": "AlternatingCurrentMotor",
     "silo": "Silo", "bin": "Silo", "conveyor": "Conveyor", "dryer": "Dryer",
+    "boiler": "SteamGenerator", "stack": "Chimney",
 }
 #: A more exact class where the symbol says more than the kind (a gear pump is a pump-pd).
 EQUIPMENT_BY_SYMBOL = {

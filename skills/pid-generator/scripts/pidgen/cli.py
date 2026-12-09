@@ -35,7 +35,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from . import check_drawing, check_layout, check_model, check_set, draw, lists, pdf
+from . import check_drawing, check_layout, check_model, check_set, draw, lists, pdf, signoff
 from .dexpi import map_model
 from . import legend as legend_mod
 from . import sheets as sheets_mod
@@ -128,6 +128,10 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
 
     summary = []
     drawn_sheets = {}
+    all_crops: list[str] = []
+    if render and (out / "review").exists():
+        for old in (out / "review").glob("*.png"):  # close-ups of sheets that no longer exist
+            old.unlink()
     if legend_on:
         svg_text, legend_issues = legend_mod.build_legend(
             model, profile, legend_no, 1, count, [(legend_no, "Legend and drawing index")] +
@@ -170,6 +174,7 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
                        f"Look at `{png.name}` whole, then at each close-up, against "
                        "`references/review-checklist.md`:", ""]
                 md += [f"- `review/{n}` (zones {z})" for n, z in crops]
+                all_crops += [f"review/{n}" for n, _ in crops]
         md.append("")
 
     set_findings = check_set.check(model, drawn_sheets, legend=legend_no)
@@ -207,6 +212,19 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     md += [f"- {w} ({r}): {why}" for w, r, why in reg] or ["None recorded."]
     md += ["", "## Holds", ""] + ([f"- {h}" for h in model.holds] or ["None."])
     md.append("")
+    # The verdict goes first: a reader of review.md sees at once whether the set may be delivered.
+    open_tiles = signoff.write(out, all_crops) if render and all_crops else None
+    if blocking:
+        status = (f"**Status: NOT DELIVERABLE.** {blocking} blocking finding(s) below. Fix every one, build again, "
+                  "then do the visual review.")
+    elif open_tiles:
+        status = (f"**Status: checks clean, visual review open.** {open_tiles} close-up(s) in `{signoff.FILE}` are "
+                  "not yet marked clean. Look at each one; `python -m pidgen signoff` must pass before delivery.")
+    elif open_tiles is None:
+        status = "**Status: checks clean; no close-ups were made, so the visual review cannot be signed off.**"
+    else:
+        status = "**Status: checks clean and every close-up signed off.**"
+    md[3:3] = [status, ""]
     (out / "review.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
 
     print(f"model: {len(errors)} errors, {len(findings) - len(errors)} warnings")
@@ -216,6 +234,8 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
     print(ex.report().splitlines()[0])
     print(f"lists: {len(written)} files; {pdf_line}")
     print(f"review: {out / 'review.md'}")
+    if open_tiles:
+        print(f"visual review: {open_tiles} close-up(s) to look at and mark in {out / signoff.FILE}")
     return min(blocking, 125)
 
 
@@ -241,6 +261,7 @@ DELEGATES = {
     "from-pfd": ("from_pfd", "read a PFD-generator SVG into a starter model"),
     "dexpi": ("dexpi.map_model", "write the model as DEXPI 2.0.1"),
     "lists": ("lists", "write the equipment, line, instrument, valve and connector lists"),
+    "signoff": ("signoff", "pass only when there are no findings and every close-up is reviewed and clean"),
     "gold": ("gold", "write the model as a pid-to-kg gold file, to score a reading of the PDF"),
 }
 

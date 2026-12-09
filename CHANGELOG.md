@@ -4,6 +4,26 @@
 
 P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
+- Sheets are black on white only. Pipes, arrowheads, signals, symbols and text are all black, and
+  fluids are told apart by the line number, not a colour, so a print, scan or copy loses nothing.
+  The legend shows one line type for process and utility lines. The fluid colours remain only for
+  reading input PFDs.
+- Delivery gate for what a reader sees. Every build writes `out/visual-review.md` with one entry
+  per close-up, `pending` until someone has looked at it and marked it `clean`; a close-up that
+  changes goes back to `pending`. `python -m pidgen signoff <out>` passes only when no sheet has a
+  blocking finding and every close-up is clean, and `review.md` opens with the set's status.
+- Six new layout checks, all blocking: a signal arrow landing on nothing (10), a signal running
+  along or through a pipe (11), a pipe hugging equipment it does not connect to (12), anything
+  straddling the edge of the drawing area (13), an actuator with no visible stem (14), and two
+  process lines drawn side by side too close (15).
+- Drafting fixes found on the B-503 boiler set: valve stems are one stroke from body to actuator
+  that cannot render as a marker; off-page connectors carry no "FROM"/"TO" (the arrow says it);
+  open inlets get a flow arrowhead so they never read as a line to nowhere; a Y-strainer's leg
+  hangs below a horizontal pipe even on a flipped layout; item labels slide along the line to
+  clear symbols, other labels and signals; a PSV tag drops below the valve when its outlet
+  fittings are in the way; `pump_set` reliefs can return to one destination per pump.
+- B-503 example: a package boiler with its feedwater, deaeration, combustion, blowdown and
+  chemical dosing systems on eight sheets, one chemical skid per sheet.
 - Process design rulebook. Rules are attached by layer: the whole unit (`process-system.md`,
   SYS-01 to SYS-07), what equipment does (`traits.md`, TR-01 to TR-20), and the equipment family
   (`columns.md`, `vessels.md`, `exchangers.md`). `pidgen.families` gives each of the 28 equipment

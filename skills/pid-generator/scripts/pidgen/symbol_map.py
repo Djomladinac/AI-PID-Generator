@@ -31,6 +31,8 @@ VALVE_BODIES = {
     "three-way": ("valves/bodies/three-way", None),
     "dbb": ("valves/dbb-integral", None),
     "arc": ("valves/bodies/globe", None),  # automatic recirculation valve: self-acting
+    # Self-contained regulator (PCV): senses the process itself, no signal, no fail position.
+    "regulator": ("valves/regulator-self-contained", None),
 }
 DEFAULT_VALVE = "gate"
 

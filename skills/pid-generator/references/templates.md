@@ -116,6 +116,9 @@ then the closure (TR-13). Hand-written drains are not changed; `elaborate` fixes
   - `suction_branches` and `discharge_branches` set each spare's seq and layout.
   - `at` places the pumps.
   - `seal_plan` names the seal arrangement, e.g. `"API 682 Plan 11/52"`, printed under each pump.
+  - `relief.to` may be a list, one destination per pump (for example each PSV back to its own tank
+    nozzle); the reliefs are then not joined into one header. `relief.layouts` gives one layout per
+    pump, in the same order. Both lists must be as long as `tags`.
 - **Rules it satisfies:** PMP-01 to PMP-07, TR-09 (with `seal_plan`). The low-low level trip the
   source vessel needs (TR-02) is process design, not piping: add it as an interlock in the model.
 

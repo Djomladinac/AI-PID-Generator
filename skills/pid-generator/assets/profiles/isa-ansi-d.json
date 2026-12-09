@@ -39,7 +39,10 @@
     "VT": "Vent",
     "CD": "Closed drain",
     "OD": "Open drain",
-    "CH": "Chemical"
+    "CH": "Chemical",
+    "BD": "Boiler blowdown",
+    "CA": "Combustion air",
+    "FLG": "Flue gas"
   },
   "specs": {
     "A1A": {
@@ -85,6 +88,11 @@
     "G1A": {
       "description": "Stainless steel, Class 150, gas utilities (N2, air)",
       "material": "SS304",
+      "class": 150
+    },
+    "D1A": {
+      "description": "Carbon steel ductwork, combustion air and flue gas, near atmospheric",
+      "material": "CS",
       "class": 150
     }
   },

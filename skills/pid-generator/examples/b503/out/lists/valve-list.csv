@@ -1,0 +1,235 @@
+﻿Tag or id,Kind,Body / type,Size (in),Role,Normal position,Fail position,SIS,On,Origin,Sheet
+line 5101/1,valve,gate,4,block,,,,line 5101,battery_limit,P&ID-501
+line 5101/2,blind,spectacle,4,,,,,line 5101,battery_limit,P&ID-501
+SP-501,valve,ball,,sample,,,,line 5101,sample_point,P&ID-501
+AIT-501 root,valve,ball,,root,,,,line 5101,,P&ID-501
+XV-502,control valve,ball,4,,,FO,,line 5101,,P&ID-501
+XV-503,control valve,ball,4,,,FC,,line 5102,,P&ID-501
+line 5102/2,blind,spectacle,4,,,,,line 5102,battery_limit,P&ID-501
+line 5102/3,valve,gate,4,block,,,,line 5102,battery_limit,P&ID-501
+RO-516,restriction orifice,,2,,,,,line 5201,,P&ID-502
+V-5201,valve,globe,2,throttle,LO,,,line 5201,,P&ID-502
+line 5202/1,valve,gate,6,block,,,,line 5202,battery_limit,P&ID-502
+line 5202/2,blind,spectacle,6,,,,,line 5202,battery_limit,P&ID-502
+line 5202/4,valve,gate,6,block,,,,line 5202,cv_station:PV-510,P&ID-502
+line 5202/5,valve,ball,,bleed,,,,line 5202,cv_station:PV-510,P&ID-502
+PV-510,control valve,globe,4,,,FO,,line 5202,cv_station:PV-510,P&ID-502
+line 5202/9,valve,gate,6,block,,,,line 5202,cv_station:PV-510,P&ID-502
+line 5202/12,check valve,nozzle,6,,,,,line 5202,,P&ID-502
+line 5205/1,valve,gate,4,block,LO,,,line 5205,,"P&ID-502, P&ID-505"
+line 5206/1,valve,gate,4,block,CSO,,,line 5206,psv_station:PSV-517,P&ID-502
+PSV-517,psv,,4,,,,,line 5206,psv_station:PSV-517,P&ID-502
+V-503-V1,valve,gate,1,block,,,,line 5308,,P&ID-503
+LT-520 root,valve,ball,,root,,,,line 5308,,P&ID-503
+line 5311/1,valve,gate,1,block,,,,line 5311,,P&ID-503
+PSHH-528 root,valve,ball,,root,,,,line 5301,,P&ID-503
+FE-522,flow element,orifice,10,,,,,line 5301,orifice_run:FE-522,P&ID-503
+FT-522 root,valve,needle,,root,,,,line 5301,orifice_run:FE-522,P&ID-503
+line 5301/4,check valve,stop-check,10,,,,,line 5301,,P&ID-503
+line 5301/5,valve,gate,,drain,,,,line 5301,,P&ID-503
+line 5301/6,valve,gate,10,block,,,,line 5301,,P&ID-503
+PT-532 root,valve,ball,,root,,,,line 5301,,P&ID-503
+SP-503,valve,ball,,sample,,,,line 5301,sample_point,P&ID-503
+line 5301/10,blind,spectacle,10,,,,,line 5301,battery_limit,P&ID-503
+line 5301/11,valve,gate,10,block,,,,line 5301,battery_limit,P&ID-503
+line 5302/3,valve,gate,4,block,,,,line 5302,,P&ID-503
+line 5302/4,check valve,swing,4,,,,,line 5302,,P&ID-503
+PSV-530,psv,,2,,,,,line 5303,psv_station:PSV-530,P&ID-503
+PSV-529A,psv,,4,,,,,line 5304,psv_station:PSV-529A,P&ID-503
+PSV-529B,psv,,4,,,,,line 5305,psv_station:PSV-529B,P&ID-503
+DV-1,valve,globe,1,block,LC,,,line 5306,,P&ID-503
+DV-2,valve,globe,1,block,LC,,,line 5306,,P&ID-503
+line 5307/1,valve,globe,1,block,,,,line 5307,,"P&ID-503, P&ID-505"
+SP-504,valve,ball,,sample,,,,line 5307,sample_point,"P&ID-503, P&ID-505"
+AIT-531 root,valve,ball,,root,,,,line 5307,,"P&ID-503, P&ID-505"
+AV-531,control valve,globe,1,,,FC,,line 5307,,"P&ID-503, P&ID-505"
+line 5307/5,check valve,lift,1,,,,,line 5307,,"P&ID-503, P&ID-505"
+line 5310/1,valve,plug,1-1/2,,,,,line 5310,,"P&ID-503, P&ID-505"
+line 5310/2,valve,globe,1-1/2,,,,,line 5310,,"P&ID-503, P&ID-505"
+FE-540,flow element,venturi,40,,,,,line 5402,,"P&ID-503, P&ID-504"
+FV-540,control valve,butterfly,40,,,FO,,line 5402,,"P&ID-503, P&ID-504"
+line 5403/1,valve,gate,4,block,,,,line 5403,battery_limit,"P&ID-503, P&ID-504"
+line 5403/2,valve,ball,,bleed,,,,line 5403,battery_limit,"P&ID-503, P&ID-504"
+line 5403/3,blind,spectacle,4,,,,,line 5403,battery_limit,"P&ID-503, P&ID-504"
+line 5403/4,strainer,y,4,,,,,line 5403,,"P&ID-503, P&ID-504"
+PCV-543,valve,regulator,4,,,,,line 5403,,"P&ID-503, P&ID-504"
+PSLL-545 root,valve,ball,,root,,,,line 5403,,"P&ID-503, P&ID-504"
+PSHH-546 root,valve,ball,,root,,,,line 5403,,"P&ID-503, P&ID-504"
+XV-547A,control valve,ball,4,,,FC,yes,line 5403,,"P&ID-503, P&ID-504"
+XV-547B,control valve,ball,4,,,FC,yes,line 5403,,"P&ID-503, P&ID-504"
+FE-542,flow element,orifice,4,,,,,line 5403,orifice_run:FE-542,"P&ID-503, P&ID-504"
+FT-542 root,valve,needle,,root,,,,line 5403,orifice_run:FE-542,"P&ID-503, P&ID-504"
+FV-542,control valve,,4,,,FC,,line 5403,,"P&ID-503, P&ID-504"
+PSV-544,psv,,1,,,,,line 5404,psv_station:PSV-544,P&ID-504
+XV-547C,control valve,ball,1,,,FO,yes,line 5405,,P&ID-504
+PCV-548,valve,regulator,1,,,,,line 5406,,"P&ID-503, P&ID-504"
+XV-549A,control valve,ball,1,,,FC,yes,line 5406,,"P&ID-503, P&ID-504"
+XV-549B,control valve,ball,1,,,FC,yes,line 5406,,"P&ID-503, P&ID-504"
+XV-549C,control valve,ball,3/4,,,FO,yes,line 5407,,P&ID-504
+line 5501/1,valve,gate,3,block,,,,line 5501,,"P&ID-502, P&ID-505"
+line 5501/2,check valve,swing,3,,,,,line 5501,,"P&ID-502, P&ID-505"
+V-5502,valve,gate,1,block,,,,line 5502,,P&ID-505
+line 5502/3,valve,ball,1,block,,,,line 5502,cv_station:LV-560,P&ID-505
+line 5502/4,valve,ball,,bleed,,,,line 5502,cv_station:LV-560,P&ID-505
+LV-560,control valve,globe,1,,,FC,,line 5502,cv_station:LV-560,P&ID-505
+line 5502/6,valve,ball,1,block,,,,line 5502,cv_station:LV-560,P&ID-505
+line 5504/1,valve,ball,1-1/2,block,CSO,,,line 5504,psv_station:PSV-562,P&ID-505
+PSV-562,psv,,1-1/2,,,,,line 5504,psv_station:PSV-562,P&ID-505
+line 5505/1,valve,gate,3,block,,,,line 5505,battery_limit,P&ID-505
+line 5505/2,blind,spectacle,3,,,,,line 5505,battery_limit,P&ID-505
+FE-566,flow element,magnetic,3,,,,,line 5505,orifice_run:FE-566,P&ID-505
+line 5506/3,valve,gate,3,block,,,,line 5506,cv_station:LV-511,"P&ID-502, P&ID-505"
+line 5506/4,valve,ball,,bleed,,,,line 5506,cv_station:LV-511,"P&ID-502, P&ID-505"
+LV-511,control valve,globe,2,,,FC,,line 5506,cv_station:LV-511,"P&ID-502, P&ID-505"
+line 5506/8,valve,gate,3,block,,,,line 5506,cv_station:LV-511,"P&ID-502, P&ID-505"
+line 5506/10,check valve,lift,3,,,,,line 5506,,"P&ID-502, P&ID-505"
+line 5507/1,valve,ball,1,block,CSO,,,line 5507,psv_station:PSV-567,P&ID-505
+PSV-567,psv,,1,,,,,line 5507,psv_station:PSV-567,P&ID-505
+SP-505,valve,ball,,sample,,,,line 5510,sample_point,P&ID-505
+line 5510/3,blind,spectacle,4,,,,,line 5510,battery_limit,P&ID-505
+line 5510/4,valve,gate,4,block,,,,line 5510,battery_limit,P&ID-505
+line 5511/1,valve,gate,2,block,,,,line 5511,,P&ID-505
+line 5511/3,valve,gate,2,block,,,,line 5511,cv_station:TV-564,P&ID-505
+line 5511/4,valve,ball,,bleed,,,,line 5511,cv_station:TV-564,P&ID-505
+TV-564,control valve,globe,2,,,FO,,line 5511,cv_station:TV-564,P&ID-505
+line 5511/6,valve,gate,2,block,,,,line 5511,cv_station:TV-564,P&ID-505
+line 5511/8,check valve,lift,2,,,,,line 5511,,P&ID-505
+line 5621/1,valve,ball,2,block,,,,line 5621,,P&ID-506
+line 5622/1,valve,ball,2,block,,,,line 5622,,P&ID-507
+line 5623/1,valve,ball,2,block,,,,line 5623,,P&ID-508
+line 5105/1,valve,gate,2,block,,,,line 5105,level_bridle:TK-501,P&ID-501
+line 5105/2,valve,ball,,drain,,,,line 5105,level_bridle:TK-501,P&ID-501
+LT-504 root,valve,ball,,root,,,,line 5105,level_bridle:TK-501,P&ID-501
+LG-505 root,valve,ball,,root,,,,line 5105,level_bridle:TK-501,P&ID-501
+line 5105/5,valve,ball,,vent,,,,line 5105,level_bridle:TK-501,P&ID-501
+line 5105/6,valve,gate,2,block,,,,line 5105,level_bridle:TK-501,P&ID-501
+line 5110/1,valve,gate,6,block,,,,line 5110,pump_set:P-501A/P-501B,P&ID-501
+line 5110/3,valve,gate,6,block,,,,line 5110,pump_set:P-501A/P-501B,P&ID-501
+line 5110/4,strainer,temporary,6,,,,,line 5110,pump_set:P-501A/P-501B,P&ID-501
+line 5110B/1,valve,gate,6,block,,,,line 5110B,pump_set:P-501A/P-501B,P&ID-501
+line 5110B/2,strainer,temporary,6,,,,,line 5110B,pump_set:P-501A/P-501B,P&ID-501
+PI-501B root,valve,ball,,root,,,,line 5111,pump_set:P-501A/P-501B,"P&ID-501, P&ID-502"
+line 5111/3,check valve,swing,4,,,,,line 5111,pump_set:P-501A/P-501B,"P&ID-501, P&ID-502"
+line 5111/4,valve,gate,4,block,,,,line 5111,pump_set:P-501A/P-501B,"P&ID-501, P&ID-502"
+FE-508,flow element,orifice,4,,,,,line 5111,orifice_run:FE-508,"P&ID-501, P&ID-502"
+FT-508 root,valve,needle,,root,,,,line 5111,orifice_run:FE-508,"P&ID-501, P&ID-502"
+line 5111/10,valve,gate,4,block,,,,line 5111,cv_station:LV-504,"P&ID-501, P&ID-502"
+line 5111/11,valve,ball,,bleed,,,,line 5111,cv_station:LV-504,"P&ID-501, P&ID-502"
+LV-504,control valve,globe,3,,,FO,,line 5111,cv_station:LV-504,"P&ID-501, P&ID-502"
+line 5111/15,valve,gate,4,block,,,,line 5111,cv_station:LV-504,"P&ID-501, P&ID-502"
+PI-501A root,valve,ball,,root,,,,line 5111B,pump_set:P-501A/P-501B,P&ID-501
+line 5111B/3,check valve,swing,4,,,,,line 5111B,pump_set:P-501A/P-501B,P&ID-501
+line 5111B/4,valve,gate,4,block,,,,line 5111B,pump_set:P-501A/P-501B,P&ID-501
+RO-509,restriction orifice,,2,,,,,line 5112,pump_set:P-501A/P-501B,P&ID-501
+line 5112/2,valve,gate,2,block,,,,line 5112,pump_set:P-501A/P-501B,P&ID-501
+line 5208/1,valve,gate,2,block,,,,line 5208,level_bridle:D-502,P&ID-502
+line 5208/2,valve,ball,,drain,,,,line 5208,level_bridle:D-502,P&ID-502
+LG-512 root,valve,ball,,root,,,,line 5208,level_bridle:D-502,P&ID-502
+LT-511 root,valve,ball,,root,,,,line 5208,level_bridle:D-502,P&ID-502
+line 5208/5,valve,ball,,vent,,,,line 5208,level_bridle:D-502,P&ID-502
+line 5208/6,valve,gate,2,block,,,,line 5208,level_bridle:D-502,P&ID-502
+line 5210/1,valve,gate,8,block,,,,line 5210,pump_set:P-502A/P-502B,P&ID-502
+line 5210/3,valve,gate,8,block,,,,line 5210,pump_set:P-502A/P-502B,P&ID-502
+line 5210/4,strainer,temporary,8,,,,,line 5210,pump_set:P-502A/P-502B,P&ID-502
+line 5210B/1,valve,gate,8,block,,,,line 5210B,pump_set:P-502A/P-502B,P&ID-502
+line 5210B/2,strainer,temporary,8,,,,,line 5210B,pump_set:P-502A/P-502B,P&ID-502
+PI-502B root,valve,ball,,root,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+line 5211/2,check valve,swing,4,,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+line 5211/3,valve,gate,4,block,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+SP-502,valve,ball,,sample,,,,line 5211,sample_point,"P&ID-502, P&ID-503"
+AIT-515 root,valve,ball,,root,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+FE-521,flow element,orifice,4,,,,,line 5211,orifice_run:FE-521,"P&ID-502, P&ID-503"
+FT-521 root,valve,needle,,root,,,,line 5211,orifice_run:FE-521,"P&ID-502, P&ID-503"
+line 5211/11,valve,gate,4,block,,,,line 5211,cv_station:FV-521,"P&ID-502, P&ID-503"
+line 5211/12,valve,ball,,bleed,,,,line 5211,cv_station:FV-521,"P&ID-502, P&ID-503"
+FV-521,control valve,globe,3,,,FO,,line 5211,cv_station:FV-521,"P&ID-502, P&ID-503"
+line 5211/16,valve,gate,4,block,,,,line 5211,cv_station:FV-521,"P&ID-502, P&ID-503"
+NRV-521,check valve,swing,4,,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+SV-521,valve,gate,4,block,,,,line 5211,pump_set:P-502A/P-502B,"P&ID-502, P&ID-503"
+PI-502A root,valve,ball,,root,,,,line 5211B,pump_set:P-502A/P-502B,P&ID-502
+line 5211B/2,check valve,swing,4,,,,,line 5211B,pump_set:P-502A/P-502B,P&ID-502
+line 5211B/3,valve,gate,4,block,,,,line 5211B,pump_set:P-502A/P-502B,P&ID-502
+RO-518,restriction orifice,,3,,,,,line 5212,pump_set:P-502A/P-502B,P&ID-502
+line 5212/2,valve,gate,3,block,,,,line 5212,pump_set:P-502A/P-502B,P&ID-502
+line 5508/1,valve,gate,2,block,,,,line 5508,level_bridle:V-505,P&ID-505
+line 5508/2,valve,ball,,drain,,,,line 5508,level_bridle:V-505,P&ID-505
+LT-560 root,valve,ball,,root,,,,line 5508,level_bridle:V-505,P&ID-505
+LG-561 root,valve,ball,,root,,,,line 5508,level_bridle:V-505,P&ID-505
+line 5508/5,valve,ball,,vent,,,,line 5508,level_bridle:V-505,P&ID-505
+line 5508/6,valve,gate,2,block,,,,line 5508,level_bridle:V-505,P&ID-505
+line 5631/1,valve,ball,1,block,,,,line 5631,pump_set:P-506A/P-506B,P&ID-506
+line 5631/3,valve,ball,1,block,,,,line 5631,pump_set:P-506A/P-506B,P&ID-506
+line 5631/4,strainer,y,1,,,,,line 5631,pump_set:P-506A/P-506B,P&ID-506
+line 5631B/1,valve,ball,1,block,,,,line 5631B,pump_set:P-506A/P-506B,P&ID-506
+line 5631B/2,strainer,y,1,,,,,line 5631B,pump_set:P-506A/P-506B,P&ID-506
+PI-506B root,valve,ball,,root,,,,line 5601,pump_set:P-506A/P-506B,"P&ID-502, P&ID-506"
+line 5601/2,check valve,swing,1/2,,,,,line 5601,pump_set:P-506A/P-506B,"P&ID-502, P&ID-506"
+line 5601/4,valve,ball,1/2,block,,,,line 5601,pump_set:P-506A/P-506B,"P&ID-502, P&ID-506"
+CK-5601,check valve,lift,1/2,,,,,line 5601,pump_set:P-506A/P-506B,"P&ID-502, P&ID-506"
+PI-506A root,valve,ball,,root,,,,line 5601D,pump_set:P-506A/P-506B,P&ID-506
+line 5601D/2,check valve,swing,1/2,,,,,line 5601D,pump_set:P-506A/P-506B,P&ID-506
+line 5601D/4,valve,ball,1/2,block,,,,line 5601D,pump_set:P-506A/P-506B,P&ID-506
+PSV-576B,psv,,1,,,,,line 5601B,pump_set:P-506A/P-506B,P&ID-506
+PSV-576A,psv,,1,,,,,line 5601C,pump_set:P-506A/P-506B,P&ID-506
+line 5632/1,valve,ball,1,block,,,,line 5632,pump_set:P-507A/P-507B,P&ID-507
+line 5632/3,valve,ball,1,block,,,,line 5632,pump_set:P-507A/P-507B,P&ID-507
+line 5632/4,strainer,y,1,,,,,line 5632,pump_set:P-507A/P-507B,P&ID-507
+line 5632B/1,valve,ball,1,block,,,,line 5632B,pump_set:P-507A/P-507B,P&ID-507
+line 5632B/2,strainer,y,1,,,,,line 5632B,pump_set:P-507A/P-507B,P&ID-507
+PI-507B root,valve,ball,,root,,,,line 5602,pump_set:P-507A/P-507B,"P&ID-503, P&ID-507"
+line 5602/2,check valve,swing,1/2,,,,,line 5602,pump_set:P-507A/P-507B,"P&ID-503, P&ID-507"
+line 5602/4,valve,ball,1/2,block,,,,line 5602,pump_set:P-507A/P-507B,"P&ID-503, P&ID-507"
+CK-5602,check valve,lift,1/2,,,,,line 5602,pump_set:P-507A/P-507B,"P&ID-503, P&ID-507"
+PI-507A root,valve,ball,,root,,,,line 5602D,pump_set:P-507A/P-507B,P&ID-507
+line 5602D/2,check valve,swing,1/2,,,,,line 5602D,pump_set:P-507A/P-507B,P&ID-507
+line 5602D/4,valve,ball,1/2,block,,,,line 5602D,pump_set:P-507A/P-507B,P&ID-507
+PSV-577B,psv,,1,,,,,line 5602B,pump_set:P-507A/P-507B,P&ID-507
+PSV-577A,psv,,1,,,,,line 5602C,pump_set:P-507A/P-507B,P&ID-507
+line 5633/1,valve,ball,1,block,,,,line 5633,pump_set:P-508A/P-508B,P&ID-508
+line 5633/3,valve,ball,1,block,,,,line 5633,pump_set:P-508A/P-508B,P&ID-508
+line 5633/4,strainer,y,1,,,,,line 5633,pump_set:P-508A/P-508B,P&ID-508
+line 5633B/1,valve,ball,1,block,,,,line 5633B,pump_set:P-508A/P-508B,P&ID-508
+line 5633B/2,strainer,y,1,,,,,line 5633B,pump_set:P-508A/P-508B,P&ID-508
+PI-508B root,valve,ball,,root,,,,line 5603,pump_set:P-508A/P-508B,"P&ID-503, P&ID-508"
+line 5603/2,check valve,swing,1/2,,,,,line 5603,pump_set:P-508A/P-508B,"P&ID-503, P&ID-508"
+line 5603/4,valve,ball,1/2,block,,,,line 5603,pump_set:P-508A/P-508B,"P&ID-503, P&ID-508"
+CK-5603,check valve,lift,1/2,,,,,line 5603,pump_set:P-508A/P-508B,"P&ID-503, P&ID-508"
+PI-508A root,valve,ball,,root,,,,line 5603D,pump_set:P-508A/P-508B,P&ID-508
+line 5603D/2,check valve,swing,1/2,,,,,line 5603D,pump_set:P-508A/P-508B,P&ID-508
+line 5603D/4,valve,ball,1/2,block,,,,line 5603D,pump_set:P-508A/P-508B,P&ID-508
+PSV-578B,psv,,1,,,,,line 5603B,pump_set:P-508A/P-508B,P&ID-508
+PSV-578A,psv,,1,,,,,line 5603C,pump_set:P-508A/P-508B,P&ID-508
+line 5202B/1,valve,globe,6,bypass,NC,,,line 5202B,cv_station:PV-510,P&ID-502
+line 5502B/1,valve,globe,1,bypass,NC,,,line 5502B,cv_station:LV-560,P&ID-505
+line 5506B/1,valve,globe,3,bypass,NC,,,line 5506B,cv_station:LV-511,P&ID-502
+line 5511B/1,valve,globe,2,bypass,NC,,,line 5511B,cv_station:TV-564,P&ID-505
+line 5111C/1,valve,globe,4,bypass,NC,,,line 5111C,cv_station:LV-504,P&ID-501
+line 5211C/1,valve,globe,4,bypass,NC,,,line 5211C,cv_station:FV-521,P&ID-503
+LSLL-506 root,valve,ball,,root,,,,TK-501 N6,,
+TK-501 N8/1,valve,gate,,drain,,,,TK-501 N8,vessel_basics:TK-501,
+PT-510 root,valve,ball,,root,,,,D-502 N9,,
+LSLL-513 root,valve,ball,,root,,,,D-502 N11,,
+D-502 N3/1,valve,gate,,drain,,,,D-502 N3,vessel_basics:D-502,
+LSLL-525 root,valve,ball,,root,,,,B-503 N13,,
+B-503 N9/1,valve,gate,,drain,,,,B-503 N9,vessel_basics:B-503,
+E-503 N1/1,valve,ball,,vent,,,,E-503 N1,vessel_basics:E-503,
+E-503 N2/1,valve,gate,,drain,,,,E-503 N2,vessel_basics:E-503,
+LG-523 root,valve,ball,,root,,,,V-503 N3,,
+LSLL-526 root,valve,ball,,root,,,,V-503 N4,,
+V-503 top/1,valve,globe,,vent,,,,V-503 top,,
+V-503 bottom/1,valve,globe,,drain,,,,V-503 bottom,,
+AIT-541 root,valve,gate,,root,,,,ST-504 N1,,
+V-505 N3/1,valve,ball,,vent,,,,V-505 N3,vessel_basics:V-505,
+V-505 N4/1,valve,gate,,drain,,,,V-505 N4,vessel_basics:V-505,
+E-505 N1/1,valve,ball,,vent,,,,E-505 N1,vessel_basics:E-505,
+E-505 N2/1,valve,gate,,drain,,,,E-505 N2,vessel_basics:E-505,
+TK-505 N5/1,valve,gate,,drain,,,,TK-505 N5,vessel_basics:TK-505,
+LT-570 root,valve,ball,,root,,,,TK-506 N3,,
+LG-571 root,valve,ball,,root,,,,TK-506 N4,,
+TK-506 N5/1,valve,gate,,drain,,,,TK-506 N5,vessel_basics:TK-506,
+LT-572 root,valve,ball,,root,,,,TK-507 N3,,
+LG-573 root,valve,ball,,root,,,,TK-507 N4,,
+TK-507 N5/1,valve,gate,,drain,,,,TK-507 N5,vessel_basics:TK-507,
+LT-574 root,valve,ball,,root,,,,TK-508 N3,,
+LG-575 root,valve,ball,,root,,,,TK-508 N4,,
+TK-508 N5/1,valve,gate,,drain,,,,TK-508 N5,vessel_basics:TK-508,

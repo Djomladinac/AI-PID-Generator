@@ -230,14 +230,18 @@ def split(model: PidModel, profile: Optional[Profile] = None) -> list[View]:
     loops: dict[str, list[Loop]] = {n: [] for n in sp.numbers}
     interlocks: dict[str, list[Interlock]] = {n: [] for n in sp.numbers}
 
+    def _hint(hints, cid, which, local):
+        """A connector's position: by its own name ("A>B:to" or "A>B:from"), else by the local tag it sits beside."""
+        return hints.get(f"{cid}:{which}", hints.get(local))
+
     def signal(a, b, hints, make):
         """Signal a -> b: local, or a connector pair. ``make(x, y)`` returns the view object for a local pair."""
         sa, sb = sp.where(a, inst_sheet), sp.where(b, inst_sheet)
         if sa == sb:
             return [(sa, make(a, b))]
         cid = f"{a}>{b}"
-        ca = Connector(cid, "signal", sa, "to", sb, b, local=a, at=hints.get(a))
-        cb = Connector(cid, "signal", sb, "from", sa, a, local=b, at=hints.get(b))
+        ca = Connector(cid, "signal", sa, "to", sb, b, local=a, at=_hint(hints, cid, "to", a))
+        cb = Connector(cid, "signal", sb, "from", sa, a, local=b, at=_hint(hints, cid, "from", b))
         conns.extend([ca, cb])
         return [(sa, make(a, f"SIG:{ca.key}")), (sb, make(f"SIG:{cb.key}", b))]
 
@@ -259,9 +263,9 @@ def split(model: PidModel, profile: Optional[Profile] = None) -> list[View]:
             else:
                 cid = f"{c}>{il.id}"
                 conns.append(Connector(cid, "signal", sp.where(c, inst_sheet), "to", home, il.id, local=c,
-                                       at=il.offpage.get(c)))
+                                       at=_hint(il.offpage, cid, "to", c)))
                 conns.append(Connector(cid, "signal", home, "from", sp.where(c, inst_sheet), c, local=il.id,
-                                       at=il.offpage.get(il.id)))
+                                       at=_hint(il.offpage, cid, "from", il.id)))
                 causes.append(f"SIG:{cid}:from")
                 loops[sp.where(c, inst_sheet)].append(Loop(id=il.id, measurement=c, controller=f"SIG:{cid}:to", final=[]))
         for e in il.effects:
@@ -270,9 +274,9 @@ def split(model: PidModel, profile: Optional[Profile] = None) -> list[View]:
             else:
                 cid = f"{il.id}>{e}"
                 conns.append(Connector(cid, "signal", home, "to", sp.where(e, inst_sheet), e, local=il.id,
-                                       at=il.offpage.get(il.id)))
+                                       at=_hint(il.offpage, cid, "to", il.id)))
                 conns.append(Connector(cid, "signal", sp.where(e, inst_sheet), "from", home, il.id, local=e,
-                                       at=il.offpage.get(e)))
+                                       at=_hint(il.offpage, cid, "from", e)))
                 effects.append(f"SIG:{cid}:to")
                 loops[sp.where(e, inst_sheet)].append(Loop(id=il.id, measurement=f"SIG:{cid}:from", controller=e, final=[]))
         interlocks[home].append(il.model_copy(update={"causes": causes, "effects": effects, "sheet": home}))

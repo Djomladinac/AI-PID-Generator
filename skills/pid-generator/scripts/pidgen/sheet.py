@@ -18,6 +18,7 @@ matches the model. Anything the builder cannot place well is recorded in
 from __future__ import annotations
 
 import math
+import os
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -47,6 +48,7 @@ DEFAULT_SYMBOL = {
     "air-cooler": "equipment/air-cooler", "pump-centrifugal": "equipment/pump-centrifugal",
     "pump-pd": "equipment/pump-positive-displacement", "compressor": "equipment/compressor-centrifugal",
     "blower": "equipment/blower-fan", "filter": "equipment/filter", "heater": "equipment/fired-heater",
+    "boiler": "equipment/boiler-watertube", "stack": "equipment/stack",
     "sphere": "equipment/sphere", "scrubber": "equipment/scrubber", "cooling-tower": "equipment/cooling-tower",
     "vacuum-pump": "equipment/vacuum-pump", "turbine": "equipment/driver-steam-turbine",
     "motor": "equipment/driver-motor", "silo": "equipment/silo", "bin": "equipment/bin",
@@ -145,6 +147,20 @@ def _dist_seg(c, a, b):
     return math.hypot(ax + t * (bx - ax) - c[0], ay + t * (by - ay) - c[1])
 
 
+def _boxes_meet(a, b, gap=3.0):
+    return a[0] < b[2] + gap and b[0] < a[2] + gap and a[1] < b[3] + gap and b[1] < a[3] + gap
+
+
+def _reversals(pts):
+    """Waypoints where an orthogonal route turns straight back on itself."""
+    n = 0
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        u, v = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+        if abs(u[0] * v[1] - u[1] * v[0]) < 1e-6 and u[0] * v[0] + u[1] * v[1] < 0:
+            n += 1
+    return n
+
+
 def _polyline_len(pts):
     return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
 
@@ -210,12 +226,16 @@ class SheetBuilder:
         self.number = self.sheet.number if self.sheet else (sheet_number or "P&ID-001")
         self.sheet_no, self.sheet_count = sheet_no, sheet_count
         self.d = PID(self.g.w, self.g.h, border=False)
+        self.side_dir: dict[int, tuple] = {}   # id(Placed) -> the way a drawn side branch points
         self.issues: list[str] = []
         self.ports: dict[tuple[str, str], symbols.Port] = {}     # (equipment, nozzle) -> port
         self.eq_box: dict[str, tuple] = {}
+        #: the visible wall of each piece of equipment, in sheet units
+        self.eq_outline: dict[str, list] = {}
         self.tees: dict[str, tuple] = {}                           # id -> (point, f, n)
         self.balloons: dict[str, dict] = {}                        # tag -> ports
         self.label_boxes: list[tuple] = []                         # item tags and notes, for signal routing
+        self.sig_runs: list[tuple] = []                            # (start, points) of signals drawn so far
         self.item_ports: dict[str, dict] = {}                      # item tag -> ports (CV signal etc.)
         self.legs: dict[str, list] = {}                            # line seq -> [points]
         self.placed: dict[str, list[Placed]] = {}
@@ -296,6 +316,10 @@ class SheetBuilder:
             anc = self.d.symbol(sid, box=box)
             self.d.add("</g>")
             shell = anc.get("shell") or box
+            # The symbol keeps its aspect, so it fills only part of a box of another shape. Routing and
+            # placement go by what is drawn, not by the empty rest of the box.
+            at, scale = symbols.fit(sid, box)
+            box = (at[0], at[1], at[0] + sw * scale, at[1] + sh * scale)
         self.eq_box[e.tag] = box
         # Nozzles: a symbol anchor of the same name, otherwise a nozzle drawn on the shell.
         by_side: dict[str, list] = {}
@@ -314,6 +338,7 @@ class SheetBuilder:
         if sid:
             at, k = symbols.fit(sid, box)
             polys = [[(at[0] + x * k, at[1] + y * k) for x, y in pts] for pts in symbols.outline(sid)]
+        self.eq_outline[e.tag] = polys
         allpts = [q for pts in polys for q in pts]
         ox0 = min((q[0] for q in allpts), default=sx0)
         oy0 = min((q[1] for q in allpts), default=sy0)
@@ -361,7 +386,7 @@ class SheetBuilder:
             f'<line x1="{end[0] - t[0] * 7:.1f}" y1="{end[1] - t[1] * 7:.1f}" x2="{end[0] + t[0] * 7:.1f}" '
             f'y2="{end[1] + t[1] * 7:.1f}" stroke="{EQ}" stroke-width="2.4"/>'
             f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="11" fill="{SUB}" text-anchor="{anchor}" '
-            f'data-nozzle-label="1">{esc(nid)}</text></g>')
+            f'data-nozzle-label="1" data-nozzle-of="{esc(tag)}">{esc(nid)}</text></g>')
         self.ports[(tag, nid)] = symbols.Port(end[0], end[1], side, nid)
 
     # ------------------------------------------------------------ line layout
@@ -482,6 +507,14 @@ class SheetBuilder:
         out = xf(symbols.anchor(sid, "outlet"))
         odir = _dir_of(xf.vec((1.0, 0.0)))
         self._psv_xf = (ln.seq, xf)
+        # A free discharge end with a null coordinate lines up with the outlet, not with the
+        # inlet nozzle: otherwise the discharge leaves sideways and doubles back over the valve.
+        end = ln.layout.end
+        if ln.to.split(":", 1)[0] in FREE_ENDS and end is not None and None in end:
+            v = VEC[odir]
+            corner = (out[0] + v[0] * 30, out[1] + v[1] * 30)
+            b = symbols.Port(end[0] if end[0] is not None else corner[0],
+                             end[1] if end[1] is not None else corner[1], b.dir, b.name)
         leg1 = [(a[0], a[1]), inlet]
         leg2 = PID._route_points(symbols.Port(out[0], out[1], odir, "psv"), b, ln.layout.via, stub=30)
         return [leg1, leg2]
@@ -493,6 +526,9 @@ class SheetBuilder:
             [list(enumerate(ln.items))[:psv_i], list(enumerate(ln.items))[psv_i + 1:]]
         for leg_no, (pts, group) in enumerate(zip(legs, groups)):
             if not group:
+                # a line with nothing on it still honours a pinned line number
+                if leg_no == len(legs) - 1 and ln.layout.pin.get("label") is not None:
+                    self.label_at[ln.seq] = (leg_no, min(ln.layout.pin["label"], _polyline_len(pts)))
                 continue
             segs = _segments(pts)
             total = _polyline_len(pts)
@@ -702,6 +738,17 @@ class SheetBuilder:
                 P, f = pts[-1], _unit((pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]))
             n = _side_normal(f, False)
             if kind == "open":
+                if which == "from":
+                    # An open inlet (atmosphere, a hose or tote connection) gets an arrowhead into the
+                    # line, as an open outlet does: a pipe end with no mark reads as a line to nowhere.
+                    # Set in from the end so a stub of pipe visibly runs into it.
+                    B = (P[0] + f[0] * 22, P[1] + f[1] * 22)
+                    tip = (B[0] + f[0] * 14, B[1] + f[1] * 14)
+                    q = _rot_cw(f)
+                    a = (B[0] + q[0] * 6, B[1] + q[1] * 6)
+                    b = (B[0] - q[0] * 6, B[1] - q[1] * 6)
+                    self.d.add(f'<polygon points="{tip[0]:.1f},{tip[1]:.1f} {a[0]:.1f},{a[1]:.1f} {b[0]:.1f},{b[1]:.1f}" '
+                               f'fill="{col}" data-open-inlet="{esc(ln.seq)}"/>')
                 self._label_at(P, n, ("TO " if which == "to" else "FROM ") + text.upper(), 13, attrs=f' data-end="{esc(ln.seq)}:{which}"')
                 continue
             sid = SHEET["offpage-utility"] if kind == "utility" else SHEET["offpage"]
@@ -712,7 +759,6 @@ class SheetBuilder:
             else:
                 xf = _xf_for((1, 0), (0, -1), f, n, back, P)
             mid = xf(((back[0] + tip[0]) / 2, back[1]))
-            word = "FROM" if which == "from" else "TO"
             extra = ""
             if conn is not None:
                 extra = (f' data-partner="{esc(conn.partner_sheet)}" data-partner-zone="{esc(conn.partner_zone or "")}"'
@@ -720,8 +766,6 @@ class SheetBuilder:
                 text = conn.remote
             self.d.add(f'<g data-connector="{esc(ln.seq)}:{which}" data-kind="{kind}" data-at="{P[0]:.1f},{P[1]:.1f}"{extra}>'
                        f'<g transform="{xf.svg()}">{symbols.place(sid)}</g></g>')
-            self.d.add(f'<text x="{mid[0]:.1f}" y="{mid[1] + 5:.1f}" font-size="12" font-weight="bold" fill="{INK}" '
-                       f'text-anchor="middle" data-inside="1">{word}</text>')
             xs = [xf(q)[0] for q in ((0, 0), symbols.size(sid))]
             if abs(f[0]) >= abs(f[1]):
                 tx, anchor = (min(xs), "start") if (f[0] > 0) == (which == "from") else (max(xs), "end")
@@ -758,6 +802,8 @@ class SheetBuilder:
             y += size
         self.d.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{INK}" text-anchor="{anchor}"{attrs}>'
                    f'{esc(text)}</text>')
+        # signals routed later keep off it
+        self.label_boxes.append(self._text_box(x, y, text, size, anchor))
 
     def _line_label(self, ln, legs):
         """Line number along the longest clear stretch, on the side away from actuators and balloons."""
@@ -804,7 +850,7 @@ class SheetBuilder:
         P, f = _at(pts, s)
         n = _side_normal(f, not ln.layout.flip)
         if g_len < text_width(text, size) + 2:
-            free = [w for w, ep in (("from", ln.from_), ("to", ln.to)) if ep.split(":", 1)[0] in ("bl", "utility", "offpage")]
+            free = [w for w, ep in (("from", ln.from_), ("to", ln.to)) if ep.split(":", 1)[0] in ("bl", "utility", "offpage", "open")]
             if free:
                 pts_end = legs[0] if free[0] == "from" else legs[-1]
                 Q = pts_end[0] if free[0] == "from" else pts_end[-1]
@@ -812,18 +858,43 @@ class SheetBuilder:
                     _unit((Q[0] - pts_end[-2][0], Q[1] - pts_end[-2][1]))
                 if abs(fq[0]) >= abs(fq[1]):
                     cx = Q[0] - fq[0] * 50 if free[0] == "from" else Q[0] + fq[0] * 50
-                    self.d.add(f'<text x="{cx:.1f}" y="{Q[1] + 34:.1f}" font-size="{size}" fill="{INK}" '
+                    # An off-page connector carries its sheet reference just below it: go under that.
+                    ep = ln.from_ if free[0] == "from" else ln.to
+                    dy = 56 if ep.split(":", 1)[0] == "offpage" else 34
+                    self.d.add(f'<text x="{cx:.1f}" y="{Q[1] + dy:.1f}" font-size="{size}" fill="{INK}" '
                                f'text-anchor="middle" data-line-label="{esc(ln.seq)}">{esc(text)}</text>')
+                    self.label_boxes.append(self._text_box(cx, Q[1] + dy, text, size, "middle"))
                     return
+                # A vertical end (a vent or relief discharge going up): beside the line, just
+                # below the end, reading across.
+                sgn = 1 if fq[1] < 0 else -1      # going up: text below the end; going down: above
+                for dy in (70, 110, 150):
+                    ty = Q[1] + sgn * dy if free[0] == "to" else Q[1] - sgn * dy
+                    # clear of fittings on the riser itself (an outlet expander is ~46 long)
+                    for tx, anchor in ((Q[0] + 30, "start"), (Q[0] - 30, "end")):
+                        box = self._text_box(tx, ty, text, size, anchor)
+                        if os.environ.get("PIDGEN_DEBUG_LABEL") == ln.seq:
+                            print("DEBUG", ln.seq, box, self._text_clear(box, 4.0),
+                                  [b for b in self.label_boxes if _boxes_meet(box, b)], self._symbols_clear(box))
+                        if (self._text_clear(box, 4.0) and not any(_boxes_meet(box, b) for b in self.label_boxes)
+                                and self._symbols_clear(box)):
+                            self.d.add(f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="{size}" fill="{INK}" '
+                                       f'text-anchor="{anchor}" data-line-label="{esc(ln.seq)}">{esc(text)}</text>')
+                            self.label_boxes.append(box)
+                            return
             self.issue(f"line {ln.seq}: no clear stretch long enough for its line number", P)
         if abs(f[0]) >= abs(f[1]):
             x, y = P[0], P[1] + (n[1] * 12) + (size if n[1] > 0 else -2)
             self.d.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{INK}" text-anchor="middle" '
                        f'data-line-label="{esc(ln.seq)}">{esc(text)}</text>')
+            # signals routed later keep off it
+            self.label_boxes.append(self._text_box(x, y, text, size, "middle"))
         else:
             x = P[0] + n[0] * 12 + (size - 2 if n[0] > 0 else -4)
             self.d.add(f'<text x="{x:.1f}" y="{P[1]:.1f}" font-size="{size}" fill="{INK}" text-anchor="middle" '
                        f'transform="rotate(-90 {x:.1f} {P[1]:.1f})" data-line-label="{esc(ln.seq)}">{esc(text)}</text>')
+            w = text_width(text, size)
+            self.label_boxes.append((x - size * 0.8, P[1] - w / 2, x + size * 0.25, P[1] + w / 2))
 
     # ------------------------------------------------------------ drawing items
 
@@ -835,7 +906,7 @@ class SheetBuilder:
                 attrs += f' data-tag="{esc(pl.item.tag)}"'
             self.d.add(f"<g {attrs}>")
             if pl.item.kind == "psv":
-                self._draw_psv(pl)
+                self._draw_psv(pl, ln)
             elif pl.item.kind == "tee":
                 self.d.add(f'<circle cx="{pl.point[0]:.1f}" cy="{pl.point[1]:.1f}" r="4" fill="{self._color(ln)}"/>')
             elif pl.item.in_path:
@@ -869,17 +940,22 @@ class SheetBuilder:
         u_s = (1.0 if dx >= 0 else -1.0, 0.0) if abs(dx) >= abs(dy) else (0.0, 1.0 if dy >= 0 else -1.0)
         v_s = _rot_cw(u_s)
         n = pl.n
-        if it.kind == "reducer" and (it.type or "").startswith("eccentric") and abs(pl.f[0]) >= abs(pl.f[1]):
-            n = (0.0, -1.0)  # the flat side is a physical top or bottom: never mirrored by layout.flip
+        if abs(pl.f[0]) >= abs(pl.f[1]) and (
+                (it.kind == "reducer" and (it.type or "").startswith("eccentric"))
+                or (it.kind == "strainer" and it.type in (None, "y", "basket"))):
+            # A physical top or bottom: an eccentric reducer's flat side, a strainer's screen leg
+            # hanging below the pipe. Never mirrored by layout.flip.
+            n = (0.0, -1.0)
         xf = _xf_for(u_s, v_s, pl.f, n, c, pl.point, scale)
         self.d.add(f'<g transform="{xf.svg()}">{markup}</g>')
         # How far the symbol reaches on the label side, for placing its text.
         w, h = symbols.size(body)
         reach_n = max(0.0, max(((xf((x, y))[0] - pl.point[0]) * pl.n[0] + (xf((x, y))[1] - pl.point[1]) * pl.n[1])
                                for x in (0, w) for y in (0, h)))
-        reach_n = max(reach_n, 34.0 if symbol_for(it)[1] else reach_n)
+        reach_n = max(reach_n, 34.0 + symbols.STEM_GAP if symbol_for(it)[1] else reach_n)
         if it.kind == "control_valve":
-            sig = xf(symbols.anchor("valves/actuators/diaphragm", "signal"))
+            act = symbol_for(it)[1] or "valves/actuators/diaphragm"
+            sig = xf(symbols.actuator_anchor(body, act, "signal"))
             self.item_ports[it.tag] = {"signal": symbols.Port(sig[0], sig[1], _dir_of(pl.n), "signal")}
             label = f"{it.tag} ({it.fail})" if it.fail else it.tag
             self._beside_actuator(pl, [label] + (["SIS"] if it.sis else []), reach_n)
@@ -908,6 +984,17 @@ class SheetBuilder:
             if step < 0:
                 y -= 15 * (len(lines) - 1)
             step = 15
+
+            def boxes(x, anchor):
+                return [self._text_box(x, y + k * step, t, 13 if k == 0 else 11, anchor, k == 0)
+                        for k, t in enumerate(lines)]
+            # Right of the actuator unless a valve, balloon or line is there; then left of it.
+            for cx, ca in ((x, "start"), (P[0] - 28, "end")):
+                bs = boxes(cx, ca)
+                if all(self._symbols_clear(b, 2.0, skip=pl) and self._text_clear(b)
+                       and not any(_boxes_meet(b, o) for o in self.label_boxes) for b in bs):
+                    x, anchor = cx, ca
+                    break
         else:
             x = P[0] + n[0] * (reach - 6)
             y, anchor, step = P[1] + 44, ("start" if n[0] > 0 else "end"), 15
@@ -921,6 +1008,34 @@ class SheetBuilder:
         w = text_width(text, size, bold)
         x0 = x - w / 2 if anchor == "middle" else (x - w if anchor == "end" else x)
         return (x0, y - size * 0.8, x0 + w, y + size * 0.25)
+
+    def _symbols_clear(self, box, clear=4.0, skip=None):
+        """True when no item on a line, balloon or equipment body touches the text box. ``skip`` is the
+        item the text belongs to."""
+        x0, y0, x1, y1 = box[0] - clear, box[1] - clear, box[2] + clear, box[3] + clear
+        for plist in self.placed.values():
+            for pl in plist:
+                if pl is skip:
+                    continue
+                h = max(self._span(pl.item) / 2, 12.0)
+                if pl.item.kind in ("psv", "control_valve"):
+                    h = max(h, 30.0)
+                bx0, by0 = pl.point[0] - h, pl.point[1] - h
+                bx1, by1 = pl.point[0] + h, pl.point[1] + h
+                # A bleed, drain or vent valve, a tap or a sample point hangs off the line on its usual
+                # side (see _branch_dir): its symbol reaches well beyond the point it sits at.
+                if not pl.item.in_path:
+                    hang = self.side_dir.get(id(pl)) or                         ((-pl.n[0], -pl.n[1]) if pl.item.role in ("drain", "bleed", "test") else pl.n)
+                    tip = (pl.point[0] + hang[0] * 64, pl.point[1] + hang[1] * 64)
+                    bx0, by0 = min(bx0, tip[0] - 12), min(by0, tip[1] - 12)
+                    bx1, by1 = max(bx1, tip[0] + 12), max(by1, tip[1] + 12)
+                if bx0 < x1 and bx1 > x0 and by0 < y1 and by1 > y0:
+                    return False
+        for ports in self.balloons.values():
+            c = ports["center"]
+            if c[0] - BALLOON_R < x1 and c[0] + BALLOON_R > x0 and c[1] - BALLOON_R < y1 and c[1] + BALLOON_R > y0:
+                return False
+        return not any(b[0] < x1 and b[2] > x0 and b[1] < y1 and b[3] > y0 for b in self.eq_box.values())
 
     def _text_clear(self, box, clear=4.0):
         """True when no line runs within `clear` of the text box."""
@@ -968,7 +1083,25 @@ class SheetBuilder:
                 x, y = P[0] + n[0] * dist, P[1] + size * 0.35
                 anchor = "start" if n[0] > 0 else "end"
             options.append((x, y, anchor, self._text_box(x, y, text, size, anchor, bold)))
-        x, y, anchor, box = next((o for o in options if self._text_clear(o[3])), options[0])
+        # Failing both sides, the same two spots slid a little along the line, either way.
+        base = list(options)
+        for shift in (24, -24, 44, -44):
+            for x, y, anchor, _ in base:
+                sx, sy = x + pl.f[0] * shift, y + pl.f[1] * shift
+                options.append((sx, sy, anchor, self._text_box(sx, sy, text, size, anchor, bold)))
+        def free(o):
+            return not any(_boxes_meet(o[3], b) for b in self.label_boxes)
+        # Clear of lines, other text and other symbols first; then of lines and text; then of lines only.
+        h_own = max(self._span(pl.item) / 2, 12.0) + 4
+        own = (P[0] - h_own, P[1] - h_own, P[0] + h_own, P[1] + h_own)
+
+        def clear_of_symbols(o):
+            # Clear of every other symbol, and a slid spot also clear of the item's own body.
+            return self._symbols_clear(o[3], 10.0, skip=pl) and (o in base or not _boxes_meet(o[3], own, 2.0))
+        x, y, anchor, box = next((o for o in options if self._text_clear(o[3]) and free(o)
+                                  and clear_of_symbols(o)),
+                                 next((o for o in base if self._text_clear(o[3]) and free(o)),
+                                      next((o for o in base if self._text_clear(o[3])), options[0])))
         if not self._text_clear(box):
             self.issue(f"{text}: too close to a line on both sides; give the run more room or pin the item", P)
         self.label_boxes.append(box)
@@ -976,7 +1109,7 @@ class SheetBuilder:
         self.d.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{w}" fill="{INK}" '
                    f'text-anchor="{anchor}">{esc(text)}</text>')
 
-    def _draw_psv(self, pl: Placed):
+    def _draw_psv(self, pl: Placed, ln: Optional[Line] = None):
         xf = pl.ports["xf"]
         self.d.add(f'<g transform="{xf.svg()}">{symbols.place("valves/relief-psv")}</g>')
         top = xf((26, 16))
@@ -984,9 +1117,32 @@ class SheetBuilder:
         lines = [it.tag or "PSV"]
         if it.set_pressure_barg is not None:
             lines.append(f"SET {it.set_pressure_barg:g} barg")
+        # The tag goes up and right of the bonnet. On a riser whose discharge rises from the outlet that
+        # spot can be taken, so the tag drops under the outlet, beside the inlet leg, if that is clear.
+        w = max(text_width(t, 13 if k == 0 else 11) for k, t in enumerate(lines))
+
+        def box(x, y):
+            return (x - 2, y - 12, x + w + 2, y + 15 * (len(lines) - 1) + 4)
+        x, y = top[0] + 34, top[1] - 4
+        ov = xf.vec((1.0, 0.0))
+        def on_own_items(b):
+            # A reducer or valve on the PSV's own discharge leg, just past the outlet.
+            for q in self.placed.get(ln.seq, []) if ln is not None else []:
+                if q is pl:
+                    continue
+                h = max(self._span(q.item) / 2, 12.0)
+                if _boxes_meet(b, (q.point[0] - h, q.point[1] - h, q.point[0] + h, q.point[1] + h)):
+                    return True
+            return False
+        if ov[0] > 0.5 and (not self._text_clear(box(x, y)) or on_own_items(box(x, y))):
+            inlet = xf(symbols.anchor("valves/relief-psv", "inlet"))
+            if self._text_clear(box(inlet[0] + 8, inlet[1] + 22)):
+                x, y = inlet[0] + 8, inlet[1] + 22
+        self.label_boxes.append(box(x, y))
         for k, t in enumerate(lines):
-            self.d.add(f'<text x="{top[0] + 34:.1f}" y="{top[1] - 4 + k * 15:.1f}" font-size="{13 if k == 0 else 11}" '
-                       f'font-weight="{"bold" if k == 0 else "normal"}" fill="{INK}" text-anchor="start">{esc(t)}</text>')
+            anchor = "start"
+            self.d.add(f'<text x="{x:.1f}" y="{y + k * 15:.1f}" font-size="{13 if k == 0 else 11}" '
+                       f'font-weight="{"bold" if k == 0 else "normal"}" fill="{INK}" text-anchor="{anchor}">{esc(t)}</text>')
 
     def _branch_dir(self, pl: Placed, ln: Line):
         """The way a side branch points. The default is up (or left) for vents, taps and roots, down (or
@@ -1041,6 +1197,7 @@ class SheetBuilder:
 
     def _draw_side(self, pl: Placed, ln: Line):
         b = self._branch_dir(pl, ln)
+        self.side_dir[id(pl)] = b
         self._side_assembly(pl.item, pl.point, b, along=pl.f, owner=f"line {ln.seq}")
 
     def _side_assembly(self, it: Item, P, b, along, owner):
@@ -1061,6 +1218,10 @@ class SheetBuilder:
             inst = next((i for i in self.m.instruments if i.tag == it.tag), None)
             if inst is not None:
                 self._balloon(inst, center, data_tap=owner)
+                # The impulse lead arrives on this side: a signal leaving here would run along it.
+                lead_side = _dir_of((-b[0], -b[1]))
+                if inst.tag in self.balloons and len(self.balloons[inst.tag]) > 2:
+                    self.balloons[inst.tag].pop(lead_side, None)
             return
         if it.kind == "valve":
             cur = self._small_valve(it.type or "gate", cur, b, n_side, SIDE_SCALE)
@@ -1164,6 +1325,8 @@ class SheetBuilder:
         if inst.alarms:
             self.d.add(f'<text x="{center[0] + BALLOON_R + 4:.1f}" y="{center[1] - BALLOON_R + 6:.1f}" font-size="11" '
                        f'fill="{INK}">{esc(" ".join(inst.alarms))}</text>')
+            self.label_boxes.append(self._text_box(center[0] + BALLOON_R + 4, center[1] - BALLOON_R + 6,
+                                                   " ".join(inst.alarms), 11, "start"))
         self.d.add("</g>")
         R = BALLOON_R * (1.0 if w <= 30 else 18.0 / 18.0 * 1.0)
         self.balloons[inst.tag] = {
@@ -1207,8 +1370,8 @@ class SheetBuilder:
                 self.issue(f"signal connector {cid}: {c.local} is not drawn, so the connector has no place")
                 continue
             if not c.at:
-                self.issue(f"signal connector {cid} placed automatically; give the loop's offpage[{c.local!r}] "
-                           f"if it crowds", P)
+                self.issue(f"signal connector {cid} placed automatically; give the loop's offpage[{c.local!r}], "
+                           f"or offpage['{cid}:{which}'] for this connector alone, if it crowds", P)
             # Point away from the local end for 'to', toward it for 'from'.
             away = 1.0 if ref is None or P[0] >= ref[0] else -1.0
             f = (away, 0.0) if which == "to" else (-away, 0.0)
@@ -1220,20 +1383,21 @@ class SheetBuilder:
             self.d.add(f'<g data-connector="{esc(cid)}:{which}" data-kind="signal" data-at="{P[0]:.1f},{P[1]:.1f}" '
                        f'data-partner="{esc(c.partner_sheet)}" data-partner-zone="{esc(c.partner_zone or "")}">'
                        f'<g transform="{xf.svg()}">{symbols.place(sid)}</g></g>')
-            word = "TO" if which == "to" else "FROM"
-            self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] + 4:.1f}" font-size="10" font-weight="bold" fill="{INK}" '
-                       f'text-anchor="middle" data-inside="1">{word}</text>')
             self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] - h / 2 - 6:.1f}" font-size="11.5" fill="{INK}" '
                        f'text-anchor="middle">{esc(c.remote)}</text>')
             self.d.add(f'<text x="{P[0]:.1f}" y="{P[1] + h / 2 + 14:.1f}" font-size="11.5" font-weight="bold" fill="{INK}" '
                        f'text-anchor="middle" data-connector-ref="{esc(cid)}:{which}">'
                        f'{esc(c.partner_sheet)} ({esc(c.partner_zone or "?")})</text>')
-            hw, hh = (w - 8) / 2, (h - 8) / 2
-            ports = {"left": symbols.Port(P[0] - hw, P[1], "left", "left"),
-                     "right": symbols.Port(P[0] + hw, P[1], "right", "right"),
-                     "up": symbols.Port(P[0], P[1] - hh, "up", "up"),
-                     "down": symbols.Port(P[0], P[1] + hh, "down", "down"), "center": P}
-            self.balloons[key] = ports
+            hw = (w - 8) / 2
+            # One way in: a signal enters a 'to' connector at its tail and leaves a 'from'
+            # connector at its tip. An arrow into the side of the pentagon reads as nonsense.
+            if which == "to":
+                d = "left" if f[0] > 0 else "right"
+                port = symbols.Port(P[0] - f[0] * hw, P[1], d, d)
+            else:
+                d = "right" if f[0] > 0 else "left"
+                port = symbols.Port(P[0] + f[0] * hw, P[1], d, d)
+            self.balloons[key] = {d: port, "center": P}
 
     def _local_point(self, tag):
         if tag in self.balloons:
@@ -1291,32 +1455,114 @@ class SheetBuilder:
                 return
             bports = self._ports_by_preference(b, a["center"])
         best = None
+
+        def consider(ap, bp, via, stub):
+            nonlocal best
+            pts = PID._route_points(ap, bp, via, stub)
+            hits = self._signal_hits(pts, {a_tag, b_tag})
+            if any(_dist_seg(bp, a, b) < 10 for a, b in zip(pts[:-2], pts[1:-1])):
+                hits += 1
+            # Running along another signal reads as one wire. A fan-out from one port or a fan-in to
+            # one port is a bus and is fine; a run shared any other way hides which way each goes.
+            shared = self._shared_runs(pts)
+            # Running along a process line is worse still: the dashes vanish into the pipe.
+            along = self._pipe_runs(pts)
+            # A route that doubles back on itself reads as an overshoot: worse than sharing a run.
+            score = ((hits + along) * 1e5 + _reversals(pts) * 1e5 + shared * 5e4
+                     + _polyline_len(pts) + stub + 30 * len(via))
+            if best is None or score < best[0]:
+                best = (score, ap, bp, hits, stub, via, along)
+
+        for bp in bports:
+            for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+                # Ends facing each other on one line: a straight run, however short.
+                if (len(PID._route_points(ap, bp, (), 0)) == 2 and
+                        VEC[ap.dir][0] * (bp[0] - ap[0]) + VEC[ap.dir][1] * (bp[1] - ap[1]) > 0 and
+                        VEC[bp.dir][0] * (ap[0] - bp[0]) + VEC[bp.dir][1] * (ap[1] - bp[1]) > 0):
+                    consider(ap, bp, (), 0)
         for stub in (18, 36, 54):
             for bp in bports:
                 for ap in self._ports_by_preference(a, (bp[0], bp[1])):
-                    pts = PID._route_points(ap, bp, (), stub)
-                    hits = self._signal_hits(pts, {a_tag, b_tag})
-                    if any(_dist_seg(bp, a, b) < 10 for a, b in zip(pts[:-2], pts[1:-1])):
-                        hits += 1
-                    score = hits * 1e5 + _polyline_len(pts) + stub
-                    if best is None or score < best[0]:
-                        best = (score, ap, bp, hits, stub)
-        _, aport, bport, hits, stub = best
+                    consider(ap, bp, (), stub)
+        if best[0] >= 5e4:
+            # No straight or single-dogleg route is clean: try corridors beside the ends and
+            # bands above and below them, the way a drafter would jog a signal off a pipe.
+            for bp in bports:
+                for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+                    xs = {ap[0] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)} | {bp[0] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)}
+                    ys = {ap[1] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)} | {bp[1] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)}
+                    for x in xs:
+                        consider(ap, bp, ((x, None),), 18)
+                    for y in ys:
+                        consider(ap, bp, ((None, y),), 18)
+                    for x in xs:
+                        for y in ys:
+                            consider(ap, bp, ((x, None), (None, y)), 18)
+                            consider(ap, bp, ((None, y), (x, None)), 18)
+        _, aport, bport, hits, stub, via, along = best
+        if os.environ.get("PIDGEN_DEBUG_SIGNAL") in (a_tag, b_tag):
+            why = []
+            self._signal_hits(PID._route_points(aport, bport, via, stub), {a_tag, b_tag}, why)
+            print(f"DEBUG {a_tag}->{b_tag} via={via} score={best[0]:.0f} along={along} hits={why}")
+        if along:
+            self.issue(f"signal {a_tag} -> {b_tag} cannot avoid running along a process line; "
+                       f"move {a_tag} so a clear path exists", (aport[0], aport[1]))
         if hits:
             self.issue(f"signal {a_tag} -> {b_tag} cannot avoid crossing a balloon or equipment; "
                        f"move one of them", (aport[0], aport[1]))
         self.d.add(f"<g {attrs}>")
-        self.d.loop(aport, bport, stub=stub)
+        pts = self.d.loop(aport, bport, via=via, stub=stub)
         self.d.add("</g>")
+        self.sig_runs.append(((aport[0], aport[1]), pts))
 
     @staticmethod
     def _ports_by_preference(ports, target):
         c = ports["center"]
         v = _unit((target[0] - c[0], target[1] - c[1]))
-        cands = [ports[k] for k in VEC]
+        cands = [ports[k] for k in VEC if k in ports]
         return sorted(cands, key=lambda p: -(VEC[p.dir][0] * v[0] + VEC[p.dir][1] * v[1]))
 
-    def _signal_hits(self, pts, skip):
+    def _shared_runs(self, pts):
+        """Segments of a route that lie along a signal drawn earlier with neither end in common."""
+        def overlap(a, b, c, d):
+            if abs(a[1] - b[1]) < 1e-6 and abs(c[1] - d[1]) < 1e-6 and abs(a[1] - c[1]) < 3:
+                lo, hi = max(min(a[0], b[0]), min(c[0], d[0])), min(max(a[0], b[0]), max(c[0], d[0]))
+                return hi - lo > 6
+            if abs(a[0] - b[0]) < 1e-6 and abs(c[0] - d[0]) < 1e-6 and abs(a[0] - c[0]) < 3:
+                lo, hi = max(min(a[1], b[1]), min(c[1], d[1])), min(max(a[1], b[1]), max(c[1], d[1]))
+                return hi - lo > 6
+            return False
+        n = 0
+        start, end = pts[0], pts[-1]
+        for s0, other in self.sig_runs:
+            if math.hypot(s0[0] - start[0], s0[1] - start[1]) < 1 or                     math.hypot(other[-1][0] - end[0], other[-1][1] - end[1]) < 1:
+                continue
+            for a, b in zip(pts, pts[1:]):
+                if any(overlap(a, b, c, d) for c, d in zip(other, other[1:])):
+                    n += 1
+        return n
+
+    def _pipe_runs(self, pts, gap=24.0, min_len=10.0):
+        """Segments of a signal route that lie along a process line, closer than gap."""
+        n = 0
+        for a, b in zip(pts, pts[1:]):
+            hz = abs(a[1] - b[1]) < 1e-6
+            for legs in self.legs.values():
+                for leg in legs:
+                    for c, d in zip(leg, leg[1:]):
+                        if hz and abs(c[1] - d[1]) < 1e-6 and abs(a[1] - c[1]) < gap:
+                            lo = max(min(a[0], b[0]), min(c[0], d[0]))
+                            hi = min(max(a[0], b[0]), max(c[0], d[0]))
+                        elif not hz and abs(c[0] - d[0]) < 1e-6 and abs(a[0] - c[0]) < gap:
+                            lo = max(min(a[1], b[1]), min(c[1], d[1]))
+                            hi = min(max(a[1], b[1]), max(c[1], d[1]))
+                        else:
+                            continue
+                        if hi - lo > min_len:
+                            n += 1
+        return n
+
+    def _signal_hits(self, pts, skip, why=None):
         """How many balloons and equipment bodies a signal route passes through."""
         def seg_near(a, b, c, r):
             ax, ay, bx, by = a[0], a[1], b[0], b[1]
@@ -1336,13 +1582,37 @@ class SheetBuilder:
                 continue
             if any(seg_near(a, b, ports["center"], BALLOON_R + 6) for a, b in zip(pts, pts[1:])):
                 n += 1
-        for box in self.eq_box.values():
+                if why is not None:
+                    why.append(tag)
+        for tag, box in self.eq_box.items():
+            if tag in skip:
+                # its own target: the last leg ends on the body, and only that leg may enter the frame
+                if any(seg_box(a, b, box) for a, b in zip(pts[:-2], pts[1:-1])):
+                    n += 1
+                continue
             if any(seg_box(a, b, box) for a, b in zip(pts, pts[1:])):
                 n += 1
+                if why is not None:
+                    why.append(tag)
+        # Valves and other items on the lines: a signal drawn through a valve body hides both.
+        for plist in self.placed.values():
+            for pl in plist:
+                if pl.item.tag in skip or not pl.item.in_path:
+                    continue
+                half = max(self._span(pl.item) / 2, 12.0)
+                if pl.item.kind == "control_valve":
+                    half = max(half, 36.0)
+                x, y = pl.point
+                if any(seg_box(a, b, (x - half, y - half, x + half, y + half)) for a, b in zip(pts, pts[1:])):
+                    n += 1
+                    if why is not None:
+                        why.append(f"item {pl.item.tag or pl.item.kind} at {x:.0f},{y:.0f}")
         for x0, y0, x1, y1 in self.label_boxes:
             box = (x0 - 4, y0 - 4, x1 + 4, y1 + 4)
             if any(seg_box(a, b, box) for a, b in zip(pts, pts[1:])):
                 n += 1
+                if why is not None:
+                    why.append(f"label at {x0:.0f},{y0:.0f}")
         return n
 
     def _loops(self):
@@ -1359,7 +1629,12 @@ class SheetBuilder:
                 # machine away from its suction and discharge.
                 if t not in self.item_ports and t in self.eq_box:
                     x0, y0, x1, y1 = self.eq_box[t]
-                    self.item_ports[t] = {"signal": symbols.Port(x1, y0 + (y1 - y0) * 0.4, "right", "signal")}
+                    y = y0 + (y1 - y0) * 0.4
+                    # On the body itself: the frame's margin is blank paper, and an arrow
+                    # stopping there points at nothing.
+                    xs = symbols.outline_crossings(self.eq_outline.get(t) or [], "y", y)
+                    x = max(xs) if xs else x1
+                    self.item_ports[t] = {"signal": symbols.Port(x, y, "right", "signal")}
             pts = [self.balloons[t]["center"] for t in il.causes if t in self.balloons]
             pts += [(self.item_ports[t]["signal"][0], self.item_ports[t]["signal"][1]) for t in il.effects if t in self.item_ports]
             if not pts:

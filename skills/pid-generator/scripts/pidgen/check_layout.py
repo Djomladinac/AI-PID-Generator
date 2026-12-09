@@ -17,6 +17,7 @@ Exit code is the number of findings, so it can gate a build.
 from __future__ import annotations
 
 import os
+import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -34,6 +35,12 @@ SVG_NS = "http://www.w3.org/2000/svg"
 # Overlaps smaller than this are touching, not colliding - a valve body sitting on
 # the pipe it interrupts is correct, and its tag sitting just clear of it is too.
 TOL = 3.0
+#: A signal closer than this to a parallel pipe reads as running along it.
+LINE_GAP = 14.0
+#: A pipe closer than this to equipment it does not connect to reads as hugging it.
+EQUIP_CLEAR = 30.0
+#: Two process lines closer than this, side by side, read as one.
+PIPE_GAP = 24.0
 # Text is the exception: a label grazing a line by a unit or two still reads as
 # struck through, so it gets almost no tolerance.
 TEXT_TOL = 0.5
@@ -260,6 +267,7 @@ def collect(svg_path):
     sheet = (_num(vb[0]), _num(vb[1]), _num(vb[2]), _num(vb[3]))
 
     placed, texts, pipes, thin, ports = [], [], [], [], []
+    stemless = []
 
     def walk(node, chain, owner=None):
         for child in node:
@@ -272,6 +280,11 @@ def collect(svg_path):
             full = sid
             if sid and "+" in sid:
                 sid = sid.split("+")[0]
+            if sid and "+" in full and "/actuators/" in full:
+                stems = [ln for ln in child.iter(f"{{{SVG_NS}}}line") if ln.get("data-stem")]
+                if not stems or any(ln.get("stroke") in (None, "none") for ln in stems):
+                    m = _chain(chain + [t])
+                    stemless.append(_apply(m, 0, 0))
             if sid:
                 m = _chain(chain + [t])
                 try:
@@ -294,6 +307,7 @@ def collect(svg_path):
                         "scale": _scale_of(m),
                         "fit_box": tuple(_num(v) for v in fb.split(",")) if fb else None,
                         "owner": own,
+                        "m": m,
                     })
                 # do not descend into a placed symbol - its children are its own
                 continue
@@ -319,6 +333,8 @@ def collect(svg_path):
                     "inside": child.get("data-inside") == "1",
                     # the destination label of an open: line end
                     "end": child.get("data-end"),
+                    # a nozzle label: it may sit on its own equipment's symbol, beside its stub
+                    "nozzle_of": child.get("data-nozzle-of"),
                     # box of the symbol this tag names, when it names one
                     "owner": tuple(_num(v) for v in own.split(",")) if own else None,
                 })
@@ -355,6 +371,7 @@ def collect(svg_path):
 
     walk(root, [])
     collect.ports = ports
+    collect.stemless = stemless
     return placed, texts, pipes, thin, sheet
 
 
@@ -400,12 +417,24 @@ def find(svg_path, border=20.0):
         if not t["s"] or t["inside"]:
             continue
         for p in placed:
+            if t.get("nozzle_of") and p.get("owner") == f"equipment:{t['nozzle_of']}":
+                continue
             ov = _overlap(t["box"], p["body"])
             if ov:
                 findings.append(
                     f"label over symbol: {t['s']!r} sits on {p['id']} "
                     f"at ({t['box'][0]:.0f},{t['box'][1]:.0f})")
                 break
+
+    # 2b. text printed over other text
+    shown = [t for t in texts if t["s"] and not t["inside"]]
+    for i, a in enumerate(shown):
+        for b in shown[i + 1:]:
+            # Estimated text widths run a little short, so labels closer than 2 units already touch.
+            if _overlap(a["box"], b["box"], -2.0):
+                findings.append(
+                    f"labels overlap: {a['s']!r} and {b['s']!r} "
+                    f"at ({max(a['box'][0], b['box'][0]):.0f},{max(a['box'][1], b['box'][1]):.0f})")
 
     # 3. a fixed-aspect symbol asked to fill a box shaped nothing like it
     for p in placed:
@@ -468,6 +497,10 @@ def find(svg_path, border=20.0):
                 and p["box"][1] - 8 <= end[1] <= p["box"][3] + 8
                 for p in placed)
             if near_symbol:
+                continue
+            # A nozzle's flanged end: on a symbol with a wide margin it sits past the symbol box.
+            if any(abs(at[0] - end[0]) <= 3 and abs(at[1] - end[1]) <= 3
+                   for _, at in getattr(collect, "ports", [])):
                 continue
             # An open: end (a relief discharge to a safe location) stops where its
             # destination label says it goes.
@@ -550,7 +583,20 @@ def find(svg_path, border=20.0):
             if any(bx0 - 8 <= e[0] <= bx1 + 8 and by0 - 8 <= e[1] <= by1 + 8 for e in ends):
                 continue   # the line connects here
             b = p["body"]
-            if _through(pipe["pts"], (b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2)):
+            if not _through(pipe["pts"], (b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2)):
+                continue
+            if (p["owner"] or "").startswith("equipment:"):
+                # equipment is not a rectangle: a deaerator's dome leaves the corner beside it empty
+                try:
+                    polys = symbols.outline(p["id"])
+                except Exception:
+                    polys = []
+                if polys:
+                    k = p["scale"]
+                    polys = [[(p["box"][0] + x * k, p["box"][1] + y * k) for x, y in pts] for pts in polys]
+                    if not any(_inside_any(q, polys) for q in _samples(pipe["pts"], 4.0)):
+                        continue
+            if True:
                 findings.append(
                     f"{_who(pipe['owner'])} runs through {p['id']} of {_who(p['owner'])} at "
                     f"({(b[0] + b[2]) / 2:.0f},{(b[1] + b[3]) / 2:.0f}) - move the branch or the line so "
@@ -675,7 +721,173 @@ def find(svg_path, border=20.0):
                 f"symbol outside the border: {p['id']} at "
                 f"({b[0]:.0f},{b[1]:.0f})-({b[2]:.0f},{b[3]:.0f})")
 
+    # 10. a signal arrow that lands on nothing. The arrowhead must touch the thing it
+    #     drives or reports to: a balloon, an actuator, a connector, an interlock, a motor.
+    #     Near is not enough - an arrow stopping beside a pump reads as going nowhere.
+    targets = []
+    for p in placed:
+        targets.append(p["body"])
+        if "+" in (p.get("full") or ""):
+            body, act = p["full"].split("+", 1)
+            try:
+                dx, dy = symbols.actuator_offset(body, act)
+                aw, ah = symbols.size(act)
+            except Exception:
+                continue
+            cs = [_apply(p["m"], x + dx, y + dy) for x in (0, aw) for y in (0, ah)]
+            targets.append((min(c[0] for c in cs), min(c[1] for c in cs), max(c[0] for c in cs), max(c[1] for c in cs)))
+    for pipe in pipes:
+        if not (pipe["signal"] and pipe.get("arrow")):
+            continue
+        end = pipe["pts"][-1]
+        if any(b[0] - 3 <= end[0] <= b[2] + 3 and b[1] - 3 <= end[1] <= b[3] + 3 for b in targets):
+            continue
+        if any(abs(at[0] - end[0]) <= 3 and abs(at[1] - end[1]) <= 3 for _, at in getattr(collect, "ports", [])):
+            continue
+        findings.append(f"signal arrow lands on nothing at ({end[0]:.0f},{end[1]:.0f}) - it must touch the "
+                        f"balloon, actuator, connector or motor it drives")
+
+    # 11. a signal running along a pipe, or a pipe along a signal. The dashed line vanishes
+    #     into the solid one and nobody can follow either.
+    def _along(a0, a1, b0, b1, gap, min_len):
+        if abs(a0[1] - a1[1]) < 1e-6 and abs(b0[1] - b1[1]) < 1e-6 and abs(a0[1] - b0[1]) < gap:
+            lo, hi = max(min(a0[0], a1[0]), min(b0[0], b1[0])), min(max(a0[0], a1[0]), max(b0[0], b1[0]))
+            return ((lo + hi) / 2, a0[1]) if hi - lo > min_len else None
+        if abs(a0[0] - a1[0]) < 1e-6 and abs(b0[0] - b1[0]) < 1e-6 and abs(a0[0] - b0[0]) < gap:
+            lo, hi = max(min(a0[1], a1[1]), min(b0[1], b1[1])), min(max(a0[1], a1[1]), max(b0[1], b1[1]))
+            return (a0[0], (lo + hi) / 2) if hi - lo > min_len else None
+        return None
+    solid = [p for p in pipes if not p["signal"] and not p.get("internal")]
+    for sig in [p for p in pipes if p["signal"]]:
+        hit = None
+        for a0, a1 in zip(sig["pts"], sig["pts"][1:]):
+            for pipe in solid:
+                for b0, b1 in zip(pipe["pts"], pipe["pts"][1:]):
+                    hit = _along(a0, a1, b0, b1, LINE_GAP, 10.0)
+                    if hit:
+                        break
+                if hit:
+                    break
+            if hit:
+                break
+        if hit:
+            findings.append(f"signal runs along a pipe at ({hit[0]:.0f},{hit[1]:.0f}) - keep signals "
+                            f"{LINE_GAP:.0f} or more clear of lines they run beside")
+
+    # 12. a line hugging equipment it does not connect to there. A pipe drawn along a
+    #     vessel wall or a boiler casing reads as part of the equipment, and a reader
+    #     cannot tell where it is going.
+    for p, polys in walls:
+        name = p["owner"].split(":", 1)[1]
+        edges = [(a, b) for pts in polys for a, b in zip(pts, pts[1:] + pts[:1])]
+        if not edges:
+            continue
+        own_ports = [at for port, at in getattr(collect, "ports", []) if port.split(":", 1)[0] == name]
+        for pipe in solid:
+            for a0, a1 in zip(pipe["pts"], pipe["pts"][1:]):
+                L = math.hypot(a1[0] - a0[0], a1[1] - a0[1])
+                if L < 1:
+                    continue
+                run, worst = 0.0, None
+                n = max(2, int(L / 5))
+                for k in range(n + 1):
+                    q = (a0[0] + (a1[0] - a0[0]) * k / n, a0[1] + (a1[1] - a0[1]) * k / n)
+                    if any(math.hypot(q[0] - at[0], q[1] - at[1]) < 45 for at in own_ports):
+                        run = 0.0
+                        continue
+                    d = min(_dist_pt_seg(q, e0, e1) for e0, e1 in edges)
+                    if d < EQUIP_CLEAR:
+                        run += L / n
+                        if run > 40 and worst is None:
+                            worst = q
+                    else:
+                        run = 0.0
+                if worst:
+                    findings.append(f"{_who(pipe.get('owner')) if pipe.get('owner') else 'a line'} runs within "
+                                    f"{EQUIP_CLEAR:.0f} of {name} at ({worst[0]:.0f},{worst[1]:.0f}) - route it "
+                                    f"clear of equipment it does not connect to")
+                    break
+
+    # 15. two process lines running side by side, closer than a drafter would ever draw them:
+    #     the reader cannot tell which is which, and a label between them fits neither.
+    seen = set()
+    for i, p1 in enumerate(solid):
+        for p2 in solid[i + 1:]:
+            if p1.get("owner") == p2.get("owner"):
+                continue
+            for a0, a1 in zip(p1["pts"], p1["pts"][1:]):
+                hit = None
+                for b0, b1 in zip(p2["pts"], p2["pts"][1:]):
+                    hit = _along(a0, a1, b0, b1, PIPE_GAP, 40.0)
+                    if hit:
+                        break
+                if hit:
+                    key = (p1.get("owner"), p2.get("owner"))
+                    if key not in seen:
+                        seen.add(key)
+                        findings.append(f"{_who(p1.get('owner'))} and {_who(p2.get('owner'))} run side by side "
+                                        f"at ({hit[0]:.0f},{hit[1]:.0f}) - keep parallel lines {PIPE_GAP:.0f} or "
+                                        f"more apart")
+                    break
+
+    # 14. a valve actuator with no visible stem: it floats beside the body, joined to nothing
+    for at in getattr(collect, "stemless", []):
+        findings.append(f"control valve at ({at[0]:.0f},{at[1]:.0f}) has no visible stem - the actuator "
+                        f"must be joined to the body by a drawn line")
+
+    # 13. straddling the edge of the drawing area: the equipment description strip above
+    #     it and the notes and title column right of it. A balloon cut by that rule reads
+    #     as belonging to neither.
+    has_strip = False
+    if abs(sheet[2] - 3400) < 1 and abs(sheet[3] - 2200) < 1:
+        try:
+            from .furniture import Geometry
+        except ImportError:
+            from furniture import Geometry  # noqa: E402
+        ax0, ay0, ax1, ay1 = Geometry().draw_area
+        with open(svg_path, encoding="utf-8") as fh:
+            # only a drawing sheet has the strip; the legend sheet uses the whole frame
+            has_strip = f'y1="{ay0:g}" x2="{ax1:g}" y2="{ay0:g}"' in fh.read()
+    if abs(sheet[2] - 3400) < 1 and abs(sheet[3] - 2200) < 1 and has_strip:
+        boxes = [(f"{p['id'].rsplit('/', 1)[-1]}", p["body"]) for p in placed if p.get("owner")]
+        boxes += [(repr(t["s"]), t["box"]) for t in texts if t["s"]]
+        for pipe in pipes:
+            xs, ys = [q[0] for q in pipe["pts"]], [q[1] for q in pipe["pts"]]
+            boxes.append(("a signal" if pipe["signal"] else "a line", (min(xs), min(ys), max(xs), max(ys))))
+        for what, b in boxes:
+            inside = b[0] >= ax0 - 1 and b[1] >= ay0 - 1 and b[2] <= ax1 + 1 and b[3] <= ay1 + 1
+            apart = b[2] <= ax0 or b[0] >= ax1 or b[3] <= ay0 or b[1] >= ay1
+            if not inside and not apart:
+                findings.append(f"{what} crosses the edge of the drawing area at "
+                                f"({(b[0] + b[2]) / 2:.0f},{(b[1] + b[3]) / 2:.0f}) - keep the drawing "
+                                f"below y {ay0:.0f} and left of x {ax1:.0f}")
+
     return findings, (len(placed), len(texts), len(pipes))
+
+
+def _samples(pts, step):
+    for a, b in zip(pts, pts[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = max(1, int(L / step))
+        for k in range(n + 1):
+            yield (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+
+
+def _inside_any(q, polys):
+    for pts in polys:
+        inside = False
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+            if (y0 > q[1]) != (y1 > q[1]) and q[0] < x0 + (q[1] - y0) * (x1 - x0) / (y1 - y0):
+                inside = not inside
+        if inside:
+            return True
+    return False
+
+
+def _dist_pt_seg(c, a, b):
+    L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+    t = 0.0 if not L2 else max(0.0, min(1.0, ((c[0] - a[0]) * (b[0] - a[0]) + (c[1] - a[1]) * (b[1] - a[1])) / L2))
+    return math.hypot(a[0] + t * (b[0] - a[0]) - c[0], a[1] + t * (b[1] - a[1]) - c[1])
 
 
 if __name__ == "__main__":

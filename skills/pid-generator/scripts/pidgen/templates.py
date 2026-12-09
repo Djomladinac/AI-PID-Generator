@@ -482,6 +482,7 @@ class PumpSet(_P):
     tags: list[str] = Field(min_length=1)
     name: str
     kind: Literal["pump-centrifugal", "pump-pd"] = "pump-centrifugal"
+    symbol: Optional[str] = Field(None, description="Pump symbol variant, e.g. equipment/pump-metering")
     contents: Optional[str] = None
     driver: Optional[str] = None
     size: Optional[str] = None
@@ -505,8 +506,9 @@ class PumpSet(_P):
     check: str = "swing"
     gauges: Optional[list[str]] = Field(None, description="Discharge PI tags, one per pump; default PI-<pump number>")
     min_flow: Optional[MinFlow] = None
-    relief: Optional[dict] = Field(None, description="PD pumps: {'to': endpoint, 'tags': [one PSV per pump],"
-                                                     " 'set_pressure_barg': .., 'size': ..}")
+    relief: Optional[dict] = Field(None, description="PD pumps: {'to': endpoint, or one endpoint per pump in tag "
+                                                     "order, 'tags': [one PSV per pump], 'set_pressure_barg': .., "
+                                                     "'size': .., 'layouts': [one line layout per pump]}")
     tees: dict[str, str] = Field({}, description="Tee id overrides: 'S:<pump tag>', 'D:<pump tag>', 'MF'")
 
 
@@ -530,7 +532,8 @@ def pump_set(ctx: _Ctx, a: PumpSet):
     for k, tag in enumerate(a.tags):
         ctx.equipment.append(Equipment(
             tag=tag, kind=a.kind, name=a.name if k == 0 else f"{a.name} (spare)", contents=a.contents,
-            driver=a.driver, size=a.size, material=a.material, min_flow_risk=a.min_flow_risk, sheet=a.sheet,
+            symbol=a.symbol, driver=a.driver, size=a.size, material=a.material, min_flow_risk=a.min_flow_risk,
+            sheet=a.sheet,
             seal_plan=a.seal_plan,
             at=a.at[k] if k < len(a.at) else None, origin=o,
             nozzles=[Nozzle(id="suction", service="suction", size=s_noz),
@@ -544,6 +547,8 @@ def pump_set(ctx: _Ctx, a: PumpSet):
         reliefs = a.relief.get("tags") or [f"PSV-{_num(t)}" for t in a.tags]
         if len(reliefs) != len(a.tags):
             raise TemplateError(f"{o}: give one relief valve tag per pump")
+        if isinstance(a.relief.get("to"), list) and len(a.relief["to"]) != len(a.tags):
+            raise TemplateError(f"{o}: give one relief destination per pump, or a single one")
     last, spares = a.tags[-1], a.tags[:-1]
 
     def make(data: LineData, override: Optional[LineData], frm, to, items, seq_base, branch=True):
@@ -573,10 +578,13 @@ def pump_set(ctx: _Ctx, a: PumpSet):
             rt = ctx.tee(a.tees.get(f"RV:{tag}"), f"{tag}-RV")
             head.append(Item(kind="tee", id=rt, origin=o))
             r = a.relief
+            to = r["to"][k] if isinstance(r["to"], list) else r["to"]
+            lays = r.get("layouts") or []
+            lay = LineLayout.model_validate(lays[k]) if k < len(lays) and lays[k] else LineLayout()
             relief_lines.append(Line(
                 seq=ctx.seq(None, a.discharge.seq or "1"), size=r.get("size", 1), service=a.discharge.service,
-                spec=a.discharge.spec, fluid=a.discharge.fluid or fluid, **{"from": f"tee:{rt}"}, to=r["to"],
-                sheet=a.sheet, origin=o,
+                spec=a.discharge.spec, fluid=a.discharge.fluid or fluid, **{"from": f"tee:{rt}"}, to=to,
+                sheet=a.sheet, origin=o, layout=lay,
                 items=[Item(kind="psv", tag=reliefs[k], set_pressure_barg=r.get("set_pressure_barg"), origin=o)]))
         head.append(_valve(ctx, a.discharge.size, origin=o))
         return head
@@ -614,6 +622,12 @@ def pump_set(ctx: _Ctx, a: PumpSet):
                               layout=mf.layout or LineLayout(), continued=mf.continued or LineLayout(),
                               items=mf_items, origin=o,
                               notes=["Minimum-flow recycle sized for the larger pump's minimum continuous flow"]))
+    # one return per destination nozzle (LIN-02): the other pumps' relief lines join the first through tees,
+    # unless each pump was given its own return nozzle
+    for other in ([] if a.relief and isinstance(a.relief["to"], list) else relief_lines[1:]):
+        jt = ctx.tee(None, f"{other.items[0].tag}-J")
+        relief_lines[0].items.append(Item(kind="tee", id=jt, origin=o))
+        other.to = f"tee:{jt}"
     ctx.lines += relief_lines
 
 

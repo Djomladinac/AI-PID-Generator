@@ -1,0 +1,565 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3400" height="2200" viewBox="0 0 3400 2200" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<style>.pid-bg{fill:#ffffff}.pid-fill{fill:#ffffff}.pid-aid{opacity:.7}.pid-flange{stroke:currentColor}</style>
+<defs>
+<marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#000000"/></marker>
+<marker id="aRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#000000"/></marker>
+<marker id="aSig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#000000"/></marker>
+<marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#000000"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0,0 L 10,5 L 0,10 z" fill="#000000"/></marker>
+</defs>
+<rect width="3400" height="2200" fill="#ffffff"/>
+<rect x="40" y="40" width="3320" height="2120" fill="none" stroke="#000000" stroke-width="1.2"/>
+<rect x="80" y="80" width="3240" height="2040" fill="none" stroke="#000000" stroke-width="2.4"/>
+<g data-furniture="zones"><text x="282.5" y="66" font-size="20" fill="#000000" text-anchor="middle">8</text><text x="282.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">8</text><text x="687.5" y="66" font-size="20" fill="#000000" text-anchor="middle">7</text><text x="687.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">7</text><line x1="485" y1="40" x2="485" y2="80" stroke="#000000" stroke-width="1"/><line x1="485" y1="2120" x2="485" y2="2160" stroke="#000000" stroke-width="1"/><text x="1092.5" y="66" font-size="20" fill="#000000" text-anchor="middle">6</text><text x="1092.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">6</text><line x1="890" y1="40" x2="890" y2="80" stroke="#000000" stroke-width="1"/><line x1="890" y1="2120" x2="890" y2="2160" stroke="#000000" stroke-width="1"/><text x="1497.5" y="66" font-size="20" fill="#000000" text-anchor="middle">5</text><text x="1497.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">5</text><line x1="1295" y1="40" x2="1295" y2="80" stroke="#000000" stroke-width="1"/><line x1="1295" y1="2120" x2="1295" y2="2160" stroke="#000000" stroke-width="1"/><text x="1902.5" y="66" font-size="20" fill="#000000" text-anchor="middle">4</text><text x="1902.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">4</text><line x1="1700" y1="40" x2="1700" y2="80" stroke="#000000" stroke-width="1"/><line x1="1700" y1="2120" x2="1700" y2="2160" stroke="#000000" stroke-width="1"/><text x="2307.5" y="66" font-size="20" fill="#000000" text-anchor="middle">3</text><text x="2307.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">3</text><line x1="2105" y1="40" x2="2105" y2="80" stroke="#000000" stroke-width="1"/><line x1="2105" y1="2120" x2="2105" y2="2160" stroke="#000000" stroke-width="1"/><text x="2712.5" y="66" font-size="20" fill="#000000" text-anchor="middle">2</text><text x="2712.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">2</text><line x1="2510" y1="40" x2="2510" y2="80" stroke="#000000" stroke-width="1"/><line x1="2510" y1="2120" x2="2510" y2="2160" stroke="#000000" stroke-width="1"/><text x="3117.5" y="66" font-size="20" fill="#000000" text-anchor="middle">1</text><text x="3117.5" y="2150" font-size="20" fill="#000000" text-anchor="middle">1</text><line x1="2915" y1="40" x2="2915" y2="80" stroke="#000000" stroke-width="1"/><line x1="2915" y1="2120" x2="2915" y2="2160" stroke="#000000" stroke-width="1"/><text x="60" y="342" font-size="20" fill="#000000" text-anchor="middle">D</text><text x="3340" y="342" font-size="20" fill="#000000" text-anchor="middle">D</text><text x="60" y="852" font-size="20" fill="#000000" text-anchor="middle">C</text><text x="3340" y="852" font-size="20" fill="#000000" text-anchor="middle">C</text><line x1="40" y1="590" x2="80" y2="590" stroke="#000000" stroke-width="1"/><line x1="3320" y1="590" x2="3360" y2="590" stroke="#000000" stroke-width="1"/><text x="60" y="1362" font-size="20" fill="#000000" text-anchor="middle">B</text><text x="3340" y="1362" font-size="20" fill="#000000" text-anchor="middle">B</text><line x1="40" y1="1100" x2="80" y2="1100" stroke="#000000" stroke-width="1"/><line x1="3320" y1="1100" x2="3360" y2="1100" stroke="#000000" stroke-width="1"/><text x="60" y="1872" font-size="20" fill="#000000" text-anchor="middle">A</text><text x="3340" y="1872" font-size="20" fill="#000000" text-anchor="middle">A</text><line x1="40" y1="1610" x2="80" y2="1610" stroke="#000000" stroke-width="1"/><line x1="3320" y1="1610" x2="3360" y2="1610" stroke="#000000" stroke-width="1"/></g>
+<line x1="2700" y1="80" x2="2700" y2="2120" stroke="#000000" stroke-width="1.6"/>
+<text x="110.0" y="150.0" font-size="30" font-weight="bold" fill="#000000">LEGEND AND DRAWING INDEX</text>
+<text x="110.0" y="218.0" font-size="18" font-weight="bold" fill="#000000">DRAWING INDEX</text>
+<line x1="110.0" y1="226.0" x2="913.3" y2="226.0" stroke="#000000" stroke-width="1"/>
+<text x="110.0" y="244.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-000</text>
+<text x="240.0" y="244.0" font-size="13" fill="#000000">Legend and drawing index</text>
+<text x="110.0" y="267.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-501</text>
+<text x="240.0" y="267.0" font-size="13" fill="#000000">Condensate return, TK-501 condensate receiver and P-501A/B condensate pumps</text>
+<text x="110.0" y="290.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-502</text>
+<text x="240.0" y="290.0" font-size="13" fill="#000000">D-502 Deaerator and P-502A/B boiler feedwater pumps</text>
+<text x="110.0" y="313.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-503</text>
+<text x="240.0" y="313.0" font-size="13" fill="#000000">B-503 Boiler steam and water side and E-503 economizer</text>
+<text x="110.0" y="336.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-504</text>
+<text x="240.0" y="336.0" font-size="13" fill="#000000">B-503 Combustion air, fuel gas, burner management and ST-504 stack</text>
+<text x="110.0" y="359.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-505</text>
+<text x="240.0" y="359.0" font-size="13" fill="#000000">Blowdown: V-505 flash tank, E-505 blowdown heat exchanger and TK-505 blowdown tank</text>
+<text x="110.0" y="382.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-506</text>
+<text x="240.0" y="382.0" font-size="13" fill="#000000">Chemical injection: TK-506 oxygen scavenger day tank and P-506A/B metering pumps</text>
+<text x="110.0" y="405.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-507</text>
+<text x="240.0" y="405.0" font-size="13" fill="#000000">Chemical injection: TK-507 phosphate day tank and P-507A/B metering pumps</text>
+<text x="110.0" y="428.0" font-size="13" font-weight="bold" fill="#000000">P&amp;ID-508</text>
+<text x="240.0" y="428.0" font-size="13" fill="#000000">Chemical injection: TK-508 neutralising amine day tank and P-508A/B metering pumps</text>
+<text x="110.0" y="479.0" font-size="18" font-weight="bold" fill="#000000">LINE TYPES</text>
+<line x1="110.0" y1="487.0" x2="913.3" y2="487.0" stroke="#000000" stroke-width="1"/>
+<line x1="110.0" y1="500.0" x2="200.0" y2="500.0" stroke="#000000" stroke-width="2.6"/>
+<text x="220.0" y="505.0" font-size="13" fill="#000000">process or utility line</text>
+<line x1="110.0" y1="528.0" x2="200.0" y2="528.0" stroke="#000000" stroke-width="1.35" stroke-dasharray="8,5"/>
+<text x="220.0" y="533.0" font-size="13" fill="#000000">electric or software signal</text>
+<text x="110.0" y="589.0" font-size="18" font-weight="bold" fill="#000000">LINE NUMBER</text>
+<line x1="110.0" y1="597.0" x2="913.3" y2="597.0" stroke="#000000" stroke-width="1"/>
+<text x="110.0" y="615.0" font-size="13" font-weight="bold" fill="#000000">FORMAT</text>
+<text x="220.0" y="615.0" font-size="13" fill="#000000">SIZE"-SERVICE-SEQ-SPEC-INSULATION</text>
+<text x="110.0" y="638.0" font-size="13" font-weight="bold" fill="#000000">BD</text>
+<text x="180.0" y="638.0" font-size="13" fill="#000000">Boiler blowdown</text>
+<text x="110.0" y="661.0" font-size="13" font-weight="bold" fill="#000000">BFW</text>
+<text x="180.0" y="661.0" font-size="13" fill="#000000">Boiler feed water</text>
+<text x="110.0" y="684.0" font-size="13" font-weight="bold" fill="#000000">CA</text>
+<text x="180.0" y="684.0" font-size="13" fill="#000000">Combustion air</text>
+<text x="110.0" y="707.0" font-size="13" font-weight="bold" fill="#000000">CH</text>
+<text x="180.0" y="707.0" font-size="13" fill="#000000">Chemical</text>
+<text x="110.0" y="730.0" font-size="13" font-weight="bold" fill="#000000">CWS</text>
+<text x="180.0" y="730.0" font-size="13" fill="#000000">Cooling water supply</text>
+<text x="110.0" y="753.0" font-size="13" font-weight="bold" fill="#000000">DW</text>
+<text x="180.0" y="753.0" font-size="13" fill="#000000">Demineralized water</text>
+<text x="110.0" y="776.0" font-size="13" font-weight="bold" fill="#000000">FG</text>
+<text x="180.0" y="776.0" font-size="13" fill="#000000">Fuel gas</text>
+<text x="110.0" y="799.0" font-size="13" font-weight="bold" fill="#000000">FLG</text>
+<text x="180.0" y="799.0" font-size="13" fill="#000000">Flue gas</text>
+<text x="110.0" y="822.0" font-size="13" font-weight="bold" fill="#000000">LS</text>
+<text x="180.0" y="822.0" font-size="13" fill="#000000">Low-pressure steam</text>
+<text x="110.0" y="845.0" font-size="13" font-weight="bold" fill="#000000">MS</text>
+<text x="180.0" y="845.0" font-size="13" fill="#000000">Medium-pressure steam</text>
+<text x="110.0" y="868.0" font-size="13" font-weight="bold" fill="#000000">OD</text>
+<text x="180.0" y="868.0" font-size="13" fill="#000000">Open drain</text>
+<text x="110.0" y="891.0" font-size="13" font-weight="bold" fill="#000000">SC</text>
+<text x="180.0" y="891.0" font-size="13" fill="#000000">Steam condensate</text>
+<text x="110.0" y="914.0" font-size="13" font-weight="bold" fill="#000000">VT</text>
+<text x="180.0" y="914.0" font-size="13" fill="#000000">Vent</text>
+<text x="110.0" y="937.0" font-size="13" font-weight="bold" fill="#000000">A1A</text>
+<text x="180.0" y="937.0" font-size="13" fill="#000000">Carbon steel, Class 150, 1.5 mm CA</text>
+<text x="110.0" y="960.0" font-size="13" font-weight="bold" fill="#000000">A3A</text>
+<text x="180.0" y="960.0" font-size="13" fill="#000000">Carbon steel, Class 300, 1.5 mm CA</text>
+<text x="110.0" y="983.0" font-size="13" font-weight="bold" fill="#000000">A6A</text>
+<text x="180.0" y="983.0" font-size="13" fill="#000000">Carbon steel, Class 600, 1.5 mm CA</text>
+<text x="110.0" y="1006.0" font-size="13" font-weight="bold" fill="#000000">B1A</text>
+<text x="180.0" y="1006.0" font-size="13" fill="#000000">316L stainless steel, Class 150</text>
+<text x="110.0" y="1029.0" font-size="13" font-weight="bold" fill="#000000">D1A</text>
+<text x="180.0" y="1029.0" font-size="13" fill="#000000">Carbon steel ductwork, combustion air and flue gas, near atmospheric</text>
+<text x="110.0" y="1052.0" font-size="13" font-weight="bold" fill="#000000">S1A</text>
+<text x="180.0" y="1052.0" font-size="13" fill="#000000">Carbon steel, Class 150, steam and condensate</text>
+<text x="110.0" y="1075.0" font-size="13" font-weight="bold" fill="#000000">S3A</text>
+<text x="180.0" y="1075.0" font-size="13" fill="#000000">Carbon steel, Class 300, steam and condensate</text>
+<text x="110.0" y="1098.0" font-size="13" font-weight="bold" fill="#000000">W1A</text>
+<text x="180.0" y="1098.0" font-size="13" fill="#000000">Carbon steel, Class 150, water services</text>
+<text x="110.0" y="1121.0" font-size="13" font-weight="bold" fill="#000000">IH</text>
+<text x="180.0" y="1121.0" font-size="13" fill="#000000">Heat conservation</text>
+<text x="110.0" y="1144.0" font-size="13" font-weight="bold" fill="#000000">IP</text>
+<text x="180.0" y="1144.0" font-size="13" fill="#000000">Personnel protection</text>
+<text x="963.3" y="218.0" font-size="18" font-weight="bold" fill="#000000">SYMBOLS</text>
+<line x1="963.3" y1="226.0" x2="1766.7" y2="226.0" stroke="#000000" stroke-width="1"/>
+<g transform="translate(982.879,236) scale(0.848485)" data-symbol="equipment/blower-fan"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><circle xmlns="http://www.w3.org/2000/svg" cx="34" cy="34" r="18" class="pid-bg" fill="#ffffff" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.5">
+    <line x1="34" y1="24" x2="34" y2="20" />
+    <line x1="44" y1="34" x2="48" y2="34" />
+    <line x1="34" y1="44" x2="34" y2="48" />
+    <line x1="24" y1="34" x2="20" y2="34" />
+    <line x1="41" y1="27" x2="44" y2="24" />
+    <line x1="41" y1="41" x2="44" y2="44" />
+    <line x1="27" y1="41" x2="24" y2="44" />
+    <line x1="27" y1="27" x2="24" y2="24" />
+  </g>
+  <circle xmlns="http://www.w3.org/2000/svg" cx="34" cy="34" r="4" fill="currentColor" stroke="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="4" y1="34" x2="16" y2="34" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="34" y1="16" x2="34" y2="4" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="49" x2="18" y2="62" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="44" y1="49" x2="50" y2="62" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="12" y1="62" x2="56" y2="62" stroke-width="1.6" />
+  <g xmlns="http://www.w3.org/2000/svg" class="pid-flange" stroke-width="2">
+    <line x1="4" y1="29" x2="4" y2="39" />
+    <line x1="29" y1="4" x2="39" y2="4" />
+  </g>
+</g></g>
+<text x="1073.3" y="273.0" font-size="13" fill="#000000">BLOWER FAN</text>
+<g transform="translate(972.098,306) scale(0.329412)" data-symbol="equipment/boiler-watertube"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><rect xmlns="http://www.w3.org/2000/svg" x="36" y="36" width="164" height="124" class="pid-fill" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M22,8 L192,8 A12,16 0 0 1 192,40 L22,40 A12,16 0 0 1 22,8 Z" class="pid-fill" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M136,128 L184,128 A9,11 0 0 1 184,150 L136,150 A9,11 0 0 1 136,128 Z" fill="#ffffff" class="pid-bg" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="114" y1="40" x2="114" y2="144" stroke-width="1.6" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.1">
+    <line x1="132" y1="40" x2="132" y2="128" />
+    <line x1="141" y1="40" x2="141" y2="128" />
+    <line x1="150" y1="40" x2="150" y2="128" />
+    <line x1="159" y1="40" x2="159" y2="128" />
+    <line x1="168" y1="40" x2="168" y2="128" />
+    <line x1="177" y1="40" x2="177" y2="128" />
+    <line x1="186" y1="40" x2="186" y2="128" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="18" y1="24" x2="196" y2="24" />
+  </g>
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,112 C60,100 84,101 108,112 C84,123 60,124 44,112 Z" stroke-width="1.4" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,112 C56,107 70,107 86,112 C70,117 56,117 44,112 Z" stroke-width="1" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="36" y="88" width="8" height="62" stroke-width="1.6" class="pid-bg" fill="#ffffff" />
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="air-in">
+    <line x1="36" y1="96" x2="28" y2="96" />
+    <line class="pid-flange" x1="28" y1="91" x2="28" y2="101" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="fuel-in">
+    <line x1="36" y1="122" x2="28" y2="122" />
+    <line class="pid-flange" x1="28" y1="117" x2="28" y2="127" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="pilot-in">
+    <line x1="36" y1="144" x2="28" y2="144" />
+    <line class="pid-flange" x1="28" y1="139" x2="28" y2="149" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="flue-out">
+    <line x1="200" y1="92" x2="218" y2="92" />
+    <line class="pid-flange" x1="218" y1="87" x2="218" y2="97" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="343.0" font-size="13" fill="#000000">BOILER WATERTUBE</text>
+<g transform="translate(974.733,376) scale(0.373333)" data-symbol="equipment/deaerator"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><path xmlns="http://www.w3.org/2000/svg" d="M40,64 L150,64 A15,31 0 0 1 150,126 L40,126 A15,31 0 0 1 40,64 Z" class="pid-fill" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,64 L44,22 A20,14 0 0 1 84,22 L84,64" class="pid-fill" fill="#ffffff" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="40" y1="86" x2="150" y2="86" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2">
+    <line x1="44" y1="30" x2="72" y2="30" />
+    <line x1="56" y1="38" x2="84" y2="38" />
+    <line x1="44" y1="46" x2="72" y2="46" />
+    <line x1="56" y1="54" x2="84" y2="54" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="vent">
+    <line x1="64" y1="8" x2="64" y2="0" />
+    <line class="pid-flange" x1="59" y1="0" x2="69" y2="0" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="outlet">
+    <line x1="112" y1="126" x2="112" y2="142" />
+    <line class="pid-flange" x1="107" y1="142" x2="117" y2="142" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="413.0" font-size="13" fill="#000000">DEAERATOR</text>
+<g transform="translate(991.533,446) scale(0.373333)" data-symbol="equipment/economizer"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><rect xmlns="http://www.w3.org/2000/svg" x="15" y="18" width="60" height="114" class="pid-fill" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M15,32 L64,32 A6,6 0 0 1 64,44 L26,44 A6,6 0 0 0 26,56 L64,56 A6,6 0 0 1 64,68 L26,68 A6,6 0 0 0 26,80 L64,80 A6,6 0 0 1 64,92 L26,92 A6,6 0 0 0 26,104 L64,104 A6,6 0 0 1 64,116 L15,116" stroke-width="1.4" />
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="gas-in">
+    <line x1="45" y1="132" x2="45" y2="146" />
+    <line class="pid-flange" x1="40" y1="146" x2="50" y2="146" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="gas-out">
+    <line x1="45" y1="18" x2="45" y2="4" />
+    <line class="pid-flange" x1="40" y1="4" x2="50" y2="4" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="water-in">
+    <line x1="15" y1="32" x2="4" y2="32" />
+    <line class="pid-flange" x1="4" y1="27" x2="4" y2="37" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="water-out">
+    <line x1="15" y1="116" x2="4" y2="116" />
+    <line class="pid-flange" x1="4" y1="111" x2="4" y2="121" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="483.0" font-size="13" fill="#000000">ECONOMIZER</text>
+<g transform="translate(972.167,516) scale(0.583333)" data-symbol="equipment/exchanger-shell-tube"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><rect xmlns="http://www.w3.org/2000/svg" x="14" y="22" width="100" height="52" class="pid-fill" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="32" y1="22" x2="32" y2="74" stroke-width="1.4" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M32,36 L96,36 A9,12 0 0 1 96,60 L32,60" stroke-width="1.4" />
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="tube-in">
+    <line x1="4" y1="34" x2="14" y2="34" />
+    <line class="pid-flange" x1="4" y1="29" x2="4" y2="39" stroke-width="2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="tube-out">
+    <line x1="4" y1="62" x2="14" y2="62" />
+    <line class="pid-flange" x1="4" y1="57" x2="4" y2="67" stroke-width="2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="shell-in">
+    <line x1="50" y1="22" x2="50" y2="10" />
+    <line class="pid-flange" x1="45" y1="10" x2="55" y2="10" stroke-width="2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="shell-out">
+    <line x1="92" y1="74" x2="92" y2="86" />
+    <line class="pid-flange" x1="87" y1="86" x2="97" y2="86" stroke-width="2" />
+  </g>
+</g></g>
+<text x="1073.3" y="553.0" font-size="13" fill="#000000">EXCHANGER SHELL TUBE</text>
+<g transform="translate(982.879,586) scale(0.848485)" data-symbol="equipment/pump-centrifugal"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><circle xmlns="http://www.w3.org/2000/svg" cx="34" cy="34" r="18" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="4" y1="34" x2="16" y2="34" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="34" y1="16" x2="34" y2="4" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="49" x2="18" y2="62" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="44" y1="49" x2="50" y2="62" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="12" y1="62" x2="56" y2="62" stroke-width="1.6" />
+  <g xmlns="http://www.w3.org/2000/svg" class="pid-flange" stroke-width="2">
+    <line x1="4" y1="29" x2="4" y2="39" />
+    <line x1="29" y1="4" x2="39" y2="4" />
+  </g>
+</g></g>
+<text x="1073.3" y="623.0" font-size="13" fill="#000000">PUMP CENTRIFUGAL</text>
+<g transform="translate(983.133,656) scale(0.7)" data-symbol="equipment/pump-metering"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><circle xmlns="http://www.w3.org/2000/svg" cx="36" cy="40" r="18" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="40" x2="6" y2="40" stroke-width="1.6" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="2" y="34" width="4" height="12" class="pid-bg" fill="#ffffff" stroke-width="1.2" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,58 L60,30" stroke-width="1.2" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M55,31 L60,30 L60,35" stroke-width="1.2" />
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="discharge">
+    <line x1="36" y1="22" x2="36" y2="4" />
+    <line class="pid-flange" x1="31" y1="4" x2="41" y2="4" stroke-width="2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="suction">
+    <line x1="36" y1="58" x2="36" y2="76" />
+    <line class="pid-flange" x1="31" y1="76" x2="41" y2="76" stroke-width="2" />
+  </g>
+</g></g>
+<text x="1073.3" y="693.0" font-size="13" fill="#000000">PUMP METERING</text>
+<g transform="translate(1000.7,726) scale(0.254545)" data-symbol="equipment/stack"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><path xmlns="http://www.w3.org/2000/svg" d="M20,10 L40,10 L46,200 L14,200 Z" class="pid-fill" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="8" y1="206" x2="52" y2="206" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="200" x2="14" y2="206" stroke-width="1.6" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="46" y1="200" x2="46" y2="206" stroke-width="1.6" />
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="inlet">
+    <line x1="15" y1="180" x2="4" y2="180" />
+    <line class="pid-flange" x1="4" y1="175" x2="4" y2="185" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="763.0" font-size="13" fill="#000000">STACK</text>
+<g transform="translate(985.933,796) scale(0.430769)" data-symbol="equipment/tank-atmospheric"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><path xmlns="http://www.w3.org/2000/svg" d="M17,34 L52,16 L87,34 L87,118 L17,118 Z" class="pid-fill" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="17" y1="34" x2="87" y2="34" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1" stroke-dasharray="6,4" class="pid-aid">
+    <line x1="17" y1="70" x2="87" y2="70" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="top">
+    <line x1="52" y1="16" x2="52" y2="10" />
+    <line class="pid-flange" x1="47" y1="10" x2="57" y2="10" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="bottom">
+    <line x1="52" y1="118" x2="52" y2="124" />
+    <line class="pid-flange" x1="47" y1="124" x2="57" y2="124" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="side">
+    <line x1="87" y1="50" x2="95" y2="50" />
+    <line class="pid-flange" x1="95" y1="45" x2="95" y2="55" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="833.0" font-size="13" fill="#000000">TANK ATMOSPHERIC</text>
+<g transform="translate(991.943,866) scale(0.341463)" data-symbol="equipment/vessel-vertical"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2.2"><path xmlns="http://www.w3.org/2000/svg" d="M12,32 A30,15 0 0 1 72,32 L72,132 A30,15 0 0 1 12,132 Z" class="pid-fill" fill="#ffffff" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="0.9" stroke-dasharray="5,4" class="pid-aid">
+    <line x1="12" y1="32" x2="72" y2="32" />
+    <line x1="12" y1="132" x2="72" y2="132" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="top">
+    <line x1="42" y1="17" x2="42" y2="6" />
+    <line class="pid-flange" x1="37" y1="6" x2="47" y2="6" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="bottom">
+    <line x1="42" y1="147" x2="42" y2="158" />
+    <line class="pid-flange" x1="37" y1="158" x2="47" y2="158" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="side-upper">
+    <line x1="72" y1="58" x2="84" y2="58" />
+    <line class="pid-flange" x1="84" y1="53" x2="84" y2="63" stroke-width="2.2" />
+  </g>
+  <g xmlns="http://www.w3.org/2000/svg" data-nozzle="side-lower">
+    <line x1="72" y1="110" x2="84" y2="110" />
+    <line class="pid-flange" x1="84" y1="105" x2="84" y2="115" stroke-width="2.2" />
+  </g>
+</g></g>
+<text x="1073.3" y="903.0" font-size="13" fill="#000000">VESSEL VERTICAL</text>
+<g transform="translate(969.933,946.4) scale(1.6)" data-symbol="valves/actuators/diaphragm"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="16" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M12,16 A12,12 0 0 1 36,16 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="973.0" font-size="13" fill="#000000">CONTROL VALVE (DIAPHRAGM ACTUATOR)</text>
+<g transform="translate(980.333,1006) scale(1.16667)" data-symbol="valves/bodies/ball"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="1043.0" font-size="13" fill="#000000">BALL VALVE</text>
+<g transform="translate(980.333,1076) scale(1.16667)" data-symbol="valves/bodies/butterfly"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="20" y1="26" x2="28" y2="38" stroke-width="1.8" />
+</g></g>
+<text x="1073.3" y="1113.0" font-size="13" fill="#000000">BUTTERFLY VALVE</text>
+<g transform="translate(980.333,1146) scale(1.16667)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="1183.0" font-size="13" fill="#000000">GATE VALVE</text>
+<g transform="translate(980.333,1216) scale(1.16667)" data-symbol="valves/bodies/globe"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="5" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1073.3" y="1253.0" font-size="13" fill="#000000">GLOBE VALVE</text>
+<g transform="translate(980.333,1286) scale(1.16667)" data-symbol="valves/bodies/plug"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="20" y="26" width="8" height="12" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="1323.0" font-size="13" fill="#000000">PLUG VALVE</text>
+<g transform="translate(980.333,1356) scale(1.16667)" data-symbol="valves/check"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="31" y2="28.6" stroke-width="2.6" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2" class="pid-aid">
+    <line x1="16" y1="11" x2="30" y2="11" />
+    <path d="M27,8 L32,11 L27,14" fill="none" />
+  </g>
+</g></g>
+<text x="1073.3" y="1393.0" font-size="13" fill="#000000">CHECK VALVE (SWING)</text>
+<g transform="translate(980.333,1426) scale(1.16667)" data-symbol="valves/check-lift"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="27" y1="25" x2="27" y2="39" stroke-width="2.6" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2" class="pid-aid">
+    <line x1="16" y1="11" x2="30" y2="11" />
+    <path d="M27,8 L32,11 L27,14" fill="none" />
+  </g>
+</g></g>
+<text x="1073.3" y="1463.0" font-size="13" fill="#000000">CHECK VALVE (LIFT)</text>
+<g transform="translate(980.333,1496) scale(1.16667)" data-symbol="valves/regulator-self-contained"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="5" fill="currentColor" stroke="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="24" y2="18" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M13,18 A11,11 0 0 1 35,18 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="7" x2="24" y2="3" stroke-width="1.4" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="19" y1="3" x2="29" y2="3" stroke-width="1.4" />
+</g></g>
+<text x="1073.3" y="1533.0" font-size="13" fill="#000000">REGULATOR SELF CONTAINED</text>
+<g transform="translate(989.667,1566) scale(0.717949)" data-symbol="valves/relief-psv"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M15,70 L37,70 L26,50 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M46,39 L46,61 L26,50 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="26" y1="50" x2="26" y2="44" />
+  <polyline xmlns="http://www.w3.org/2000/svg" points="26,44 32,41 20,37 32,33 20,29 26,25" stroke-linejoin="round" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="26" y1="25" x2="26" y2="16" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="17" y1="16" x2="35" y2="16" />
+</g></g>
+<text x="1073.3" y="1603.0" font-size="13" fill="#000000">PRESSURE SAFETY VALVE</text>
+<g transform="translate(980.333,1636) scale(1.16667)" data-symbol="valves/stop-check"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="5" fill="currentColor" stroke="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="32" x2="30" y2="28.5" stroke-width="2.4" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2" class="pid-aid">
+    <line x1="30" y1="11" x2="42" y2="11" />
+    <path d="M39,8 L44,11 L39,14" fill="none" />
+  </g>
+</g></g>
+<text x="1073.3" y="1673.0" font-size="13" fill="#000000">STOP CHECK</text>
+<g transform="translate(989.667,1706) scale(1.16667)" data-symbol="fittings/blind-flange"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="18" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="22" x2="18" y2="42" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="22" x2="22" y2="42" stroke-width="3" />
+</g></g>
+<text x="1073.3" y="1743.0" font-size="13" fill="#000000">BLIND FLANGE</text>
+<g transform="translate(994.333,1776) scale(1.16667)" data-symbol="fittings/cap"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="9" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M9,26 A6,6 0 0 1 9,38 Z" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1073.3" y="1813.0" font-size="13" fill="#000000">CAP</text>
+<g transform="translate(989.667,1846) scale(1.16667)" data-symbol="fittings/plug"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="16" y="26" width="7" height="12" fill="currentColor" stroke="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="23" y1="29" x2="27" y2="29" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="23" y1="35" x2="27" y2="35" />
+</g></g>
+<text x="1073.3" y="1883.0" font-size="13" fill="#000000">PLUG</text>
+<g transform="translate(980.333,1916) scale(1.16667)" data-symbol="fittings/reducer-concentric"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="32" y1="32" x2="44" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M16,22 L32,27 L32,37 L16,42 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="1953.0" font-size="13" fill="#000000">REDUCER CONCENTRIC</text>
+<g transform="translate(980.333,1986) scale(1.16667)" data-symbol="fittings/reducer-eccentric"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="16" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="32" y1="32" x2="44" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M16,22 L32,22 L32,36 L16,42 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1073.3" y="2023.0" font-size="13" fill="#000000">REDUCER, ECCENTRIC FLAT ON TOP (FOT)</text>
+<text x="1816.7" y="218.0" font-size="18" font-weight="bold" fill="#000000">SYMBOLS (CONT.)</text>
+<line x1="1816.7" y1="226.0" x2="2620.0" y2="226.0" stroke="#000000" stroke-width="1"/>
+<g transform="translate(1833.67,236) scale(1.16667)" data-symbol="fittings/restriction-orifice"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="22" x2="24" y2="42" stroke-width="2.2" />
+</g></g>
+<text x="1926.7" y="273.0" font-size="13" fill="#000000">RESTRICTION ORIFICE</text>
+<g transform="translate(1843,306) scale(1.16667)" data-symbol="fittings/sample-point"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="16" y1="4" x2="16" y2="24" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M10,24 L22,24 L16,34 Z" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="16" cy="40" r="2" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1926.7" y="343.0" font-size="13" fill="#000000">SAMPLE POINT</text>
+<g transform="translate(1833.67,376) scale(1.16667)" data-symbol="fittings/spec-break"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="18" x2="24" y2="44" stroke-width="2" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M24,18 L33,21.5 L24,25 Z" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1926.7" y="413.0" font-size="13" fill="#000000">SPEC BREAK</text>
+<g transform="translate(1833.67,446) scale(1.16667)" data-symbol="fittings/spectacle-blind"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="33" cy="32" r="6" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="19" cy="32" r="6" fill="currentColor" stroke="none" />
+</g></g>
+<text x="1926.7" y="483.0" font-size="13" fill="#000000">SPECTACLE BLIND</text>
+<g transform="translate(1835.82,516) scale(1.07692)" data-symbol="fittings/strainer"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M20,32 L34,32 L27,46 Z" class="pid-bg" fill="#ffffff" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2">
+    <line x1="23" y1="37" x2="31" y2="37" />
+    <line x1="25" y1="41" x2="29" y2="41" />
+  </g>
+</g></g>
+<text x="1926.7" y="553.0" font-size="13" fill="#000000">Y STRAINER</text>
+<g transform="translate(1833.67,586) scale(1.16667)" data-symbol="fittings/strainer-temporary"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="14" y1="24" x2="14" y2="40" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="34" y1="24" x2="34" y2="40" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M14,25 L30,32 L14,39" stroke-width="1.2" stroke-dasharray="2.6,1.8" />
+</g></g>
+<text x="1926.7" y="623.0" font-size="13" fill="#000000">TEMPORARY (CONE) STRAINER</text>
+<g transform="translate(1837.67,660) scale(1.6)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="1926.7" y="693.0" font-size="13" fill="#000000">DCS FUNCTION, SHARED DISPLAY</text>
+<g transform="translate(1837.67,730) scale(1.6)" data-symbol="instruments/bubble-field"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="763.0" font-size="13" fill="#000000">INSTRUMENT, FIELD MOUNTED</text>
+<g transform="translate(1833.67,796) scale(1.47368)" data-symbol="instruments/bubble-sis"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="36" height="36" class="pid-bg" fill="#ffffff" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="4" y="4" width="30" height="30" stroke-width="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M4,19 L19,4 L34,19 L19,34 Z" />
+</g></g>
+<text x="1926.7" y="833.0" font-size="13" fill="#000000">SAFETY INSTRUMENTED FUNCTION</text>
+<g transform="translate(1833.67,866) scale(1.16667)" data-symbol="instruments/flowmeter-magnetic"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="12" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="36" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="22" x2="24" y2="6" stroke-width="1.2" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff" />
+  <text xmlns="http://www.w3.org/2000/svg" x="24" y="36" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" stroke="none">M</text>
+</g></g>
+<text x="1926.7" y="903.0" font-size="13" fill="#000000">FLOWMETER MAGNETIC</text>
+<g transform="translate(1833.67,936) scale(1.16667)" data-symbol="instruments/flowmeter-venturi"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="12" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="36" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="22" x2="24" y2="6" stroke-width="1.2" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M12,24 L20,30 L28,30 L36,24 M12,40 L20,34 L28,34 L36,40" stroke-width="1.2" />
+</g></g>
+<text x="1926.7" y="973.0" font-size="13" fill="#000000">FLOWMETER VENTURI</text>
+<g transform="translate(1833.67,1006) scale(1.47368)" data-symbol="instruments/interlock"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><path xmlns="http://www.w3.org/2000/svg" d="M1,19 L19,1 L37,19 L19,37 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="1043.0" font-size="13" fill="#000000">INTERLOCK (CAUSE AND EFFECT)</text>
+<g transform="translate(1833.67,1076) scale(1.16667)" data-symbol="instruments/orifice-plate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="21" y1="24" x2="21" y2="40" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="27" y1="24" x2="27" y2="40" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="44" stroke-width="2.4" />
+  <g xmlns="http://www.w3.org/2000/svg" stroke-width="1.2">
+    <line x1="15" y1="32" x2="15" y2="6" />
+    <line x1="33" y1="32" x2="33" y2="6" />
+  </g>
+</g></g>
+<text x="1926.7" y="1113.0" font-size="13" fill="#000000">ORIFICE PLATE</text>
+<g transform="translate(1833.67,1146) scale(1.16667)" data-symbol="instruments/thermowell"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M20,14 L28,14 L26,36 L22,36 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="1183.0" font-size="13" fill="#000000">THERMOWELL</text>
+<g transform="translate(1840.67,1216) scale(0.875)" data-symbol="sheet/battery-limit"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="4" x2="24" y2="60" stroke-width="1.3" stroke-dasharray="9,3,2,3" />
+</g></g>
+<text x="1926.7" y="1253.0" font-size="13" fill="#000000">BATTERY LIMIT</text>
+<g transform="translate(1816.67,1298.42) scale(0.865385)" data-symbol="sheet/offpage"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="1323.0" font-size="13" fill="#000000">OFF-PAGE CONNECTOR, PROCESS</text>
+<g transform="translate(1816.67,1369) scale(1.25)" data-symbol="sheet/offpage-signal"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
+</g></g>
+<text x="1926.7" y="1393.0" font-size="13" fill="#000000">OFF-PAGE CONNECTOR, SIGNAL</text>
+<g transform="translate(1816.67,1438.42) scale(0.865385)" data-symbol="sheet/offpage-utility"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="11" y1="6" x2="11" y2="30" />
+</g></g>
+<text x="1926.7" y="1463.0" font-size="13" fill="#000000">OFF-PAGE CONNECTOR, UTILITY</text>
+<text x="1816.7" y="1532.0" font-size="18" font-weight="bold" fill="#000000">ABBREVIATIONS</text>
+<line x1="1816.7" y1="1540.0" x2="2620.0" y2="1540.0" stroke="#000000" stroke-width="1"/>
+<text x="1816.7" y="1558.0" font-size="13" font-weight="bold" fill="#000000">CSO</text>
+<text x="1896.7" y="1558.0" font-size="13" fill="#000000">car-sealed open</text>
+<text x="1816.7" y="1581.0" font-size="13" font-weight="bold" fill="#000000">LC</text>
+<text x="1896.7" y="1581.0" font-size="13" fill="#000000">locked closed</text>
+<text x="1816.7" y="1604.0" font-size="13" font-weight="bold" fill="#000000">LO</text>
+<text x="1896.7" y="1604.0" font-size="13" fill="#000000">locked open</text>
+<text x="1816.7" y="1627.0" font-size="13" font-weight="bold" fill="#000000">NC</text>
+<text x="1896.7" y="1627.0" font-size="13" fill="#000000">normally closed</text>
+<text x="1816.7" y="1650.0" font-size="13" font-weight="bold" fill="#000000">FC</text>
+<text x="1896.7" y="1650.0" font-size="13" fill="#000000">fail closed</text>
+<text x="1816.7" y="1673.0" font-size="13" font-weight="bold" fill="#000000">FO</text>
+<text x="1896.7" y="1673.0" font-size="13" fill="#000000">fail open</text>
+<text x="1816.7" y="1696.0" font-size="13" font-weight="bold" fill="#000000">BL</text>
+<text x="1896.7" y="1696.0" font-size="13" fill="#000000">battery limit</text>
+<text x="1816.7" y="1719.0" font-size="13" font-weight="bold" fill="#000000">TEMP</text>
+<text x="1896.7" y="1719.0" font-size="13" fill="#000000">temporary strainer</text>
+<text x="1816.7" y="1742.0" font-size="13" font-weight="bold" fill="#000000">SET</text>
+<text x="1896.7" y="1742.0" font-size="13" fill="#000000">relief set pressure</text>
+<text x="1816.7" y="1765.0" font-size="13" font-weight="bold" fill="#000000">SIS</text>
+<text x="1896.7" y="1765.0" font-size="13" fill="#000000">safety instrumented system</text>
+<text x="1816.7" y="1788.0" font-size="13" font-weight="bold" fill="#000000">NTS</text>
+<text x="1896.7" y="1788.0" font-size="13" fill="#000000">not to scale</text>
+<text x="1816.7" y="1811.0" font-size="13" font-weight="bold" fill="#000000">FOT</text>
+<text x="1896.7" y="1811.0" font-size="13" fill="#000000">flat on top</text>
+<text x="1816.7" y="1834.0" font-size="13" font-weight="bold" fill="#000000">FOB</text>
+<text x="1896.7" y="1834.0" font-size="13" fill="#000000">flat on bottom</text>
+<text x="1816.7" y="1857.0" font-size="13" font-weight="bold" fill="#000000">HOLD</text>
+<text x="1896.7" y="1857.0" font-size="13" fill="#000000">unresolved item, see holds</text>
+<text x="1816.7" y="1908.0" font-size="18" font-weight="bold" fill="#000000">INSTRUMENT LETTERS</text>
+<line x1="1816.7" y1="1916.0" x2="2620.0" y2="1916.0" stroke="#000000" stroke-width="1"/>
+<text x="1816.7" y="1934.0" font-size="12" font-weight="bold" fill="#000000">FIRST</text>
+<text x="1896.7" y="1934.0" font-size="12" fill="#000000">A analysis, B burner/flame, F flow, L level, P pressure, T temperature, X unclassified</text>
+<text x="1816.7" y="1956.0" font-size="12" font-weight="bold" fill="#000000">THEN</text>
+<text x="1896.7" y="1956.0" font-size="12" fill="#000000">C control, E primary element, G glass/gauge, H high, I indicate, L light/low, S switch, T transmit, V</text>
+<text x="1896.7" y="1972.0" font-size="12" fill="#000000">valve/damper, Y relay/compute/convert</text>
+<g data-furniture="title-block"><rect x="2700" y="1820" width="620" height="300" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+<line x1="2700" y1="1880" x2="3320" y2="1880" stroke="#000000" stroke-width="1"/>
+<line x1="2700" y1="1980" x2="3320" y2="1980" stroke="#000000" stroke-width="1"/>
+<line x1="2700" y1="2040" x2="3320" y2="2040" stroke="#000000" stroke-width="1"/>
+<text x="2716" y="1846" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">PROJECT</text>
+<text x="2716" y="1870" font-size="18" font-weight="bold" fill="#000000" text-anchor="start">Example plant</text>
+<text x="2716" y="1906" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">TITLE</text>
+<text x="2716" y="1932" font-size="20" font-weight="bold" fill="#000000" text-anchor="start">LEGEND AND DRAWING INDEX</text>
+<text x="2712" y="2002" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">DRAWING NO.</text>
+<text x="2712" y="2028" font-size="18" font-weight="bold" fill="#000000" text-anchor="start" data-title-field="drawing">P&amp;ID-000</text>
+<line x1="2906.67" y1="1980" x2="2906.67" y2="2040" stroke="#000000" stroke-width="1"/>
+<text x="2918.67" y="2002" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">SHEET</text>
+<text x="2918.67" y="2028" font-size="18" font-weight="bold" fill="#000000" text-anchor="start" data-title-field="sheet">1 OF 9</text>
+<line x1="3113.33" y1="1980" x2="3113.33" y2="2040" stroke="#000000" stroke-width="1"/>
+<text x="3125.33" y="2002" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">REV</text>
+<text x="3125.33" y="2028" font-size="18" font-weight="bold" fill="#000000" text-anchor="start" data-title-field="rev">A</text>
+<text x="2712" y="2064" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">SCALE  NTS</text>
+<text x="2918.67" y="2064" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">DATE  2026-12-08</text>
+<text x="3010" y="2102" font-size="20" font-weight="bold" fill="#000000" text-anchor="middle">NOT FOR CONSTRUCTION</text>
+</g>
+<g data-furniture="revisions"><rect x="2700" y="1712" width="620" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="2708" y="1732" font-size="11" font-weight="bold" fill="#000000" text-anchor="start">REV</text>
+<text x="2768" y="1732" font-size="11" font-weight="bold" fill="#000000" text-anchor="start">DATE</text>
+<line x1="2760" y1="1712" x2="2760" y2="1820" stroke="#000000" stroke-width="1"/>
+<text x="2878" y="1732" font-size="11" font-weight="bold" fill="#000000" text-anchor="start">DESCRIPTION</text>
+<line x1="2870" y1="1712" x2="2870" y2="1820" stroke="#000000" stroke-width="1"/>
+<text x="3178" y="1732" font-size="11" font-weight="bold" fill="#000000" text-anchor="start">BY</text>
+<line x1="3170" y1="1712" x2="3170" y2="1820" stroke="#000000" stroke-width="1"/>
+<text x="3253" y="1732" font-size="11" font-weight="bold" fill="#000000" text-anchor="start">CHK</text>
+<line x1="3245" y1="1712" x2="3245" y2="1820" stroke="#000000" stroke-width="1"/>
+<line x1="2700" y1="1742" x2="3320" y2="1742" stroke="#000000" stroke-width="1"/>
+<text x="2708" y="1760" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">A</text>
+<text x="2768" y="1760" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">2026-12-08</text>
+<text x="2878" y="1760" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">Issued for review</text>
+<text x="3178" y="1760" font-size="12" font-weight="normal" fill="#000000" text-anchor="start">Claude</text>
+<text x="3253" y="1760" font-size="12" font-weight="normal" fill="#000000" text-anchor="start"></text>
+</g>
+<g data-furniture="notes">
+<text x="2720" y="120" font-size="15" font-weight="bold" fill="#000000" text-anchor="start">NOTES</text>
+<text x="2720" y="146" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">1. Symbols and codes shown are those used on this set.</text>
+<text x="2720" y="171" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">2. Line numbers per the line number key.</text>
+</g>
+</svg>

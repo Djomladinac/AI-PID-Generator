@@ -85,7 +85,7 @@ EquipmentKind = Literal[
     "vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
     "air-cooler", "pump-centrifugal", "pump-pd", "compressor", "blower", "filter", "heater",
     "agitator", "package", "sphere", "scrubber", "cooling-tower", "vacuum-pump", "turbine", "motor",
-    "silo", "bin", "conveyor", "dryer", "other",
+    "silo", "bin", "conveyor", "dryer", "boiler", "stack", "other",
 ]
 
 #: Roles whose items hang off the line instead of sitting in the flow path.
@@ -94,7 +94,7 @@ SIDE_ROLES = frozenset({"bleed", "drain", "vent", "test", "root", "sample"})
 SIDE_KINDS = frozenset({"tap", "thermowell"})
 #: Equipment that contains pressure and so needs a relief path, vents and drains.
 VESSEL_KINDS = frozenset({"vessel", "drum", "column", "reactor", "tank", "exchanger", "reboiler", "condenser",
-                          "sphere", "scrubber"})
+                          "sphere", "scrubber", "boiler"})
 PUMP_KINDS = frozenset({"pump-centrifugal", "pump-pd"})
 
 
@@ -280,7 +280,8 @@ class Loop(_M):
     final: list[str] = Field(description="Tags of final elements: control valves, VFDs, dampers")
     master: Optional[str] = Field(None, description="Loop id whose output is this loop's setpoint")
     offpage: dict[str, Point] = Field({}, description="Layout: where the signal off-page connector goes beside an "
-                                                     "instrument or valve whose partner is on another sheet, by its tag")
+                                                     "instrument or valve whose partner is on another sheet, by its tag, "
+                                                     "or by connector name 'A>B:to' / 'A>B:from' for one connector alone")
     note: Optional[str] = None
     basis: list[Basis] = []
 
@@ -293,7 +294,8 @@ class Interlock(_M):
     note: Optional[str] = None
     sheet: Optional[str] = Field(None, description="Sheet for the interlock; default: its first cause's sheet")
     at: Optional[Point] = Field(None, description="Layout: centre of the interlock diamond")
-    offpage: dict[str, Point] = Field({}, description="Layout: signal off-page connector positions by local tag")
+    offpage: dict[str, Point] = Field({}, description="Layout: signal off-page connector positions by local tag, "
+                                                     "or by connector name ('CAUSE>I-1:from', 'I-1>EFFECT:to') for one connector alone")
 
 
 class Revision(_M):

@@ -41,8 +41,13 @@ def test_bare_bodies_have_no_stem_left_in_the_air(sid):
 
 
 def test_composed_valve_has_its_stem():
+    # One unbroken stroke from the body centre up into the actuator, with its own stroke set so
+    # it can never render as a marker, an arrow or nothing at all.
+    import re
     markup = symbols.compose("valves/bodies/globe", "valves/actuators/diaphragm")
-    assert '<line x1="24" y1="32" x2="24" y2="20"/>' in markup
+    stems = re.findall(r'<line x1="24" y1="32" x2="24" y2="([\d.]+)" stroke="[^"]+" stroke-width="[\d.]+" data-stem="1"/>', markup)
+    assert len(stems) == 1, markup
+    assert float(stems[0]) <= 16, "the stem must reach the actuator, not stop short of it"
 
 
 def test_globe_seat_is_solid_and_ball_is_hollow():

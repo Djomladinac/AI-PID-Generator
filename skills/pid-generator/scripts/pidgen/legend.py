@@ -19,7 +19,7 @@ from __future__ import annotations
 from typing import Optional
 
 from . import furniture, symbols
-from .draw import BLUE, CYAN, GREEN, INK, PID, RUST, SIG, SUB, esc, text_width
+from .draw import BLUE, INK, PID, SIG, SUB, esc, text_width
 from .isa import ISA_FUNCTIONS, ISA_MEASURED, ISA_VARIABLE_MODIFIERS, parse_isa_tag
 from .model import PidModel
 from .profile import Profile
@@ -162,18 +162,10 @@ def build_legend(model: PidModel, profile: Profile, number: str, sheet_no: int, 
     for n, title in index:
         c.row(n, title, key_w=130)
     c.heading("LINE TYPES")
-    fluids = {f.id: f for f in model.fluids}
     kinds = []
-    for ln in model.lines:
-        f = fluids.get(ln.fluid)
-        if f and f.phase in ("steam", "condensate"):
-            kinds.append(("steam", RUST, False, "steam and condensate"))
-        elif f and f.utility and f.phase == "gas":
-            kinds.append(("gas", GREEN, False, "utility gas (nitrogen, air)"))
-        elif f and f.utility:
-            kinds.append(("water", CYAN, False, "utility liquid (water)"))
-        else:
-            kinds.append(("process", BLUE, False, "process line"))
+    # Every pipe is drawn the same black line; the fluid is in the line number, not a colour.
+    if model.lines:
+        kinds.append(("process", BLUE, False, "process or utility line"))
     if model.loops or model.interlocks:
         kinds.append(("signal", SIG, True, "electric or software signal"))
     shown = []
@@ -221,19 +213,9 @@ def build_legend(model: PidModel, profile: Profile, number: str, sheet_no: int, 
         d.add(f'<text x="{c.x + 110:.1f}" y="{c.y + cell / 2 - 6:.1f}" font-size="13" fill="{INK}">'
               f'{esc(_label(sid).upper())}</text>')
         c.y += cell
-    c = cols[2] if col < 2 else cols[2]
-
     items = [it for ln in model.lines for it in ln.items] + [it for e in model.equipment for n in e.nozzles for it in n.items]
     pos = sorted({it.position for it in items if it.position})
     fails = sorted({it.fail for it in items if it.fail})
-    c.heading("ABBREVIATIONS")
-    for k in pos:
-        c.row(k, POSITIONS[k], key_w=80)
-    for k in fails:
-        c.row(k, FAILS[k], key_w=80)
-    for k, v in OTHER.items():
-        c.row(k, v, key_w=80)
-    c.heading("INSTRUMENT LETTERS")
     first, succ = set(), set()
     tags = [i.tag for i in model.instruments] + [it.tag for it in items if it.tag and it.kind != "restriction_orifice"]
     for t in tags:
@@ -245,10 +227,30 @@ def build_legend(model: PidModel, profile: Profile, number: str, sheet_no: int, 
         if rest[:1] in ISA_VARIABLE_MODIFIERS and p.letters[0] != "P" or rest[:1] == "D" and p.letters[0] == "P":
             rest = rest[1:]
         succ.update(rest)
-    c.row("FIRST", ", ".join(f"{L} {ISA_MEASURED.get(L, '?')}" for L in sorted(first)), key_w=80, size=12)
-    c.row("THEN", ", ".join(f"{L} {ISA_FUNCTIONS.get(L, '?')}" for L in sorted(succ)), key_w=80, size=12)
+
+    def codes(c):
+        c.heading("ABBREVIATIONS")
+        for k in pos:
+            c.row(k, POSITIONS[k], key_w=80)
+        for k in fails:
+            c.row(k, FAILS[k], key_w=80)
+        for k, v in OTHER.items():
+            c.row(k, v, key_w=80)
+        c.heading("INSTRUMENT LETTERS")
+        c.row("FIRST", ", ".join(f"{L} {ISA_MEASURED.get(L, '?')}" for L in sorted(first)), key_w=80, size=12)
+        c.row("THEN", ", ".join(f"{L} {ISA_FUNCTIONS.get(L, '?')}" for L in sorted(succ)), key_w=80, size=12)
+
+    # Abbreviations and letters go under the symbols when they fit there, else under the line number key.
+    class _Dry:
+        def add(self, _):
+            pass
+    probe = _Col(_Dry(), cols[2].x, 0.0, cols[2].w, 0.0)
+    codes(probe)
+    need = probe.y
+    c = next((k for k in (cols[2], cols[0]) if k.y + need <= k.bottom), cols[2])
+    codes(c)
     if c.y > c.bottom:
-        issues.append("legend column 3 overflows the sheet")
+        issues.append("legend: abbreviations and instrument letters overflow the sheet")
 
     tb = furniture.title_block(d, g, project=model.project, title="Legend and drawing index", number=number,
                                sheet_no=sheet_no, sheet_count=sheet_count,

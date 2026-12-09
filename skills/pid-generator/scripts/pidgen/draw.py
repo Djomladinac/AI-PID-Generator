@@ -44,18 +44,26 @@ except ImportError:  # run as a plain script, not as part of the pidgen package
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import symbols
 
-BLUE = "#1d4e89"   # process liquid
-RUST = "#a34a28"   # steam / condensate
-CYAN = "#2a7f8f"   # cooling water
-GREEN = "#3f7a4d"  # gas / nitrogen
-SIG = "#50565f"    # instrument signal
-EQ = "#343a46"     # equipment outline
-INK = "#111418"
-SUB = "#5a6472"
-HAIR = "#b8bec7"
-LIQ = "#dce8f5"
-SHELL = "#f7f8fa"
-RED = "#b02418"
+# The PFD generator colours its lines by fluid. from_pfd reads these to tell the fluids apart on an
+# input PFD; a P&ID is never drawn in them.
+PFD_BLUE = "#1d4e89"   # process liquid
+PFD_RUST = "#a34a28"   # steam / condensate
+PFD_CYAN = "#2a7f8f"   # cooling water
+PFD_GREEN = "#3f7a4d"  # gas / nitrogen
+
+# A P&ID is drawn in black only: lines, arrowheads, signals, symbols, text and the sheet itself.
+# Fluids are told apart by the line number and the legend, never by colour, so a print, a scan or a
+# photocopy loses nothing. The names below are kept so callers say what a stroke is.
+BLACK = "#000000"
+BLUE = RUST = CYAN = GREEN = BLACK   # process, steam, water and gas lines
+SIG = BLACK      # instrument signal
+EQ = BLACK       # equipment outline
+INK = BLACK
+SUB = BLACK
+HAIR = BLACK
+LIQ = "none"
+SHELL = "#ffffff"
+RED = BLACK
 FONTS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 # The sheet supplies these once for every symbol on it; symbols.py strips the
@@ -64,7 +72,7 @@ FONTS = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 # trick inverts under a dark background.
 SHEET_STYLE = ("<style>"
                ".pid-bg{fill:#ffffff}"
-               ".pid-fill{fill:#f7f8fa}"
+               ".pid-fill{fill:#ffffff}"
                ".pid-aid{opacity:.7}"
                ".pid-flange{stroke:currentColor}"
                "</style>")
@@ -386,6 +394,11 @@ class PID:
         bx, by = float(b[0]), float(b[1])
         ad = getattr(a, "dir", "right")
         bd = getattr(b, "dir", "left")
+        # Ends a hair apart are meant to line up: a rounding difference would otherwise leave a jog.
+        if abs(ay - by) < 0.5:
+            ay = by
+        if abs(ax - bx) < 0.5:
+            ax = bx
 
         pts = [(ax, ay)]
         horiz = ad in ("left", "right")
@@ -641,9 +654,7 @@ class PID:
         estimating it - which is why every signal arrow on the first C-201 sheet
         stopped short of its valve.
         """
-        bsx, bsy = symbols.anchor(body, "stem")
-        asx, asy = symbols.anchor(act, "stem")
-        dx, dy = bsx - asx, bsy - asy
+        dx, dy = symbols.actuator_offset(body, act)
         out = {}
         for name, (x, y) in symbols.anchors(act).items():
             if name == "stem":

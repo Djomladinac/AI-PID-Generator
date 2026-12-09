@@ -1,6 +1,8 @@
 # Review: C-201 Depropanizer
 
-Model: `model.json`
+Model: `../examples/c201/model.json`
+**Status: checks clean, visual review open.** 18 close-up(s) in `visual-review.md` are not yet marked clean. Look at each one; `python -m pidgen signoff` must pass before delivery.
+
 
 ## 1. Engineering practices (check_model)
 

@@ -150,6 +150,8 @@ def _read(symbol_id: str) -> dict:
     shell_box = tuple(float(v) for v in sh.split(",")) if sh else None
 
     inherited = {k: root.get(k) for k in _INHERIT if root.get(k) is not None}
+    if "color" in inherited:
+        inherited["color"] = "#000000"  # symbols are drawn black on the sheet, whatever their preview colour
 
     parts = []
     for child in root:
@@ -157,6 +159,7 @@ def _read(symbol_id: str) -> dict:
             continue
         parts.append(ET.tostring(child, encoding="unicode"))
     inner = "".join(parts).replace(f' xmlns:ns0="{SVG_NS}"', "").replace("ns0:", "")
+    inner = inner.replace('fill="#f7f8fa"', 'fill="#ffffff"')  # black on white: no tinted bodies on the sheet
 
     attrs = " ".join(f'{k}="{v}"' for k, v in inherited.items())
     payload = {
@@ -256,18 +259,39 @@ def place(symbol_id: str, at=(0.0, 0.0), scale: float = 1.0,
             f'data-symbol="{symbol_id}"{ex}>{inner}</g>')
 
 
-def compose(body_id: str, actuator_id: str, at=(0.0, 0.0), scale: float = 1.0,
-            gid: str | None = None) -> str:
-    """Stack an actuator on a valve body by matching their stem anchors."""
+#: A visible stem between a valve body and its actuator. Without it the actuator sits on the body
+#: and, once mirrored below a line or turned onto a riser, reads as part of the body.
+STEM_GAP = 10.0
+
+
+def actuator_offset(body_id: str, actuator_id: str) -> tuple[float, float]:
+    """Where compose() puts the actuator's own frame, relative to the body's frame."""
     bx, by = anchor(body_id, "stem")
     ax, ay = anchor(actuator_id, "stem")
-    dx, dy = bx - ax, by - ay
+    return bx - ax, by - ay - STEM_GAP
+
+
+def actuator_anchor(body_id: str, actuator_id: str, name: str) -> tuple[float, float]:
+    """An actuator anchor (the signal point) in the composed valve's frame."""
+    dx, dy = actuator_offset(body_id, actuator_id)
+    x, y = anchor(actuator_id, name)
+    return x + dx, y + dy
+
+
+def compose(body_id: str, actuator_id: str, at=(0.0, 0.0), scale: float = 1.0,
+            gid: str | None = None) -> str:
+    """Stack an actuator on a valve body, STEM_GAP above the body's stem anchor, joined by a stem."""
+    bx, by = anchor(body_id, "stem")
+    dx, dy = actuator_offset(body_id, actuator_id)
     # Bodies carry no stem of their own, because a manual valve is drawn without one. The stem
     # runs from the process centreline up to the stem anchor, under the body so its fill hides
     # the part inside the body.
     a = anchors(body_id)
     cy = next((a[k][1] for k in ("outlet", "port-b", "inlet") if k in a), by + 12)
-    stem = f'<line x1="{bx:g}" y1="{cy:g}" x2="{bx:g}" y2="{by:g}"/>'
+    # Its own stroke: it sits outside the body's styled group, and a line with no stroke
+    # inherits none from the sheet - the stem vanishes and the actuator floats.
+    stem = (f'<line x1="{bx:g}" y1="{cy:g}" x2="{bx:g}" y2="{by - STEM_GAP:g}" '
+            f'stroke="#000000" stroke-width="1.6" data-stem="1"/>')
     inner = (stem + place(body_id) +
              f'<g transform="translate({dx:g},{dy:g})">{load(actuator_id)[0]}</g>')
     tx, ty = at
@@ -668,8 +692,11 @@ def outline(symbol_id: str):
         return _outline_cache[symbol_id]
     root = ET.parse(_path_for(symbol_id)).getroot()
     polys = []
+    # The body is the filled shape; a machine drawn as an opaque casing (a pump) has a
+    # white background shape instead.
+    cls = "pid-fill" if any("pid-fill" in (el.get("class") or "").split() for el in root.iter()) else "pid-bg"
     for el in root.iter():
-        if "pid-fill" not in (el.get("class") or "").split():
+        if cls not in (el.get("class") or "").split():
             continue
         tag = el.tag.rsplit("}", 1)[-1]
         f = lambda k, d=0.0: float(el.get(k, d))  # noqa: E731

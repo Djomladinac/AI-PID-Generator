@@ -58,7 +58,20 @@ in the delivery. A problem left in the drawing must never be dropped silently.
 
 ## 2. What only eyes check
 
-Look at the whole sheet first, then each close-up in `out/review/`.
+Look at the whole sheet first, then each close-up in `out/review/`, at full size, one at a time.
+Record a verdict for each in `out/visual-review.md`; `python -m pidgen signoff out/` will not pass
+until every close-up is `clean` and unchanged since you marked it.
+
+**Defects a reader sees at once (every close-up)**
+- [ ] A signal line running along or through a process line, or disappearing into one.
+- [ ] A valve stem drawn as an arrow, broken, short of the actuator, or missing.
+- [ ] A line, signal or arrow that ends in empty space: every open end carries an arrowhead and
+      says where it goes or comes from; every signal ends on an instrument, actuator or connector.
+- [ ] A fitting (reducer, strainer, check valve) inside an equipment symbol or a pump.
+- [ ] A Y-strainer leg or an eccentric reducer's flat side on the wrong side of the pipe.
+- [ ] Two signals crossing or doubling back near their instrument when moving it would untangle them.
+- [ ] A line drawn unrealistically close to equipment it does not connect to.
+- [ ] Off-page connectors that say "FROM" or "TO": the arrow already says it.
 
 **Overlap sweep (every close-up, every round, before anything else)**
 - [ ] Go across each close-up item by item. Does any valve, cap, plug, blind,

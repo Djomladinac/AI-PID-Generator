@@ -69,6 +69,7 @@ FAMILIES = {f.id: f for f in [
     Family("FAM-VAC", "vacuum systems", frozenset({"vacuum", "rotating"}), None),
     Family("FAM-SOL", "solids and separation", frozenset({"solids", "fouling"}), None),
     Family("DRV", "drivers and accessories", frozenset({"rotating"}), None),
+    Family("FAM-STK", "stacks and flues", frozenset(), None),
 ]}
 
 #: Model equipment kind -> family id. A kind missing here has no family.
@@ -85,6 +86,7 @@ FAMILY_OF_KIND = {
     "vacuum-pump": "FAM-VAC",
     "filter": "FAM-SOL", "dryer": "FAM-SOL", "conveyor": "FAM-SOL",
     "motor": "DRV", "turbine": "DRV", "agitator": "DRV",
+    "boiler": "FAM-FRD", "stack": "FAM-STK",
 }
 
 #: Traits a kind (or a kind and type) adds to or removes from its family's defaults.
@@ -98,6 +100,8 @@ KIND_TRAITS = {
     "bin": {"solids", "-atmospheric-storage"},
     "sphere": {"-atmospheric-storage"},
     "heater/fired": {"combustion", "heat-input"},
+    # A boiler is fired equipment that also holds a water level and a steam space (the steam drum).
+    "boiler": {"liquid-inventory", "gas-space"},
     "heater/electric": {"heat-input"},
     "heater/steam": {"heat-input", "two-fluids"},
 }

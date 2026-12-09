@@ -2,7 +2,7 @@
   "name": "pid-generator symbols",
   "version": "1.1.0",
   "license": "CC0-1.0",
-  "count": 127,
+  "count": 131,
   "frame": {
     "valve_process_line_y": 32,
     "valve_faces_x": [
@@ -99,6 +99,33 @@
         "inlet": [
           4.0,
           34.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/boiler-watertube",
+      "file": "equipment/boiler-watertube.svg",
+      "category": "equipment",
+      "size": [
+        220.0,
+        170.0
+      ],
+      "anchors": {
+        "air-in": [
+          2.0,
+          96.0
+        ],
+        "flue-out": [
+          218.0,
+          92.0
+        ],
+        "fuel-in": [
+          2.0,
+          122.0
+        ],
+        "pilot-in": [
+          2.0,
+          144.0
         ]
       }
     },
@@ -337,6 +364,25 @@
       }
     },
     {
+      "id": "equipment/deaerator",
+      "file": "equipment/deaerator.svg",
+      "category": "equipment",
+      "size": [
+        180.0,
+        150.0
+      ],
+      "anchors": {
+        "outlet": [
+          112.0,
+          142.0
+        ],
+        "vent": [
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
       "id": "equipment/driver-motor",
       "file": "equipment/driver-motor.svg",
       "category": "equipment",
@@ -425,6 +471,33 @@
         "product": [
           156.0,
           92.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/economizer",
+      "file": "equipment/economizer.svg",
+      "category": "equipment",
+      "size": [
+        90.0,
+        150.0
+      ],
+      "anchors": {
+        "gas-in": [
+          45.0,
+          146.0
+        ],
+        "gas-out": [
+          45.0,
+          4.0
+        ],
+        "water-in": [
+          4.0,
+          32.0
+        ],
+        "water-out": [
+          4.0,
+          116.0
         ]
       }
     },
@@ -912,6 +985,21 @@
         "top": [
           60.0,
           4.0
+        ]
+      }
+    },
+    {
+      "id": "equipment/stack",
+      "file": "equipment/stack.svg",
+      "category": "equipment",
+      "size": [
+        60.0,
+        220.0
+      ],
+      "anchors": {
+        "inlet": [
+          4.0,
+          180.0
         ]
       }
     },

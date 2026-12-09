@@ -43,7 +43,7 @@ from pathlib import Path
 from typing import Optional
 
 from . import check_layout
-from .draw import BLUE, CYAN, GREEN, RUST
+from .draw import PFD_BLUE as BLUE, PFD_CYAN as CYAN, PFD_GREEN as GREEN, PFD_RUST as RUST
 from .isa import parse_isa_tag
 from .model import PidModel
 
