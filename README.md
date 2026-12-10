@@ -1,4 +1,4 @@
-# P&ID Generator
+# AI P&ID Generator
 
 By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncanai/) or at [scottduncanai.com](https://scottduncanai.com/).
 
@@ -18,40 +18,34 @@ It answers requests like "turn this PFD into a P&ID", "draw the P&ID for the ref
 
 ## Quick start
 
-No programming is needed. You need [Claude Code](https://code.claude.com/docs/en/overview) (the desktop app or the terminal version) and [Python](https://www.python.org/downloads/) 3.10 or newer (3.12 is the best choice).
+No programming is needed. You need [Claude Code](https://code.claude.com/docs/en/overview) (the desktop app or the terminal version) and [Python](https://www.python.org/downloads/) 3.10 or newer (3.12 is the best choice; on Windows, tick **Add python.exe to PATH** when installing).
 
-**1. Download the skill.** On this page, click the green **Code** button, then **Download ZIP**. Unzip the file.
+**1. Download it.** On this page, click the green **Code** button, then **Download ZIP**. Unzip the file somewhere you keep your work, such as `Documents`.
 
-**2. Install it.** In the unzipped folder, open `skills` and copy the `pid-generator` folder into your personal Claude skills folder:
+**2. Open the folder in Claude Code.** In the desktop app, start a new **Code** session and choose the unzipped folder (`AI-PID-Generator-main`). In the terminal version, open a terminal in that folder and type `claude`.
 
-| System | Skills folder |
-|---|---|
-| Windows | `C:\Users\<your user name>\.claude\skills\` |
-| macOS | `/Users/<your user name>/.claude/skills/` |
+**3. Ask for a P&ID in plain words.** For example:
 
-If the `skills` folder doesn't exist yet, create it. The `.claude` folder is hidden by default: in Windows File Explorer use **View → Show → Hidden items**, and in macOS Finder press **Cmd + Shift + .** to show it.
+> Make a P&ID for a cooling tower with two circulating pumps, one duty and one spare, a side-stream filter and a chemical treatment skid.
 
-**3. Add your files.** Make a new folder for the project and put in it whichever of these you have:
+> Make a P&ID for a water storage tank feeding two transfer pumps, with level control and a high-high level trip.
 
-- a process description: equipment, streams, design conditions, control scheme (a Word file, a PDF or plain text);
-- a PFD drawn by the PFD generator (its `.svg` file);
-- your plant's conventions, if they differ from the defaults: piping classes, the line-number format, your control valve station standard.
+Claude reads the instructions in the folder by itself; there is no need to name the skill. The first time, it installs the Python packages it needs, and it asks your permission before running any command. It then asks up to three questions: the design pressure and temperature basis, the piping classes, and your sparing and control valve station policy. A one-sheet P&ID takes several minutes. A multi-sheet set takes longer, because Claude reviews every sheet and redraws until the checks are clean.
 
-Open that folder in Claude Code: in the desktop app, start a new Code session and choose the folder.
+**4. Find the results.** Each job gets its own folder, `projects/<name>/`. The drawings and everything else are in its `out` folder.
 
-No process at hand? The two worked examples in [`skills/pid-generator/examples/`](skills/pid-generator/examples/) each have a model and the full set of outputs. One is a heated hold tank on one sheet; the other is a depropanizer on three sheets plus a legend.
+Have a process description or a PFD already? Put the file (a Word file, a PDF, plain text, or a PFD generator `.svg`) in the folder and ask Claude to turn it into a P&ID. Add your plant's conventions if they differ from the defaults: piping classes, the line-number format, your control valve station standard.
 
-**4. Ask Claude to design the P&ID.** For example:
-
-> Turn the PFD in this folder into a P&ID. Spared reflux pumps, full control valve stations, and put the reboiler and bottoms pumps on their own sheet.
-
-The skill loads by itself; there is no need to name it. The first time, Claude installs the Python packages it needs, and it asks your permission before running commands. Claude asks up to three questions first: the design pressure and temperature basis, the piping classes, and your sparing and station policy. A one-sheet P&ID takes several minutes. A three-sheet set takes longer, because Claude reviews every sheet and redraws until the checks are clean.
+No process at hand? The four worked examples in [`skills/pid-generator/examples/`](skills/pid-generator/examples/) each have a model and the full set of outputs: a heated hold tank, a depropanizer column, a steam boiler, and a cooling tower with its water treatment and exchangers.
 
 **5. Review the results.** Open `review.md` first: it lists every check result, every assumption and every hold. Then open the PDF set and check it against what you know of the process. Is every pump isolable? Does every relief valve have a path to a safe place? Do the off-page connectors land where they say? Ask follow-ups such as:
 
 > Why is FV-202 fail-open?
 >
 > Add a sample point on the bottoms line and redraw P&ID-103.
+
+
+**Use it from any folder (optional).** To have the skill load in every Claude Code session, not only in this folder, copy `skills/pid-generator` into your personal skills folder: `C:\Users\<your user name>\.claude\skills\` on Windows, `/Users/<your user name>/.claude/skills/` on macOS. The `.claude` folder is hidden: in File Explorer use **View → Show → Hidden items**, in Finder press **Cmd + Shift + .**.
 
 ## How it works
 
@@ -109,7 +103,7 @@ model.json             the plant model everything above is drawn from
 - **DEXPI** is the open exchange standard for P&ID data. The file carries the topology and data, not the graphics. Its report lists what DEXPI 2.0.1 has no place for here, such as valve positions, set pressures and insulation codes, so nothing is lost silently.
 - The drawing standard is ISA-5.1 on ANSI D sheets, with line numbers like `3"-PL-2030-A3A`. The line-number format, service codes, piping classes and station policies are settings in one profile file.
 
-See the worked examples: [`examples/c201/out/`](skills/pid-generator/examples/c201/out/) and [`examples/tk101/out/`](skills/pid-generator/examples/tk101/out/).
+See the worked examples: [`tk101`](skills/pid-generator/examples/tk101/out/) (one sheet), [`c201`](skills/pid-generator/examples/c201/out/) (a column on three sheets), [`b503`](skills/pid-generator/examples/b503/out/) (a boiler on eight sheets) and [`ct601`](skills/pid-generator/examples/ct601/out/) (a cooling water system on three sheets).
 
 ## Tested by reading the drawings back
 
@@ -146,14 +140,16 @@ The P&IDs, lists and DEXPI files are conceptual design documents, marked NOT FOR
 ## Repository layout
 
 ```
+CLAUDE.md                     tells Claude Code where the skill is and how to set it up
+projects/                     your P&ID jobs, one folder each (kept out of git)
 skills/pid-generator/
   SKILL.md                    workflow Claude follows
   references/practices/       the design rulebook: 59 rules with their reasons
   references/                 content checklist, templates, review checklist, symbol index, DEXPI 2.0.1 model files
-  assets/symbols/             126 symbols, each an SVG file with named connection points
+  assets/symbols/             131 symbols, each an SVG file with named connection points
   assets/profiles/            drawing standard settings: ISA-5.1, ANSI D
   scripts/pidgen/             model, rule checks, templates, sheet builder, checks, lists, PDF, DEXPI, PFD reader
-  examples/                   TK-101 (one sheet) and C-201 (three sheets), with all outputs and the round trip
+  examples/                   TK-101, C-201, B-503 and CT-601 with all outputs, and the C-201 round trip
 docs/                         README diagram, the script that draws it, and the design plan
 tests/                        pytest suite: rules, templates, drawing, sets, outputs, PFD reading
 ```

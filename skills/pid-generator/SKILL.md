@@ -9,6 +9,15 @@ This skill is at version 0.1 (milestone 8 of 9). It can **design, check and draw
 
 The design and milestones are in `docs/PLAN.md` at the repository root.
 
+## Setup
+
+The commands below run the `pidgen` package in `scripts/`. Before the first one, check it loads: `python -c "import pidgen"`. If that fails:
+
+- **In the downloaded repository** (a `pyproject.toml` two folders above this file): from that folder, `python -m pip install -e ".[render]"`.
+- **A copy of this skill folder on its own** (for example in `~/.claude/skills/`): `python -m pip install lxml openpyxl pydantic pypdf cairosvg pillow svglib pymupdf`, then run every `python -m pidgen` command with `PYTHONPATH` set to this folder's `scripts/`.
+
+Rendering the PNG, PDF and close-ups uses cairosvg when the native Cairo library is present, and otherwise headless Chrome or Edge. Put each job in its own folder (`projects/<name>/` in the repository), never inside this skill folder.
+
 ## Designing a P&ID model
 
 The model (`model.json`) is the single source of truth. The sheets, the lists and the DEXPI file will all be generated from it. Read `scripts/pidgen/model.py` for the fields, or print the JSON Schema:

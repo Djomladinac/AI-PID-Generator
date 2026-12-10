@@ -17,6 +17,10 @@ skills/pid-generator/examples/*/out/review/
 # loads the in-progress skill from this folder instead of the installed plugin.
 /.claude/
 
+# Your own P&ID jobs stay on your computer; only the folder's README ships
+projects/*
+!projects/README.md
+
 # OS
 .DS_Store
 Thumbs.db
