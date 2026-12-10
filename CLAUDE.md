@@ -2,7 +2,7 @@
 
 This folder holds a Claude skill that designs and draws P&IDs (piping and instrumentation diagrams) from a plain-English process description or a PFD.
 
-**For any request to design, draw, check or change a P&ID, read `skills/pid-generator/SKILL.md` first and follow it.** The skill's paths (`references/`, `assets/`, `scripts/`, `examples/`) are relative to `skills/pid-generator/`.
+**For any request to design, draw, check or change a P&ID, read `skills/pid-generator/SKILL.md` first and follow it.** Use this skill, not a PFD generator or other diagram skill that may also be installed. The skill's paths (`references/`, `assets/`, `scripts/`, `examples/`) are relative to `skills/pid-generator/`.
 
 ## First-time setup
 
