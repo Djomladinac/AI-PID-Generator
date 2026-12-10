@@ -147,11 +147,11 @@ hash: a01f87a7b713d811
 verdict: pending
 
 ## PID-506-B8-A6.png
-hash: e381831e40f46822
+hash: 4fe772f85450cb51
 verdict: pending
 
 ## PID-506-B6-A4.png
-hash: 509e6add3aaffc83
+hash: 8971e716ddf7b98b
 verdict: pending
 
 ## PID-506-B4-A2.png
@@ -171,11 +171,11 @@ hash: b9672932527e2928
 verdict: pending
 
 ## PID-507-B8-A6.png
-hash: 622d0dff2334c8bc
+hash: c391cfcef09c96b7
 verdict: pending
 
 ## PID-507-B6-A4.png
-hash: c1b2b85c28373aec
+hash: 9cec952748a09d2b
 verdict: pending
 
 ## PID-507-B4-A2.png
@@ -195,11 +195,11 @@ hash: 9574853b986bca52
 verdict: pending
 
 ## PID-508-B8-A6.png
-hash: c9bc6a73d681308d
+hash: e2b0c1201220b3b6
 verdict: pending
 
 ## PID-508-B6-A4.png
-hash: 5d704e9e807e7d50
+hash: 23d8e2666193f46a
 verdict: pending
 
 ## PID-508-B4-A2.png

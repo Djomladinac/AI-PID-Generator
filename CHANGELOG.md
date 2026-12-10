@@ -4,6 +4,24 @@
 
 P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
+- CT-601 example: an open recirculating cooling water system on three sheets, closed loop from
+  the tower basin through P-601A/B to three exchangers and back to the spray header. P&ID-601 has
+  the induced-draft tower, circulating pumps, side-stream filter, makeup on basin level and
+  blowdown on conductivity. P&ID-602 has the water treatment: three chemical totes and metering
+  pumps (inhibitor with tracer, hypochlorite, non-oxidising biocide), a coupon rack and a 3D
+  TRASAR-type controller. P&ID-603 has a product cooler, a plate lube oil cooler and an air
+  aftercooler with thermal reliefs on their cooling water side.
+- Cooling tower symbol redrawn as an induced-draft counterflow cell: fan stack, fan, gearbox and
+  motor, drift eliminators, spray header, fill, louvres and basin. Its `signal` anchor is a port,
+  so a signal can end on the fan motor. Loops and interlocks can now drive any machine (fan,
+  pump, blower) by name.
+- Metering pump symbol: the stroke-adjust arrow now crosses the body diagonally, as drawn on
+  industry P&IDs, instead of tracing the edge of the circle, and a `signal` anchor on the side of
+  the body takes the dosing signal so it no longer lands on the adjust arrow's head.
+- Profile: PVC chemical service spec `V1A`, raw water (`RW`) and blowdown (`CBD`) services.
+- TR-06 no longer counts a relief, vent or drain off an exchanger's coolant side as the coolant
+  return. PLC balloons shrink four-letter tags to fit inside their diamond. The equipment heading
+  strip closes up when a sheet heads more items than fit at the usual spacing.
 - Sheets are black on white only. Pipes, arrowheads, signals, symbols and text are all black, and
   fluids are told apart by the line number, not a colour, so a print, scan or copy loses nothing.
   The legend shows one line type for process and utility lines. The fluid colours remain only for

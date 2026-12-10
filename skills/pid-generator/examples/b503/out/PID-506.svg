@@ -42,8 +42,8 @@
 <g transform="translate(1288.8,1432) scale(1.7)" data-symbol="equipment/pump-metering" data-fit-box="1288.8,1432,1411.2,1568" data-shell-box="1292.2,1438.8,1390.8,1561.2"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><circle xmlns="http://www.w3.org/2000/svg" cx="36" cy="40" r="18" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="40" x2="6" y2="40" stroke-width="1.6" />
   <rect xmlns="http://www.w3.org/2000/svg" x="2" y="34" width="4" height="12" class="pid-bg" fill="#ffffff" stroke-width="1.2" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M44,58 L60,30" stroke-width="1.2" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M55,31 L60,30 L60,35" stroke-width="1.2" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M22,56 L52,22" stroke-width="1.2" data-adjust="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M46,23 L52,22 L51,28" stroke-width="1.2" />
   <g xmlns="http://www.w3.org/2000/svg" data-nozzle="discharge">
     <line x1="36" y1="22" x2="36" y2="4" />
     <line class="pid-flange" x1="31" y1="4" x2="41" y2="4" stroke-width="2" />
@@ -54,14 +54,15 @@
   </g>
 </g></g>
 </g>
+<g data-port="P-506A:signal" data-at="1380.6,1500.0"/>
 <g data-port="P-506A:suction" data-at="1350.0,1561.2"/>
 <g data-port="P-506A:discharge" data-at="1350.0,1438.8"/>
 <g data-equipment="P-506B">
 <g transform="translate(888.8,1432) scale(1.7)" data-symbol="equipment/pump-metering" data-fit-box="888.8,1432,1011.2,1568" data-shell-box="892.2,1438.8,990.8,1561.2"><g color="#000000" fill="none" stroke="currentColor" stroke-width="2"><circle xmlns="http://www.w3.org/2000/svg" cx="36" cy="40" r="18" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="40" x2="6" y2="40" stroke-width="1.6" />
   <rect xmlns="http://www.w3.org/2000/svg" x="2" y="34" width="4" height="12" class="pid-bg" fill="#ffffff" stroke-width="1.2" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M44,58 L60,30" stroke-width="1.2" />
-  <path xmlns="http://www.w3.org/2000/svg" d="M55,31 L60,30 L60,35" stroke-width="1.2" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M22,56 L52,22" stroke-width="1.2" data-adjust="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M46,23 L52,22 L51,28" stroke-width="1.2" />
   <g xmlns="http://www.w3.org/2000/svg" data-nozzle="discharge">
     <line x1="36" y1="22" x2="36" y2="4" />
     <line class="pid-flange" x1="31" y1="4" x2="41" y2="4" stroke-width="2" />
@@ -72,6 +73,7 @@
   </g>
 </g></g>
 </g>
+<g data-port="P-506B:signal" data-at="980.6,1500.0"/>
 <g data-port="P-506B:suction" data-at="950.0,1561.2"/>
 <g data-port="P-506B:discharge" data-at="950.0,1438.8"/>
 <g data-line="5611" data-role="pipe" data-start="1803.5,843.5" data-end="1803.5,700.0">

@@ -42,7 +42,9 @@
     "CH": "Chemical",
     "BD": "Boiler blowdown",
     "CA": "Combustion air",
-    "FLG": "Flue gas"
+    "FLG": "Flue gas",
+    "RW": "Raw water",
+    "CBD": "Cooling tower blowdown"
   },
   "specs": {
     "A1A": {
@@ -93,6 +95,11 @@
     "D1A": {
       "description": "Carbon steel ductwork, combustion air and flue gas, near atmospheric",
       "material": "CS",
+      "class": 150
+    },
+    "V1A": {
+      "description": "PVC-U Schedule 80, solvent welded, chemical service (hypochlorite, inhibitors)",
+      "material": "PVC",
       "class": 150
     }
   },

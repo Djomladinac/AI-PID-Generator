@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 80" width="72" height="80"
      color="#343a46" fill="none" stroke="currentColor" stroke-width="2"
      data-symbol="equipment/pump-metering"
-     data-anchor-suction="36,76" data-anchor-discharge="36,4" data-shell="2,4,60,76">
+     data-anchor-suction="36,76" data-anchor-discharge="36,4" data-anchor-signal="54,40" data-shell="2,4,60,76">
   <title>Metering pump</title>
   <desc>Reciprocating pump whose stroke length or speed sets an exact flow, used to dose
         chemicals. Positive displacement: needs a relief valve on the discharge, plus a
@@ -19,8 +19,8 @@
   <circle cx="36" cy="40" r="18" class="pid-bg" fill="#ffffff"/>
   <line x1="18" y1="40" x2="6" y2="40" stroke-width="1.6"/>
   <rect x="2" y="34" width="4" height="12" class="pid-bg" fill="#ffffff" stroke-width="1.2"/>
-  <path d="M44,58 L60,30" stroke-width="1.2"/>
-  <path d="M55,31 L60,30 L60,35" stroke-width="1.2"/>
+  <path d="M22,56 L52,22" stroke-width="1.2" data-adjust="1"/>
+  <path d="M46,23 L52,22 L51,28" stroke-width="1.2"/>
   <g data-nozzle="discharge">
     <line x1="36" y1="22" x2="36" y2="4"/>
     <line class="pid-flange" x1="31" y1="4" x2="41" y2="4" stroke-width="2"/>

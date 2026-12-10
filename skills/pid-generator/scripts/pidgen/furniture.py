@@ -183,9 +183,11 @@ def _wrap(text, size, width):
 
 def equipment_strip(d, g: Geometry, entries):
     """entries: [(x, tag, [lines])]. Description blocks along the top, each above its equipment."""
-    x0, x1 = g.frame[0] + 20, g.right_col - 20
-    min_gap = 330
+    x0, x1 = g.frame[0] + 40, g.right_col - 20
     entries = sorted(entries, key=lambda e: e[0])
+    # 330 apart, closer when that many will not fit between the frame and the notes column.
+    min_gap = min(330, (x1 - x0 - 300) / max(1, len(entries) - 1))
+    rule = min(120, min_gap / 2 - 10)
     xs = [min(max(e[0], x0 + 150), x1 - 150) for e in entries]
     for i in range(1, len(xs)):
         xs[i] = max(xs[i], xs[i - 1] + min_gap)
@@ -198,7 +200,7 @@ def equipment_strip(d, g: Geometry, entries):
     for x, (_, tag, lines) in zip(xs, entries):
         y = g.frame[1] + 46
         _t(d, x, y, tag, 22, "bold", anchor="middle", attrs=f' data-strip="{esc(tag)}"')
-        d.add(f'<line x1="{x - 120:g}" y1="{y + 10}" x2="{x + 120:g}" y2="{y + 10}" stroke="{INK}" stroke-width="1.4"/>')
+        d.add(f'<line x1="{x - rule:g}" y1="{y + 10}" x2="{x + rule:g}" y2="{y + 10}" stroke="{INK}" stroke-width="1.4"/>')
         y += 34
         for i, ln in enumerate(lines):
             _t(d, x, y, ln.upper() if i == 0 else ln, 15 if i == 0 else 13, "bold" if i == 0 else "normal",

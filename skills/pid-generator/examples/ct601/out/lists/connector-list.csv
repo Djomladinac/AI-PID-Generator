@@ -1,0 +1,9 @@
+﻿Connector,Kind,Line number,TO sheet,TO zone,FROM sheet,FROM zone,Leaving towards,Arriving from
+6111,line,"18""-CWS-6111-W1A",P&ID-601,C2,P&ID-603,A8,E-631 Product cooler,P-601A/B Cooling water circulating pumps
+6201,line,"1/2""-CH-6201-V1A",P&ID-602,C8,P&ID-601,A8,CT-601 Cooling tower,P-621 Biocide dosing pump
+6202,line,"1/2""-CH-6202-V1A",P&ID-602,C8,P&ID-601,A8,CT-601 Cooling tower,P-622 Hypochlorite dosing pump
+6203,line,"1/2""-CH-6203-V1A",P&ID-602,D8,P&ID-601,A8,CT-601 Cooling tower,P-623 Inhibitor dosing pump
+6230,line,"3/4""-CWS-6230-W1A",P&ID-603,A8,P&ID-602,D2,CR-641 Corrosion coupon rack,"line 18""-CWS-6111-W1A"
+6232,line,"3/4""-CWR-6232-V1A",P&ID-602,A2,P&ID-601,A8,CT-601 Cooling tower,PK-640 3D TRASAR controller
+6302,line,"8""-CWR-6302-W1A",P&ID-603,A8,P&ID-601,D2,CT-601 Cooling tower,E-631 Product cooler
+AIC-641>XV-617,signal,,P&ID-602,B4,P&ID-601,B3,XV-617,AIC-641

@@ -1,0 +1,34 @@
+﻿Tag,Measured variable,Functions,Location,SIS,Alarms,Service,Mounted on,Loop,Interlock,Sheet
+LT-610,level,transmit,field,,,,CT-601 nozzle N7,L-610,,P&ID-601
+LIC-610,level,"indicate, control",dcs,,H L,,,L-610,,P&ID-601
+LSLL-611,level,"switch, light/low, light/low",plc,,,,CT-601 nozzle N8,,I-601,P&ID-601
+VSHH-612,vibration,"switch, high, high",field,,,,,,I-602,P&ID-601
+TT-613,temperature,transmit,field,,,,line 6111,T-613,,P&ID-601
+TIC-613,temperature,"indicate, control",dcs,,H,,,T-613,,P&ID-601
+PI-616,pressure,indicate,field,,,,line 6111,,,P&ID-603
+TI-618,temperature,indicate,field,,,,line 6302,,,P&ID-601
+LT-651,level,transmit,field,,L LL,,TK-621 nozzle N3,,,P&ID-602
+LT-652,level,transmit,field,,L LL,,TK-622 nozzle N3,,,P&ID-602
+LT-653,level,transmit,field,,L LL,,TK-623 nozzle N3,,,P&ID-602
+AIT-641,analysis,"indicate, transmit",field,,,,PK-640 nozzle N3,A-641,,P&ID-602
+AIC-641,analysis,"indicate, control",panel,,H,,,A-641,,P&ID-602
+AIT-642,analysis,"indicate, transmit",field,,H L,,PK-640 nozzle N4,,,P&ID-602
+AIT-643,analysis,"indicate, transmit",field,,,,PK-640 nozzle N5,A-643,,P&ID-602
+AIC-643,analysis,"indicate, control",panel,,H L,,,A-643,,P&ID-602
+AIT-644,analysis,"indicate, transmit",field,,,,PK-640 nozzle N6,A-644,,P&ID-602
+AIC-644,analysis,"indicate, control",panel,,L,,,A-644,,P&ID-602
+TT-631,temperature,transmit,field,,,,line 6305,T-631,,P&ID-603
+TIC-631,temperature,"indicate, control",dcs,,H,,,T-631,,P&ID-603
+TI-632,temperature,indicate,field,,,,line 6302,,,P&ID-603
+TI-633,temperature,indicate,field,,,,line 6312,,,P&ID-603
+TI-634,temperature,indicate,field,,,,line 6322,,,P&ID-603
+TI-638,temperature,indicate,field,,,,line 6315,,,P&ID-603
+TI-639,temperature,indicate,field,,,,line 6325,,,P&ID-603
+PI-601B,pressure,indicate,field,,,,line 6111,,,P&ID-601
+PI-601A,pressure,indicate,field,,,,line 6111B,,,P&ID-601
+PI-621,pressure,indicate,field,,,,line 6201,,,P&ID-602
+PI-622,pressure,indicate,field,,,,line 6202,,,P&ID-602
+PI-623,pressure,indicate,field,,,,line 6203,,,P&ID-602
+FT-619,flow,transmit,field,,,,line 6103,,,P&ID-601
+FT-617,flow,transmit,field,,,,line 6115,,,P&ID-601
+FT-614,flow,transmit,field,,,,line 6111,,,P&ID-601

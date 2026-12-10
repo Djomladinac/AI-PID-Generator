@@ -231,6 +231,9 @@ def coolant_return_temperature(ctx: Context):
         for n, ln in _medium_lines(ctx, e, ("liquid",)):
             if ctx.endpoint(ln.from_)[:3] != ("equipment", e.tag, n.id):
                 continue
+            # A relief, vent or drain off the coolant side is not the coolant return.
+            if n.service in ("relief", "vent", "drain") or any(it.kind in RELIEF_KINDS for it in ln.items):
+                continue
             if not any(it.kind == "thermowell" for it in ln.items) and \
                     not any(it.kind == "thermowell" for it in n.items):
                 yield f"coolant return {ctx.line_label(ln)} has no temperature indicator", e.tag, (e,)

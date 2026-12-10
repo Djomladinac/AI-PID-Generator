@@ -232,6 +232,7 @@ class SheetBuilder:
         self.eq_box: dict[str, tuple] = {}
         #: the visible wall of each piece of equipment, in sheet units
         self.eq_outline: dict[str, list] = {}
+        self.eq_signal: dict[str, "symbols.Port"] = {}
         self.tees: dict[str, tuple] = {}                           # id -> (point, f, n)
         self.balloons: dict[str, dict] = {}                        # tag -> ports
         self.label_boxes: list[tuple] = []                         # item tags and notes, for signal routing
@@ -316,6 +317,11 @@ class SheetBuilder:
             anc = self.d.symbol(sid, box=box)
             self.d.add("</g>")
             shell = anc.get("shell") or box
+            if "signal" in anc:
+                # A machine's own control point (a fan motor, a pump's stroke adjuster): signals land here.
+                self.eq_signal[e.tag] = anc["signal"]
+                a = anc["signal"]
+                self.d.add(f'<g data-port="{esc(e.tag)}:signal" data-at="{a[0]:.1f},{a[1]:.1f}"/>')
             # The symbol keeps its aspect, so it fills only part of a box of another shape. Routing and
             # placement go by what is drawn, not by the empty rest of the box.
             at, scale = symbols.fit(sid, box)
@@ -1316,7 +1322,8 @@ class SheetBuilder:
         extra = f' data-tap="{esc(data_tap)}"' if data_tap else ""
         self.d.add(f'<g data-instrument="{esc(inst.tag)}" data-at="{center[0]:.1f},{center[1]:.1f}"{extra}>')
         self.d.add(symbols.place(sid, at=at, scale=s))
-        room = 1.15 * BALLOON_R if inst.sis else 1.55 * BALLOON_R
+        # A diamond inside the circle (SIS) or the square (PLC) leaves less width for the letters.
+        room = 1.15 * BALLOON_R if inst.sis or inst.location == "plc" else 1.55 * BALLOON_R
         fs = min(14.0, 14.0 * room / max(1e-6, text_width(top, 14, True)))
         self.d.add(f'<text x="{center[0]:.1f}" y="{center[1] - 3:.1f}" font-size="{fs:.1f}" font-weight="bold" fill="{INK}" '
                    f'text-anchor="middle" data-inside="1">{esc(top)}</text>')
@@ -1615,26 +1622,38 @@ class SheetBuilder:
                     why.append(f"label at {x0:.0f},{y0:.0f}")
         return n
 
+    def _machine_port(self, t):
+        """The signal point of a machine that a controller or a trip acts on: its symbol's own signal
+        anchor (a fan motor) if it has one, otherwise the side of the body away from its suction and
+        discharge, on the body itself - the frame's margin is blank paper, and an arrow stopping
+        there points at nothing."""
+        if t in self.item_ports or t not in self.eq_box:
+            return
+        if t in self.eq_signal:
+            self.item_ports[t] = {"signal": self.eq_signal[t]}
+            return
+        x0, y0, x1, y1 = self.eq_box[t]
+        y = y0 + (y1 - y0) * 0.4
+        xs = symbols.outline_crossings(self.eq_outline.get(t) or [], "y", y)
+        x = max(xs) if xs else x1
+        self.item_ports[t] = {"signal": symbols.Port(x, y, "right", "signal")}
+
     def _loops(self):
         for lp in self.m.loops:
+            # Split per sheet, each signal is its own loop, so a final element can arrive as the controller.
+            self._machine_port(lp.controller)
             self._signal(lp.measurement, lp.controller,
                          f'data-loop="{esc(lp.id)}" data-from="{esc(lp.measurement)}" data-to="{esc(lp.controller)}"')
             for f in lp.final:
+                # A controller may act on a machine: a fan VFD, a metering pump's stroke or speed.
+                self._machine_port(f)
                 self._signal(lp.controller, f, f'data-loop="{esc(lp.id)}" data-from="{esc(lp.controller)}" data-to="{esc(f)}"')
 
     def _interlocks(self):
         for il in self.m.interlocks:
             for t in il.effects:
-                # A trip of a machine acts on its motor starter: the signal lands on the side of the
-                # machine away from its suction and discharge.
-                if t not in self.item_ports and t in self.eq_box:
-                    x0, y0, x1, y1 = self.eq_box[t]
-                    y = y0 + (y1 - y0) * 0.4
-                    # On the body itself: the frame's margin is blank paper, and an arrow
-                    # stopping there points at nothing.
-                    xs = symbols.outline_crossings(self.eq_outline.get(t) or [], "y", y)
-                    x = max(xs) if xs else x1
-                    self.item_ports[t] = {"signal": symbols.Port(x, y, "right", "signal")}
+                # A trip of a machine acts on its motor starter.
+                self._machine_port(t)
             pts = [self.balloons[t]["center"] for t in il.causes if t in self.balloons]
             pts += [(self.item_ports[t]["signal"][0], self.item_ports[t]["signal"][1]) for t in il.effects if t in self.item_ports]
             if not pts:
