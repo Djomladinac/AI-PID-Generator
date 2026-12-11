@@ -2,17 +2,18 @@
 
 By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncanai/) or at [scottduncanai.com](https://scottduncanai.com/).
 
-**Turn a process description or a PFD into a multi-sheet P&ID set that shows what is in the field, with the reason behind every judgment call written down.**
+**Describe your process in plain English and get a multi-sheet P&ID set that shows what is in the field, with the reason behind every judgment call written down.**
 
 `pid-generator` is a [Claude skill](https://code.claude.com/docs/en/skills) that designs and draws P&IDs (piping and instrumentation diagrams). It:
 
-- **Shows what a PFD leaves out:** block valves, vents and drains, reducers, control valve stations with blocks and bypass, check valves, relief valves with car-sealed isolation, spectacle blinds, steam trap stations, and every instrument with its root valve.
+- **Draws the detail a P&ID carries:** block valves, vents and drains, reducers, control valve stations with blocks and bypass, check valves, relief valves with car-sealed isolation, spectacle blinds, steam trap stations, and every instrument with its root valve.
+- **Designs the control and safeguards:** a control loop for every level, pressure and flow the process needs, each with its transmitter, controller and control valve, ISA-5.1 tags and balloons that show where the controller lives (field, DCS, PLC or safety system), signal lines from measurement to final element, the fail position of every valve, alarms, and trips and interlocks kept separate from the control they back up.
 - **Applies a written rulebook:** 59 rules of piping and instrumentation practice, each with the reason behind it. Examples are when to use double block and bleed, which valve body suits which duty, and where a steam trap goes. 36 of them are checked automatically.
 - **Records its judgment:** every fail position, omitted bypass or departure from a rule carries a written reason, collected into an assumptions register for the design review.
 - **Splits a plant across sheets:** off-page connectors are made in matched pairs, and each names the partner drawing and grid zone ("TO P&ID-102 (C4)"). A check confirms both halves agree.
 - **Produces the lists with the drawings:** the equipment list, line list, instrument index, valve list and connector list. A validated DEXPI 2.0.1 file comes from the same model, so a tag cannot be in one and missing from another.
 
-It answers requests like "turn this PFD into a P&ID", "draw the P&ID for the reflux system, with the pumps on their own sheet" and "check this design for missing isolation and relief".
+It answers requests like "make a P&ID for a cooling tower with two circulating pumps and a chemical treatment skid", "draw the P&ID for the reflux system, with the pumps on their own sheet" and "check this design for missing isolation and relief". It can also start from a PFD drawn by the PFD generator.
 
 **It builds on two other projects.** It starts from the symbol library and drawing code of the [PFD generator](https://github.com/ScottDuncanAI/claude-manufacturing-skills) and can read its PFDs in as a starting point. It uses the DEXPI writer and ISA tag reader from [P&ID to Knowledge Graph](https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph), which also served as the independent reader for the round-trip test below.
 
@@ -49,7 +50,7 @@ No process at hand? The four worked examples in [`skills/pid-generator/examples/
 
 ## How it works
 
-![How the skill works: your process description or PFD; 1 Claude designs it; 2 practice checks by tested scripts, with findings going back to Claude; 3 tested scripts draw the set; 4 Claude reviews it; your P&ID set](docs/how-it-works.svg)
+![How the skill works: your process description in plain language, or a PFD; 1 Claude designs it; 2 practice checks by tested scripts, with findings going back to Claude; 3 tested scripts draw the set; 4 Claude reviews it; your P&ID set](docs/how-it-works.svg)
 
 **Claude makes the engineering decisions; tested Python scripts keep everything consistent.** Choosing what a line needs takes judgment: whether this pump needs a minimum-flow line, or this control valve a bypass. Numbering, pairing connectors, laying out the sheets, writing the lists and checking the result are routine, and must come out the same every time.
 

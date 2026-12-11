@@ -26,14 +26,14 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 # ---------------------------------------------------------------- CONTENT ---
-TITLE = "How the P&ID Generator works"
-DESC = ("You give a process description or a PFD. Claude designs the P&ID as a plant model, "
+TITLE = "How the AI P&ID Generator works"
+DESC = ("You give a process description in plain language, or a PFD. Claude designs the P&ID as a plant model, "
         "applying a written practice rulebook; tested scripts check it against the rules and draw "
         "the sheets; Claude reviews the drawings and fixes the model until the checks are clean; "
         "you get the P&ID set, its lists and a DEXPI file.")
 
 BOXES = [
-    ("input",  0, 0, "in",     None, "Your process",        "A process description, or a PFD from the PFD generator."),
+    ("input",  0, 0, "in",     None, "Your process",        "A process description in plain language, or a PFD."),
     ("design", 1, 0, "claude", 1,    "Claude designs it",   "Writes every valve, line and instrument, giving a reason for each judgment call."),
     ("rules",  2, 0, "script", 2,    "Practice checks",     "Rules list what is missing, such as a check valve or a car-sealed relief block."),
     ("draw",   3, 0, "script", 3,    "Draw the set",        "Lays out the sheets, pairs the off-page connectors and checks the drawing."),

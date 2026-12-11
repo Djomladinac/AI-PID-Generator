@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 456" width="1160" height="456" role="img" aria-labelledby="t d" font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
-<title id="t">How the P&amp;ID Generator works</title>
-<desc id="d">You give a process description or a PFD. Claude designs the P&amp;ID as a plant model, applying a written practice rulebook; tested scripts check it against the rules and draw the sheets; Claude reviews the drawings and fixes the model until the checks are clean; you get the P&amp;ID set, its lists and a DEXPI file.</desc>
+<title id="t">How the AI P&amp;ID Generator works</title>
+<desc id="d">You give a process description in plain language, or a PFD. Claude designs the P&amp;ID as a plant model, applying a written practice rulebook; tested scripts check it against the rules and draw the sheets; Claude reviews the drawings and fixes the model until the checks are clean; you get the P&amp;ID set, its lists and a DEXPI file.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
 <rect x="0" y="0" width="1160" height="456" rx="16" fill="#f8fafc"/>
 <rect x="24" y="24" width="236" height="140" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
 <text x="40" y="49" font-size="11" font-weight="700" fill="#2563eb" text-anchor="start" letter-spacing="0.6">YOU PROVIDE</text>
 <text x="40" y="76" font-size="17" font-weight="700" fill="#1e293b" text-anchor="start">Your process</text>
-<text x="40" y="104" font-size="14" font-weight="400" fill="#475569" text-anchor="start">A process description, or a</text>
-<text x="40" y="123" font-size="14" font-weight="400" fill="#475569" text-anchor="start">PFD from the PFD generator.</text>
+<text x="40" y="104" font-size="14" font-weight="400" fill="#475569" text-anchor="start">A process description in</text>
+<text x="40" y="123" font-size="14" font-weight="400" fill="#475569" text-anchor="start">plain language, or a PFD.</text>
 <rect x="316" y="24" width="236" height="140" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="1.6"/>
 <text x="332" y="49" font-size="11" font-weight="700" fill="#c2410c" text-anchor="start" letter-spacing="0.6">CLAUDE</text>
 <circle cx="345" cy="71" r="13" fill="#c2410c"/>
