@@ -4,9 +4,9 @@ By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncana
 
 **Describe your process in plain English and get a multi-sheet P&ID set that shows what is in the field, with the reason behind every judgment call written down.**
 
-[![P&ID-101 from the worked example: a depropanizer column with its feed control station, pressure relief to flare, level bridle, temperature control and a safety trip](example%20outputs/c201/out/PID-101.png)](example%20outputs/c201/out/PID-101.png)
+[![P&ID-502 showing the D-502 deaerator and P-502A/B boiler feedwater pumps](example%20outputs/b503/out/PID-502.png)](example%20outputs/b503/out/PID-502.svg)
 
-*One sheet of an example set: the column sheet of a depropanizer drawn by the skill. The full set (three sheets and a legend, the PDF, the lists and the review) is in [`example outputs/c201/out/`](example%20outputs/c201/out/). All four example sets are in [`example outputs/`](example%20outputs/).*
+*D-502 deaerator and boiler feedwater pumps. Follow the pressure-controlled steam supply to N4 on the deaerating head. The [boiler example](example%20outputs/b503/out/) includes all eight process sheets, the legend, the PDF set, the lists and the review. [Browse all four example sets](example%20outputs/).*
 
 `pid-generator` is a [Claude skill](https://code.claude.com/docs/en/skills) that designs and draws P&IDs (piping and instrumentation diagrams). It:
 

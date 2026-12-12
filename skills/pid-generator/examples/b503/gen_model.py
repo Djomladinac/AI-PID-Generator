@@ -167,7 +167,7 @@ equipment.append({
         {"id": "N2", "side": "up", "pos": 0.05, "service": "inlet", "size": 4},
         # storage top: relief, then the two steam supplies coming in from the right
         {"id": "N7", "side": "up", "pos": 0.55, "service": "relief", "size": 4},
-        {"id": "N4", "side": "up", "pos": 0.99, "service": "steam", "size": 6},
+        {"id": "N4", "side": "up", "pos": 0.99, "entry_anchor": "tray-steam-entry", "service": "steam", "size": 6},
         # storage right head: chemical, overflow, pump minimum flow return
         {"id": "N5", "side": "right", "pos": 0.5, "service": "chemical", "size": 0.5},
         {"id": "N6", "side": "right", "pos": 0.7, "service": "overflow", "size": 4},

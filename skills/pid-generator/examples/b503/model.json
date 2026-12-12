@@ -376,6 +376,7 @@
           "id": "N4",
           "side": "up",
           "pos": 0.99,
+          "entry_anchor": "tray-steam-entry",
           "service": "steam",
           "size": 6
         },

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150" width="180" height="150"
      color="#343a46" fill="none" stroke="currentColor" stroke-width="2.2"
      data-symbol="equipment/deaerator"
-     data-anchor-vent="64,0" data-anchor-outlet="112,142"
+     data-anchor-tray-steam-entry="84,56" data-anchor-vent="64,0" data-anchor-outlet="112,142"
      data-shell="25,8,165,126" data-liquid-level="86">
   <title>Deaerator: tray heater section on a horizontal storage tank</title>
   <desc>Pressurised tray or spray deaerator. Condensate, makeup water and treated returns enter

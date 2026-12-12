@@ -373,9 +373,14 @@ class SheetBuilder:
                     else:
                         rgt = max((x for x in xs if x >= midx), default=sx1)
                         surf, end = (rgt, y), (max(ox1, rgt) + NOZZLE_STUB, y)
-                self._nozzle(e.tag, nz.id, surf, end, side)
+                entry = None
+                if nz.entry_anchor:
+                    if nz.entry_anchor not in anc:
+                        raise ValueError(f"{e.tag}:{nz.id}: unknown symbol entry anchor {nz.entry_anchor}")
+                    entry = anc[nz.entry_anchor]
+                self._nozzle(e.tag, nz.id, surf, end, side, entry)
 
-    def _nozzle(self, tag, nid, surf, end, side):
+    def _nozzle(self, tag, nid, surf, end, side, entry=None):
         n = VEC[side]
         t = (-n[1], n[0])
         # The label sits beside the stub, clear of it and of the shell. On a head the shell curves away
@@ -386,9 +391,14 @@ class SheetBuilder:
             lx, ly, anchor = end[0] + 9, end[1] - 7, "start"
         else:
             lx, ly, anchor = (surf[0] + end[0]) / 2, (surf[1] + end[1]) / 2 + (20 if t[1] > 0 else -18), "middle"
+        neck = f'<line x1="{surf[0]:.1f}" y1="{surf[1]:.1f}" x2="{end[0]:.1f}" y2="{end[1]:.1f}" stroke="{EQ}" stroke-width="1.6"/>'
+        if entry is not None:
+            bend = (end[0], entry[1]) if side in ("up", "down") else (entry[0], end[1])
+            # Leave a visible gap in any crossed stub, with no junction at the crossing.
+            neck = (f'<line x1="{entry[0]:.1f}" y1="{entry[1]:.1f}" x2="{bend[0]:.1f}" y2="{bend[1]:.1f}" stroke="white" stroke-width="8"/>'
+                    f'<path d="M {entry[0]:.1f},{entry[1]:.1f} L {bend[0]:.1f},{bend[1]:.1f} L {end[0]:.1f},{end[1]:.1f}" fill="none" stroke="{EQ}" stroke-width="1.6"/>')
         self.d.add(
-            f'<g data-port="{esc(tag)}:{esc(nid)}" data-at="{end[0]:.1f},{end[1]:.1f}">'
-            f'<line x1="{surf[0]:.1f}" y1="{surf[1]:.1f}" x2="{end[0]:.1f}" y2="{end[1]:.1f}" stroke="{EQ}" stroke-width="1.6"/>'
+            f'<g data-port="{esc(tag)}:{esc(nid)}" data-at="{end[0]:.1f},{end[1]:.1f}">{neck}'
             f'<line x1="{end[0] - t[0] * 7:.1f}" y1="{end[1] - t[1] * 7:.1f}" x2="{end[0] + t[0] * 7:.1f}" '
             f'y2="{end[1] + t[1] * 7:.1f}" stroke="{EQ}" stroke-width="2.4"/>'
             f'<text x="{lx:.1f}" y="{ly:.1f}" font-size="11" fill="{SUB}" text-anchor="{anchor}" '

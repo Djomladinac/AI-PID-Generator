@@ -180,6 +180,7 @@ class Nozzle(_M):
     size: Optional[float] = None
     side: Optional[Direction] = Field(None, description="Layout: which face of the equipment; 'up' is the top head")
     pos: Optional[float] = Field(None, description="Layout: 0..1 along that face (left to right, or top to bottom)")
+    entry_anchor: Optional[str] = Field(None, description="Symbol anchor for the shell penetration when the nozzle turns between its flange and the vessel")
     tray: Optional[int] = Field(None, description="Columns: the tray the nozzle serves, counted from the top (COL-02)")
     fluid: Optional[str] = Field(None, description="Fluid on this nozzle's side (coil, jacket, tube side) when it is not the main contents")
     items: list[Item] = []
