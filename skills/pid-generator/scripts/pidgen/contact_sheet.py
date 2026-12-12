@@ -1,6 +1,6 @@
 """Tile every symbol in the library onto one sheet, grouped by category.
 
-    python contact_sheet.py ../examples/symbol-library.svg [--dots]
+    python contact_sheet.py "../../../example outputs/symbol-library.svg" [--dots]
 
 --dots marks each declared connection point, which is the fastest way to see that
 a new symbol's anchors land on its flange ticks and faces rather than near them.

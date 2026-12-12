@@ -4,6 +4,10 @@ By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncana
 
 **Describe your process in plain English and get a multi-sheet P&ID set that shows what is in the field, with the reason behind every judgment call written down.**
 
+[![P&ID-101 from the worked example: a depropanizer column with its feed control station, pressure relief to flare, level bridle, temperature control and a safety trip](example%20outputs/c201/out/PID-101.png)](example%20outputs/c201/out/PID-101.png)
+
+*One sheet of an example set: the column sheet of a depropanizer drawn by the skill. The full set (three sheets and a legend, the PDF, the lists and the review) is in [`example outputs/c201/out/`](example%20outputs/c201/out/). All four example sets are in [`example outputs/`](example%20outputs/).*
+
 `pid-generator` is a [Claude skill](https://code.claude.com/docs/en/skills) that designs and draws P&IDs (piping and instrumentation diagrams). It:
 
 - **Draws the detail a P&ID carries:** block valves, vents and drains, reducers, control valve stations with blocks and bypass, check valves, relief valves with car-sealed isolation, spectacle blinds, steam trap stations, and every instrument with its root valve.
@@ -37,7 +41,7 @@ Claude reads the instructions in the folder by itself; there is no need to name 
 
 Have a process description or a PFD already? Put the file (a Word file, a PDF, plain text, or a PFD generator `.svg`) in the folder and ask Claude to turn it into a P&ID. Add your plant's conventions if they differ from the defaults: piping classes, the line-number format, your control valve station standard.
 
-No process at hand? The four worked examples in [`skills/pid-generator/examples/`](skills/pid-generator/examples/) each have a model and the full set of outputs: a heated hold tank, a depropanizer column, a steam boiler, and a cooling tower with its water treatment and exchangers.
+**Want to see what it makes first?** Open the [`example outputs`](example%20outputs/) folder. Its four worked examples each have the model and the full set of outputs (PDF set, sheet images, lists, DEXPI file and review): [`tk101`](example%20outputs/tk101/out/), a heated hold tank on one sheet; [`c201`](example%20outputs/c201/out/), a depropanizer column on three sheets; [`b503`](example%20outputs/b503/out/), a steam boiler on eight sheets; and [`ct601`](example%20outputs/ct601/out/), a cooling tower with its water treatment and exchangers on three sheets. Start with the PDF in each `out` folder.
 
 **5. Review the results.** Open `review.md` first: it lists every check result, every assumption and every hold. Then open the PDF set and check it against what you know of the process. Is every pump isolable? Does every relief valve have a path to a safe place? Do the off-page connectors land where they say? Ask follow-ups such as:
 
@@ -104,7 +108,7 @@ model.json             the plant model everything above is drawn from
 - **DEXPI** is the open exchange standard for P&ID data. The file carries the topology and data, not the graphics. Its report lists what DEXPI 2.0.1 has no place for here, such as valve positions, set pressures and insulation codes, so nothing is lost silently.
 - The drawing standard is ISA-5.1 on ANSI D sheets, with line numbers like `3"-PL-2030-A3A`. The line-number format, service codes, piping classes and station policies are settings in one profile file.
 
-See the worked examples: [`tk101`](skills/pid-generator/examples/tk101/out/) (one sheet), [`c201`](skills/pid-generator/examples/c201/out/) (a column on three sheets), [`b503`](skills/pid-generator/examples/b503/out/) (a boiler on eight sheets) and [`ct601`](skills/pid-generator/examples/ct601/out/) (a cooling water system on three sheets).
+See the worked examples in [`example outputs`](example%20outputs/): [`tk101`](example%20outputs/tk101/out/) (one sheet), [`c201`](example%20outputs/c201/out/) (a column on three sheets), [`b503`](example%20outputs/b503/out/) (a boiler on eight sheets) and [`ct601`](example%20outputs/ct601/out/) (a cooling water system on three sheets).
 
 ## Tested by reading the drawings back
 
@@ -121,7 +125,7 @@ The PDF was read back into a knowledge graph with the [P&ID to Knowledge Graph](
 
 Two loops, TIC-203 → FIC-202 and LIC-201 → LV-201, each lost one member. Both signals cross sheets, and the reader joins off-page connectors for pipes but not yet for signals. The drawing shows both through paired signal connectors.
 
-**This was not a blind test:** Claude read the sheets in the same session that wrote the model. The page readings, the answer key and the scores are in [`examples/c201/roundtrip/`](skills/pid-generator/examples/c201/roundtrip/).
+**This was not a blind test:** Claude read the sheets in the same session that wrote the model. The page readings, the answer key and the scores are in [`example outputs/c201/roundtrip/`](example%20outputs/c201/roundtrip/).
 
 Both examples also build with no findings from the model checks, the drawing checks or the cross-sheet checks. CI rebuilds them on every change, and the test suite has 199 tests.
 
@@ -142,6 +146,7 @@ The P&IDs, lists and DEXPI files are conceptual design documents, marked NOT FOR
 
 ```
 CLAUDE.md                     tells Claude Code where the skill is and how to set it up
+example outputs/              TK-101, C-201, B-503 and CT-601 with all outputs, the C-201 round trip, the symbol library sheet
 projects/                     your P&ID jobs, one folder each (kept out of git)
 skills/pid-generator/
   SKILL.md                    workflow Claude follows
@@ -150,7 +155,6 @@ skills/pid-generator/
   assets/symbols/             131 symbols, each an SVG file with named connection points
   assets/profiles/            drawing standard settings: ISA-5.1, ANSI D
   scripts/pidgen/             model, rule checks, templates, sheet builder, checks, lists, PDF, DEXPI, PFD reader
-  examples/                   TK-101, C-201, B-503 and CT-601 with all outputs, and the C-201 round trip
 docs/                         README diagram, the script that draws it, and the design plan
 tests/                        pytest suite: rules, templates, drawing, sets, outputs, PFD reading
 ```
