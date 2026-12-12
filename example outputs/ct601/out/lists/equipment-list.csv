@@ -1,0 +1,16 @@
+﻿Tag,Service,Type,Size / capacity,Design pressure (barg),Design temperature (°C),Material,Driver,Contents,Sheet
+CT-601,Cooling tower,cooling-tower,"1 cell, 1,500 m3/h, 42 to 32 C at 26 C wet bulb, fan 90 kW VFD",0,60,"FRP casing, PVC film fill",,"Cooling water, treated",P&ID-601
+F-601,Side-stream filter,filter,"45 m3/h, automatic backwash on differential pressure",7,60,"CS, epoxy lined",,"Cooling water, treated",P&ID-601
+TK-621,Biocide tote,tank,1 m3 returnable IBC,0,40,HDPE,,Non-oxidising biocide (isothiazolinone),P&ID-602
+TK-622,Hypochlorite tote,tank,1 m3 returnable IBC,0,40,HDPE,,Sodium hypochlorite 12.5%,P&ID-602
+TK-623,Inhibitor tote,tank,1 m3 returnable IBC,0,40,HDPE,,Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),P&ID-602
+CR-641,Corrosion coupon rack,package,MS and Cu coupons,7,60,PVC,,"Cooling water, treated",P&ID-602
+PK-640,3D TRASAR controller,package,"Cond., pH, ORP, fluorometer",7,60,Vendor package,,"Cooling water, treated",P&ID-602
+E-631,Product cooler,exchanger,"2.4 MW, product 90 to 40 C",10,160,"CS shell, SS316 tubes",,"Product, aqueous",P&ID-603
+E-632,Compressor lube oil cooler,exchanger,"180 kW, oil 70 to 50 C",10,160,SS316 plates,,Compressor lube oil,P&ID-603
+E-633,Air compressor aftercooler,exchanger,"420 kW, air 150 to 40 C",10,160,"CS shell, SS316 tubes",,Compressed plant air,P&ID-603
+P-601A,Cooling water circulating pump,pump-centrifugal,"1,500 m3/h @ 45 m",,,,motor 250 kW,"Cooling water, treated",P&ID-601
+P-601B,Cooling water circulating pump (spare),pump-centrifugal,"1,500 m3/h @ 45 m",,,,motor 250 kW,"Cooling water, treated",P&ID-601
+P-621,Biocide dosing pump,pump-pd,0-30 L/h @ 7 bar,,,PVDF / PTFE,"0.37 kW, 4-20 mA",Non-oxidising biocide (isothiazolinone),P&ID-602
+P-622,Hypochlorite dosing pump,pump-pd,0-30 L/h @ 7 bar,,,PVDF / PTFE,"0.37 kW, 4-20 mA",Sodium hypochlorite 12.5%,P&ID-602
+P-623,Inhibitor dosing pump,pump-pd,0-30 L/h @ 7 bar,,,PVDF / PTFE,"0.37 kW, 4-20 mA",Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),P&ID-602

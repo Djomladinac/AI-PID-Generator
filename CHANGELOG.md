@@ -4,6 +4,7 @@
 
 P&ID sets of one or more sheets, drawn from a checked model and reviewed, with templates for repeated arrangements and off-page connector pairs made by code, and the set's PDF, lists and DEXPI file made from the same model. See `docs/PLAN.md`.
 
+- The worked examples are now also in `example outputs/` at the root of the repository, so they are one click from the front page. The copy in `skills/pid-generator/examples/` stays, so the examples go with the skill when it is copied; a test checks the two copies match. The README now opens with the C-201 column sheet. `PID-101.png` in the C-201 example is re-rendered from the current sheet.
 - CT-601 example: an open recirculating cooling water system on three sheets, closed loop from
   the tower basin through P-601A/B to three exchangers and back to the spray header. P&ID-601 has
   the induced-draft tower, circulating pumps, side-stream filter, makeup on basin level and

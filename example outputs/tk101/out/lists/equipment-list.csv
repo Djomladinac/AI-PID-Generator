@@ -1,0 +1,4 @@
+﻿Tag,Service,Type,Size / capacity,Design pressure (barg),Design temperature (°C),Material,Driver,Contents,Sheet
+TK-101,Hydrolysate hold tank,vessel,2.4 m ID x 4.0 m T/T,3.5,150,SS316L,,Hydrolysate,P&ID-101
+P-101A,Hydrolysate transfer pump,pump-centrifugal,20 m3/h @ 35 m,,,,motor 7.5 kW,Hydrolysate,P&ID-101
+P-101B,Hydrolysate transfer pump (spare),pump-centrifugal,20 m3/h @ 35 m,,,,motor 7.5 kW,Hydrolysate,P&ID-101

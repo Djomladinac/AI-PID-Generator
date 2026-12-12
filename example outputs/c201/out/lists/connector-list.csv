@@ -1,0 +1,10 @@
+﻿Connector,Kind,Line number,TO sheet,TO zone,FROM sheet,FROM zone,Leaving towards,Arriving from
+2010,line,"8""-PG-2010-A3A-IH",P&ID-101,D2,P&ID-102,D8,E-201 Depropanizer overhead condenser,C-201 Depropanizer
+2030,line,"3""-PL-2030-A3A",P&ID-102,B2,P&ID-101,C8,C-201 Depropanizer,P-202A/B Reflux pumps
+2050,line,"6""-PL-2050-A3A-IH",P&ID-101,A2,P&ID-103,B8,E-203 Depropanizer reboiler,C-201 Depropanizer
+2051,line,"8""-PG-2051-A3A-IH",P&ID-103,D8,P&ID-101,B2,C-201 Depropanizer,E-203 Depropanizer reboiler
+2095,line,"2""-PL-2095-A3A",P&ID-103,C2,P&ID-101,B2,C-201 Depropanizer,"line 3""-PL-2090-A3A"
+I-203>XV-213,signal,,P&ID-101,C6,P&ID-103,C8,XV-213,I-203
+PIC-201>PV-201,signal,,P&ID-101,C4,P&ID-102,C5,PV-201,PIC-201
+TIC-203>FIC-202,signal,,P&ID-101,B3,P&ID-102,B3,FIC-202,TIC-203
+TIC-207>FIC-203,signal,,P&ID-101,B3,P&ID-103,C7,FIC-203,TIC-207

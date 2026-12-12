@@ -1,0 +1,13 @@
+﻿Tag,Measured variable,Functions,Location,SIS,Alarms,Service,Mounted on,Loop,Interlock,Sheet
+LT-101,level,transmit,field,,,,TK-101 nozzle N10,L-101,,P&ID-101
+LIC-101,level,"indicate, control",dcs,,H L,,,L-101,,P&ID-101
+TT-101,temperature,transmit,field,,,,TK-101 nozzle N11,T-101,,P&ID-101
+TIC-101,temperature,"indicate, control",dcs,,H,,,T-101,,P&ID-101
+FIC-201,flow,"indicate, control",dcs,,,,,"T-101, F-201",,P&ID-101
+PT-102,pressure,transmit,field,,H,,TK-101 nozzle N12,,,P&ID-101
+LSHH-103,level,"switch, high, high",sis,yes,,,TK-101 nozzle N13,,I-101,P&ID-101
+LSLL-104,level,"switch, light/low, light/low",sis,yes,,,TK-101 nozzle N14,,I-102,P&ID-101
+LG-105,level,glass/gauge,field,,,,TK-101 nozzle N15,,,P&ID-101
+PI-104B,pressure,indicate,field,,,,line 1005,,,P&ID-101
+PI-104A,pressure,indicate,field,,,,line 1004,,,P&ID-101
+FT-201,flow,transmit,field,,,,line 2001,F-201,,P&ID-101

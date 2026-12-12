@@ -1,0 +1,13 @@
+﻿Line number,Sequence,Size (in),Service,Service description,Piping class,Insulation,Fluid,Phase,Hazards,From,To,Sheets,Notes
+"3""-PL-1001-B1A-IH",1001,3,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",battery limit: Feed from hydrolysis reactor R-100,TK-101 nozzle N1,P&ID-101,
+"2""-FL-1009-B1A",1009,2,FL,Flare,B1A,,Hydrolysate vapour,vapor,"corrosive, hot",TK-101 nozzle N5,utility: Flare header,P&ID-101,
+"2""-LS-2001-S1A-IP",2001,2,LS,Low-pressure steam,S1A,IP,"Low-pressure steam, 3.5 barg",steam,hot,utility: LP steam header,TK-101 nozzle N3,P&ID-101,FE-201: straight run upstream and downstream per meter run requirements
+"1""-SC-2003-S1A-IP",2003,1,SC,Steam condensate,S1A,IP,Steam condensate,condensate,hot,TK-101 nozzle N4,utility: LP condensate return,P&ID-101,
+"1""-N-3001-G1A",3001,1,N,Nitrogen,G1A,,Nitrogen,gas,asphyxiant,utility: Nitrogen header,TK-101 nozzle N7,P&ID-101,
+"4""-PL-1002-B1A-IH",1002,4,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",TK-101 nozzle N2,P-101B nozzle suction,P&ID-101,
+"4""-PL-1003-B1A-IH",1003,4,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",tee P-101A-S,P-101A nozzle suction,P&ID-101,
+"3""-PL-1005-B1A-IH",1005,3,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",P-101B nozzle discharge,battery limit: Product to storage tank TK-200,P&ID-101,
+"3""-PL-1004-B1A-IH",1004,3,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",P-101A nozzle discharge,tee P-101A-D,P&ID-101,
+"1""-PL-1008-B1A-IH",1008,1,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",tee P-101B-MF,TK-101 nozzle N6,P&ID-101,Minimum-flow recycle sized for the larger pump's minimum continuous flow
+"2""-LS-2002-S1A-IP",2002,2,LS,Low-pressure steam,S1A,IP,"Low-pressure steam, 3.5 barg",steam,hot,tee FV-201-T1,tee FV-201-T2,P&ID-101,
+"3""-PL-1007-B1A-IH",1007,3,PL,Process liquid,B1A,IH,Hydrolysate,liquid,"corrosive, hot",tee LV-101-T1,tee LV-101-T2,P&ID-101,
