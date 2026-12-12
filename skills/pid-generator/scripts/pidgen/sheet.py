@@ -397,6 +397,11 @@ class SheetBuilder:
             # Leave a visible gap in any crossed stub, with no junction at the crossing.
             neck = (f'<line x1="{entry[0]:.1f}" y1="{entry[1]:.1f}" x2="{bend[0]:.1f}" y2="{bend[1]:.1f}" stroke="white" stroke-width="8"/>'
                     f'<path d="M {entry[0]:.1f},{entry[1]:.1f} L {bend[0]:.1f},{bend[1]:.1f} L {end[0]:.1f},{end[1]:.1f}" fill="none" stroke="{EQ}" stroke-width="1.6"/>')
+            if any(line.to == f"{tag}:{nid}" for line in self.m.lines):
+                # Repeat the inlet flow arrow on the final leg, clear of the bend and shell.
+                mid = ((bend[0] + entry[0]) / 2, (bend[1] + entry[1]) / 2)
+                neck += (f'<path d="M {bend[0]:.1f},{bend[1]:.1f} L {mid[0]:.1f},{mid[1]:.1f}" '
+                         'fill="none" stroke="none" stroke-width="2.6" marker-end="url(#aGreen)"/>')
         self.d.add(
             f'<g data-port="{esc(tag)}:{esc(nid)}" data-at="{end[0]:.1f},{end[1]:.1f}">{neck}'
             f'<line x1="{end[0] - t[0] * 7:.1f}" y1="{end[1] - t[1] * 7:.1f}" x2="{end[0] + t[0] * 7:.1f}" '
