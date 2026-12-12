@@ -4,7 +4,7 @@ By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncana
 
 **Describe your process in plain English and get a multi-sheet P&ID set that shows what is in the field, with the reason behind every judgment call written down.**
 
-[![P&ID-502 showing the D-502 deaerator and P-502A/B boiler feedwater pumps](example%20outputs/b503/out/PID-502.png)](example%20outputs/b503/out/PID-502.svg)
+[![P&ID-502 showing the D-502 deaerator and P-502A/B boiler feedwater pumps](skills/pid-generator/examples/b503/out/PID-502.png)](skills/pid-generator/examples/b503/out/PID-502.svg)
 
 *D-502 deaerator and boiler feedwater pumps. Follow the pressure-controlled steam supply to N4 on the deaerating head. The [boiler example](example%20outputs/b503/out/) includes all eight process sheets, the legend, the PDF set, the lists and the review. [Browse all four example sets](example%20outputs/).*
 
