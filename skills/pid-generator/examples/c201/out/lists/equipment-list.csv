@@ -1,0 +1,9 @@
+﻿Tag,Service,Type,Size / capacity,Design pressure (barg),Design temperature (°C),Material,Driver,Contents,Sheet
+C-201,Depropanizer,column,"1.5 m ID x 24 m T/T, 30 trays",20,120,CS,,Mixed C3/C4 LPG,P&ID-101
+E-201,Depropanizer overhead condenser,condenser,4.2 MW,20,120,CS,,Depropanizer overhead vapour,P&ID-102
+V-202,Reflux drum,drum,1.2 m ID x 3.6 m T/T,20,80,CS,,Propane,P&ID-102
+E-203,Depropanizer reboiler,reboiler,5.0 MW,20,160,CS,,Butanes,P&ID-103
+P-202A,Reflux pump,pump-centrifugal,35 m3/h @ 60 m,,,,motor 15 kW,Propane,P&ID-102
+P-202B,Reflux pump (spare),pump-centrifugal,35 m3/h @ 60 m,,,,motor 15 kW,Propane,P&ID-102
+P-203A,Bottoms pump,pump-centrifugal,25 m3/h @ 50 m,,,,motor 11 kW,Butanes,P&ID-103
+P-203B,Bottoms pump (spare),pump-centrifugal,25 m3/h @ 50 m,,,,motor 11 kW,Butanes,P&ID-103

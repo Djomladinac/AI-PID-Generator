@@ -1,0 +1,31 @@
+﻿Tag,Measured variable,Functions,Location,SIS,Alarms,Service,Mounted on,Loop,Interlock,Sheet
+FIC-201,flow,"indicate, control",dcs,,,,,F-201,,P&ID-101
+PT-201,pressure,transmit,field,,,,C-201 nozzle N2,P-201,,P&ID-101
+TT-203,temperature,transmit,field,,,,C-201 nozzle N3,T-203,,P&ID-101
+TIC-203,temperature,"indicate, control",dcs,,,,,T-203,,P&ID-101
+FIC-202,flow,"indicate, control",dcs,,,,,"T-203, F-202",,P&ID-102
+LIC-202,level,"indicate, control",dcs,,H L,,,L-202,,P&ID-102
+FIC-203,flow,"indicate, control",dcs,,,,,"F-203, T-207",,P&ID-103
+PIC-201,pressure,"indicate, control",dcs,,H L,,,P-201,,P&ID-101
+PDT-205,pressure,"differential, transmit",field,,,,C-201 nozzle N7,,,P&ID-101
+TI-206,temperature,indicate,field,,,,line 2010,,,P&ID-102
+TT-207,temperature,transmit,field,,,,C-201 nozzle N8,T-207,,P&ID-101
+TIC-207,temperature,"indicate, control",dcs,,,,,T-207,,P&ID-101
+LSLL-209,level,"switch, light/low, light/low",sis,yes,,,V-202 nozzle N4,,I-201,P&ID-102
+LG-210,level,glass/gauge,field,,,,line 2071,,,P&ID-102
+LIC-204,level,"indicate, control",dcs,,H L,,,L-204,,P&ID-103
+LSLL-211,level,"switch, light/low, light/low",sis,yes,,,E-203 nozzle N4,,I-202,P&ID-103
+LG-212,level,glass/gauge,field,,,,E-203 nozzle N5,,,P&ID-103
+PT-214,pressure,transmit,sis,yes,,,C-201 nozzle N9,,I-203,P&ID-101
+TI-215,temperature,indicate,field,,,,line 4002,,,P&ID-102
+LT-201,level,transmit,field,,H L,,line 2070,,,P&ID-101
+LT-204,level,transmit,field,,,,E-203 nozzle N3,L-204,,P&ID-103
+LG-201,level,glass/gauge,field,,,,line 2070,,,P&ID-101
+LT-202,level,transmit,field,,,,line 2071,L-202,,P&ID-102
+PI-202B,pressure,indicate,field,,,,line 2030,,,P&ID-102
+PI-202A,pressure,indicate,field,,,,line 2031,,,P&ID-102
+PI-203B,pressure,indicate,field,,,,line 2090,,,P&ID-103
+PI-203A,pressure,indicate,field,,,,line 2091,,,P&ID-103
+FT-201,flow,transmit,field,,,,line 2001,F-201,,P&ID-101
+FT-203,flow,transmit,field,,,,line 5001,F-203,,P&ID-103
+FT-202,flow,transmit,field,,,,line 2030,F-202,,P&ID-102

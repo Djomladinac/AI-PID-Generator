@@ -1,0 +1,42 @@
+﻿Line number,Sequence,Size (in),Service,Service description,Piping class,Insulation,Fluid,Phase,Hazards,From,To,Sheets,Notes
+"6""-OD-6102-W1A",6102,6,OD,Open drain,W1A,,"Cooling water, treated",liquid,,CT-601 nozzle N1,open: Drain hub,P&ID-601,"Basin overflow, no valve"
+"4""-RW-6103-W1A",6103,4,RW,Raw water,W1A,,Raw water makeup,liquid,,battery limit: Raw water makeup,CT-601 nozzle N2,P&ID-601,
+"4""-OD-6104-W1A",6104,4,OD,Open drain,W1A,,"Cooling water, treated",liquid,,CT-601 nozzle blowdown,open: Sewer,P&ID-601,"Basin drain, closed in service"
+"4""-CWS-6112-W1A",6112,4,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,tee T-SSF,F-601 nozzle N1,P&ID-601,
+"4""-CWR-6113-W1A",6113,4,CWR,Cooling water return,W1A,,"Cooling water, treated",liquid,,F-601 nozzle N2,tee T-SSR,P&ID-601,
+"3""-OD-6114-W1A",6114,3,OD,Open drain,W1A,,"Cooling water, treated",liquid,,F-601 nozzle N3,open: Sewer,P&ID-601,Backwash to sewer
+"2""-CBD-6115-W1A",6115,2,CBD,Cooling tower blowdown,W1A,,"Cooling water, treated",liquid,,tee T-BD,battery limit: Blowdown,P&ID-601,Blowdown holds 5 to 6 cycles of concentration
+"2""-VT-6211-V1A",6211,2,VT,Vent,V1A,,Non-oxidising biocide (isothiazolinone),liquid,"corrosive, toxic",TK-621 nozzle N1,open: Atmosphere,P&ID-602,
+"2""-VT-6212-V1A",6212,2,VT,Vent,V1A,,Sodium hypochlorite 12.5%,liquid,"corrosive, toxic",TK-622 nozzle N1,open: Atmosphere,P&ID-602,
+"2""-VT-6213-V1A",6213,2,VT,Vent,V1A,,Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),liquid,corrosive,TK-623 nozzle N1,open: Atmosphere,P&ID-602,
+"3/4""-CWS-6230-W1A",6230,3/4,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,tee T-SMP,CR-641 nozzle N1,"P&ID-602, P&ID-603","Sample flow 4 to 8 L/min, driven by the supply-to-basin head"
+"3/4""-CWS-6231-V1A",6231,3/4,CWS,Cooling water supply,V1A,,"Cooling water, treated",liquid,,CR-641 nozzle N2,PK-640 nozzle N1,P&ID-602,
+"3/4""-CWR-6232-V1A",6232,3/4,CWR,Cooling water return,V1A,,"Cooling water, treated",liquid,,PK-640 nozzle N2,CT-601 nozzle N6,"P&ID-601, P&ID-602",
+"8""-CWR-6302-W1A",6302,8,CWR,Cooling water return,W1A,,"Cooling water, treated",liquid,,E-631 nozzle tube-out,CT-601 nozzle water-in,"P&ID-601, P&ID-603",Return header: warm water back to the tower spray header
+"3/4""-OD-6303-W1A",6303,3/4,OD,Open drain,W1A,,"Cooling water, treated",liquid,,E-631 nozzle N1,open: Drain hub,P&ID-603,Thermal relief: cooling water side blocked in with the process hot
+"6""-PL-6304-B1A",6304,6,PL,Process liquid,B1A,,"Product, aqueous",liquid,hot,battery limit: Product cooler inlet,E-631 nozzle shell-in,P&ID-603,
+"6""-PL-6305-B1A",6305,6,PL,Process liquid,B1A,,"Product, aqueous",liquid,hot,E-631 nozzle shell-out,battery limit: Product cooler outlet,P&ID-603,
+"3""-CWS-6311-W1A",6311,3,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,tee T-E632,E-632 nozzle N2,P&ID-603,
+"3""-CWR-6312-W1A",6312,3,CWR,Cooling water return,W1A,,"Cooling water, treated",liquid,,E-632 nozzle N3,tee T-R1,P&ID-603,
+"3/4""-OD-6313-W1A",6313,3/4,OD,Open drain,W1A,,"Cooling water, treated",liquid,,E-632 nozzle N1,open: Drain hub,P&ID-603,Thermal relief: cooling water side blocked in with the process hot
+"3""-PL-6314-A1A",6314,3,PL,Process liquid,A1A,,Compressor lube oil,liquid,hot,battery limit: Compressor lube oil cooler inlet,E-632 nozzle N4,P&ID-603,
+"3""-PL-6315-A1A",6315,3,PL,Process liquid,A1A,,Compressor lube oil,liquid,hot,E-632 nozzle N5,battery limit: Compressor lube oil cooler outlet,P&ID-603,
+"8""-CWS-6321-W1A",6321,8,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,tee T-E633,E-633 nozzle tube-in,P&ID-603,
+"8""-CWR-6322-W1A",6322,8,CWR,Cooling water return,W1A,,"Cooling water, treated",liquid,,E-633 nozzle tube-out,tee T-R2,P&ID-603,
+"3/4""-OD-6323-W1A",6323,3/4,OD,Open drain,W1A,,"Cooling water, treated",liquid,,E-633 nozzle N1,open: Drain hub,P&ID-603,Thermal relief: cooling water side blocked in with the process hot
+"6""-PA-6324-G1A",6324,6,PA,Plant air,G1A,,Compressed plant air,gas,"hot, high-pressure",battery limit: Air compressor aftercooler inlet,E-633 nozzle shell-in,P&ID-603,
+"6""-PA-6325-G1A",6325,6,PA,Plant air,G1A,,Compressed plant air,gas,"hot, high-pressure",E-633 nozzle shell-out,battery limit: Air compressor aftercooler outlet,P&ID-603,
+"20""-CWS-6110-W1A",6110,20,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,CT-601 nozzle water-out,P-601B nozzle suction,P&ID-601,
+"20""-CWS-6110B-W1A",6110B,20,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,tee P-601A-S,P-601A nozzle suction,P&ID-601,
+"18""-CWS-6111-W1A",6111,18,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,P-601B nozzle discharge,E-631 nozzle tube-in,"P&ID-601, P&ID-603",
+"18""-CWS-6111B-W1A",6111B,18,CWS,Cooling water supply,W1A,,"Cooling water, treated",liquid,,P-601A nozzle discharge,tee P-601A-D,P&ID-601,
+"1""-CH-6221-V1A",6221,1,CH,Chemical,V1A,,Non-oxidising biocide (isothiazolinone),liquid,"corrosive, toxic",TK-621 nozzle bottom,P-621 nozzle suction,P&ID-602,
+"1/2""-CH-6201-V1A",6201,1/2,CH,Chemical,V1A,,Non-oxidising biocide (isothiazolinone),liquid,"corrosive, toxic",P-621 nozzle discharge,CT-601 nozzle N3,"P&ID-601, P&ID-602",
+"1""-CH-6201B-V1A",6201B,1,CH,Chemical,V1A,,Non-oxidising biocide (isothiazolinone),liquid,"corrosive, toxic",tee P-621-RV,TK-621 nozzle N2,P&ID-602,
+"1""-CH-6222-V1A",6222,1,CH,Chemical,V1A,,Sodium hypochlorite 12.5%,liquid,"corrosive, toxic",TK-622 nozzle bottom,P-622 nozzle suction,P&ID-602,
+"1/2""-CH-6202-V1A",6202,1/2,CH,Chemical,V1A,,Sodium hypochlorite 12.5%,liquid,"corrosive, toxic",P-622 nozzle discharge,CT-601 nozzle N4,"P&ID-601, P&ID-602",
+"1""-CH-6202B-V1A",6202B,1,CH,Chemical,V1A,,Sodium hypochlorite 12.5%,liquid,"corrosive, toxic",tee P-622-RV,TK-622 nozzle N2,P&ID-602,
+"1""-CH-6223-V1A",6223,1,CH,Chemical,V1A,,Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),liquid,corrosive,TK-623 nozzle bottom,P-623 nozzle suction,P&ID-602,
+"1/2""-CH-6203-V1A",6203,1/2,CH,Chemical,V1A,,Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),liquid,corrosive,P-623 nozzle discharge,CT-601 nozzle N5,"P&ID-601, P&ID-602",
+"1""-CH-6203B-V1A",6203B,1,CH,Chemical,V1A,,Scale and corrosion inhibitor with fluorescent tracer (3D TRASAR program),liquid,corrosive,tee P-623-RV,TK-623 nozzle N2,P&ID-602,
+"4""-RW-6103B-W1A",6103B,4,RW,Raw water,W1A,,Raw water makeup,liquid,,tee LV-610-T1,tee LV-610-T2,P&ID-601,

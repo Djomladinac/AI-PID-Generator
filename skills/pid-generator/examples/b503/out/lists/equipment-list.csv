@@ -1,0 +1,24 @@
+﻿Tag,Service,Type,Size / capacity,Design pressure (barg),Design temperature (°C),Material,Driver,Contents,Sheet
+TK-501,Condensate receiver,tank,"15 m3, 2.4 m dia x 3.6 m",0,120,SS304,,Condensate return,P&ID-501
+D-502,Deaerator,vessel,"Tray type, 50 t/h; storage 35 m3 (15 min at MCR); 0.35 barg / 108 C operating; full vacuum",3.5,150,CS,,"Boiler feedwater, deaerated",P&ID-502
+B-503,Package boiler,boiler,"D-type water tube, 45 t/h MCR, 17 barg saturated, natural gas, 31 MW fired",20.7,220,CS,,Boiler water,P&ID-503
+E-503,Economizer,exchanger,"2.1 MW, feedwater 105 to 150 C, flue gas 300 to 150 C",30,200,"CS, finned tubes",,"Boiler feedwater, deaerated",P&ID-503
+V-503,Water column,other,100 mm dia,20.7,220,CS,,Boiler water,P&ID-503
+K-504,Forced draft fan,blower,13 Nm3/s @ 6 kPa,,,,"motor 110 kW, variable speed",Combustion air,P&ID-504
+ST-504,Stack,stack,1.4 m dia x 25 m,,,,,Flue gas,P&ID-504
+V-505,Continuous blowdown flash tank,vessel,0.6 m dia x 1.8 m,3.5,150,CS,,Boiler blowdown,P&ID-505
+E-505,Blowdown heat exchanger,exchanger,"150 kW, blowdown 108 to 35 C",10,150,SS316 tubes,,Boiler blowdown,P&ID-505
+TK-505,Blowdown tank,tank,"1.5 m dia x 2.5 m, ASME, vented",1,200,CS,,Boiler blowdown,P&ID-505
+TK-506,Oxygen scavenger day tank,tank,1 m3,0,50,HDPE,,Oxygen scavenger (catalysed sodium sulfite),P&ID-506
+TK-507,Phosphate day tank,tank,1 m3,0,50,HDPE,,Phosphate internal treatment,P&ID-507
+TK-508,Neutralising amine day tank,tank,1 m3,0,50,SS316,,Neutralising amine,P&ID-508
+P-501A,Condensate pump,pump-centrifugal,40 m3/h @ 40 m,,,,motor 11 kW,Condensate return,P&ID-501
+P-501B,Condensate pump (spare),pump-centrifugal,40 m3/h @ 40 m,,,,motor 11 kW,Condensate return,P&ID-501
+P-502A,Boiler feedwater pump,pump-centrifugal,"55 m3/h @ 260 m, multistage",,,,motor 75 kW,"Boiler feedwater, deaerated",P&ID-502
+P-502B,Boiler feedwater pump (spare),pump-centrifugal,"55 m3/h @ 260 m, multistage",,,,motor 75 kW,"Boiler feedwater, deaerated",P&ID-502
+P-506A,Oxygen scavenger metering pump,pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Oxygen scavenger (catalysed sodium sulfite),P&ID-506
+P-506B,Oxygen scavenger metering pump (spare),pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Oxygen scavenger (catalysed sodium sulfite),P&ID-506
+P-507A,Phosphate metering pump,pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Phosphate internal treatment,P&ID-507
+P-507B,Phosphate metering pump (spare),pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Phosphate internal treatment,P&ID-507
+P-508A,Neutralising amine metering pump,pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Neutralising amine,P&ID-508
+P-508B,Neutralising amine metering pump (spare),pump-pd,0-20 L/h @ 25 bar,,,,"motor 0.25 kW, stroke adjust",Neutralising amine,P&ID-508

@@ -1,0 +1,87 @@
+﻿Tag or id,Kind,Body / type,Size (in),Role,Normal position,Fail position,SIS,On,Origin,Sheet
+line 6103/1,valve,gate,4,block,,,,line 6103,battery_limit,P&ID-601
+line 6103/2,blind,spectacle,4,,,,,line 6103,battery_limit,P&ID-601
+FE-619,flow element,magnetic,4,,,,,line 6103,orifice_run:FE-619,P&ID-601
+line 6103/6,valve,gate,4,block,,,,line 6103,cv_station:LV-610,P&ID-601
+line 6103/7,valve,ball,,bleed,,,,line 6103,cv_station:LV-610,P&ID-601
+LV-610,control valve,globe,3,,,FO,,line 6103,cv_station:LV-610,P&ID-601
+line 6103/11,valve,gate,4,block,,,,line 6103,cv_station:LV-610,P&ID-601
+line 6104/1,valve,gate,4,block,NC,,,line 6104,,P&ID-601
+V-6112,valve,gate,4,block,,,,line 6112,,P&ID-601
+V-6113,valve,gate,4,block,,,,line 6113,,P&ID-601
+FE-617,flow element,magnetic,2,,,,,line 6115,orifice_run:FE-617,P&ID-601
+XV-617,control valve,ball,2,,,FC,,line 6115,,P&ID-601
+line 6115/4,blind,spectacle,2,,,,,line 6115,battery_limit,P&ID-601
+line 6115/5,valve,gate,2,block,,,,line 6115,battery_limit,P&ID-601
+line 6230/2,valve,ball,3/4,block,,,,line 6230,,"P&ID-602, P&ID-603"
+line 6230/3,strainer,y,3/4,,,,,line 6230,,"P&ID-602, P&ID-603"
+line 6232/1,valve,ball,3/4,block,,,,line 6232,,"P&ID-601, P&ID-602"
+TV-631,control valve,butterfly,8,,,FO,,line 6302,cv_station:TV-631,"P&ID-601, P&ID-603"
+V-6101,valve,butterfly,8,block,,,,line 6302,,"P&ID-601, P&ID-603"
+PSV-635,psv,,3/4,,,,,line 6303,psv_station:PSV-635,P&ID-603
+line 6304/1,valve,gate,6,block,,,,line 6304,battery_limit,P&ID-603
+line 6304/2,blind,spectacle,6,,,,,line 6304,battery_limit,P&ID-603
+line 6305/2,blind,spectacle,6,,,,,line 6305,battery_limit,P&ID-603
+line 6305/3,valve,gate,6,block,,,,line 6305,battery_limit,P&ID-603
+line 6311/1,valve,butterfly,3,block,,,,line 6311,,P&ID-603
+line 6312/2,valve,globe,3,throttle,,,,line 6312,,P&ID-603
+PSV-636,psv,,3/4,,,,,line 6313,psv_station:PSV-636,P&ID-603
+line 6314/1,valve,gate,3,block,,,,line 6314,battery_limit,P&ID-603
+line 6314/2,blind,spectacle,3,,,,,line 6314,battery_limit,P&ID-603
+line 6315/2,blind,spectacle,3,,,,,line 6315,battery_limit,P&ID-603
+line 6315/3,valve,gate,3,block,,,,line 6315,battery_limit,P&ID-603
+line 6321/1,valve,butterfly,8,block,,,,line 6321,,P&ID-603
+line 6322/2,valve,globe,8,throttle,,,,line 6322,,P&ID-603
+PSV-637,psv,,3/4,,,,,line 6323,psv_station:PSV-637,P&ID-603
+line 6324/1,valve,gate,6,block,,,,line 6324,battery_limit,P&ID-603
+line 6324/2,blind,spectacle,6,,,,,line 6324,battery_limit,P&ID-603
+line 6325/2,blind,spectacle,6,,,,,line 6325,battery_limit,P&ID-603
+line 6325/3,valve,gate,6,block,,,,line 6325,battery_limit,P&ID-603
+line 6110/1,valve,gate,20,block,,,,line 6110,pump_set:P-601A/P-601B,P&ID-601
+line 6110/3,valve,gate,20,block,,,,line 6110,pump_set:P-601A/P-601B,P&ID-601
+line 6110/4,strainer,temporary,20,,,,,line 6110,pump_set:P-601A/P-601B,P&ID-601
+line 6110B/1,valve,gate,20,block,,,,line 6110B,pump_set:P-601A/P-601B,P&ID-601
+line 6110B/2,strainer,temporary,20,,,,,line 6110B,pump_set:P-601A/P-601B,P&ID-601
+PI-601B root,valve,ball,,root,,,,line 6111,pump_set:P-601A/P-601B,"P&ID-601, P&ID-603"
+line 6111/3,check valve,swing,18,,,,,line 6111,pump_set:P-601A/P-601B,"P&ID-601, P&ID-603"
+line 6111/4,valve,gate,18,block,,,,line 6111,pump_set:P-601A/P-601B,"P&ID-601, P&ID-603"
+FE-614,flow element,magnetic,18,,,,,line 6111,orifice_run:FE-614,"P&ID-601, P&ID-603"
+PI-616 root,valve,ball,,root,,,,line 6111,pump_set:P-601A/P-601B,"P&ID-601, P&ID-603"
+V-6111,valve,butterfly,18,block,,,,line 6111,pump_set:P-601A/P-601B,"P&ID-601, P&ID-603"
+PI-601A root,valve,ball,,root,,,,line 6111B,pump_set:P-601A/P-601B,P&ID-601
+line 6111B/3,check valve,swing,18,,,,,line 6111B,pump_set:P-601A/P-601B,P&ID-601
+line 6111B/4,valve,gate,18,block,,,,line 6111B,pump_set:P-601A/P-601B,P&ID-601
+line 6221/1,valve,ball,1,block,,,,line 6221,pump_set:P-621,P&ID-602
+line 6221/2,valve,ball,1,block,,,,line 6221,pump_set:P-621,P&ID-602
+line 6221/3,strainer,y,1,,,,,line 6221,pump_set:P-621,P&ID-602
+PI-621 root,valve,ball,,root,,,,line 6201,pump_set:P-621,"P&ID-601, P&ID-602"
+line 6201/2,check valve,swing,1/2,,,,,line 6201,pump_set:P-621,"P&ID-601, P&ID-602"
+line 6201/4,valve,ball,1/2,block,,,,line 6201,pump_set:P-621,"P&ID-601, P&ID-602"
+CK-6201,check valve,lift,1/2,,,,,line 6201,pump_set:P-621,"P&ID-601, P&ID-602"
+PSV-621,psv,,1,,,,,line 6201B,pump_set:P-621,P&ID-602
+line 6222/1,valve,ball,1,block,,,,line 6222,pump_set:P-622,P&ID-602
+line 6222/2,valve,ball,1,block,,,,line 6222,pump_set:P-622,P&ID-602
+line 6222/3,strainer,y,1,,,,,line 6222,pump_set:P-622,P&ID-602
+PI-622 root,valve,ball,,root,,,,line 6202,pump_set:P-622,"P&ID-601, P&ID-602"
+line 6202/2,check valve,swing,1/2,,,,,line 6202,pump_set:P-622,"P&ID-601, P&ID-602"
+line 6202/4,valve,ball,1/2,block,,,,line 6202,pump_set:P-622,"P&ID-601, P&ID-602"
+CK-6202,check valve,lift,1/2,,,,,line 6202,pump_set:P-622,"P&ID-601, P&ID-602"
+PSV-622,psv,,1,,,,,line 6202B,pump_set:P-622,P&ID-602
+line 6223/1,valve,ball,1,block,,,,line 6223,pump_set:P-623,P&ID-602
+line 6223/2,valve,ball,1,block,,,,line 6223,pump_set:P-623,P&ID-602
+line 6223/3,strainer,y,1,,,,,line 6223,pump_set:P-623,P&ID-602
+PI-623 root,valve,ball,,root,,,,line 6203,pump_set:P-623,"P&ID-601, P&ID-602"
+line 6203/2,check valve,swing,1/2,,,,,line 6203,pump_set:P-623,"P&ID-601, P&ID-602"
+line 6203/4,valve,ball,1/2,block,,,,line 6203,pump_set:P-623,"P&ID-601, P&ID-602"
+CK-6203,check valve,lift,1/2,,,,,line 6203,pump_set:P-623,"P&ID-601, P&ID-602"
+PSV-623,psv,,1,,,,,line 6203B,pump_set:P-623,P&ID-602
+line 6103B/1,valve,globe,4,bypass,NC,,,line 6103B,cv_station:LV-610,P&ID-601
+LT-610 root,valve,ball,,root,,,,CT-601 N7,,
+LSLL-611 root,valve,ball,,root,,,,CT-601 N8,,
+LT-651 root,valve,ball,,root,,,,TK-621 N3,,
+LT-652 root,valve,ball,,root,,,,TK-622 N3,,
+LT-653 root,valve,ball,,root,,,,TK-623 N3,,
+AIT-641 root,valve,ball,,root,,,,PK-640 N3,,
+AIT-642 root,valve,ball,,root,,,,PK-640 N4,,
+AIT-643 root,valve,ball,,root,,,,PK-640 N5,,
+AIT-644 root,valve,ball,,root,,,,PK-640 N6,,

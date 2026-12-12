@@ -1,0 +1,56 @@
+﻿Tag or id,Kind,Body / type,Size (in),Role,Normal position,Fail position,SIS,On,Origin,Sheet
+line 1001/1,valve,gate,3,block,,,,line 1001,battery_limit,P&ID-101
+line 1001/2,valve,ball,,bleed,,,,line 1001,battery_limit,P&ID-101
+line 1001/3,blind,spectacle,3,,,,,line 1001,battery_limit,P&ID-101
+XV-103,control valve,ball,3,,,FC,yes,line 1001,,P&ID-101
+line 1009/1,valve,gate,2,block,CSO,,,line 1009,psv_station:PSV-101,P&ID-101
+PSV-101,psv,,2,,,,,line 1009,psv_station:PSV-101,P&ID-101
+line 1009/4,valve,gate,2,block,CSO,,,line 1009,psv_station:PSV-101,P&ID-101
+line 2001/1,valve,gate,2,block,,,,line 2001,,P&ID-101
+FE-201,flow element,orifice,2,,,,,line 2001,orifice_run:FE-201,P&ID-101
+FT-201 root,valve,needle,,root,,,,line 2001,orifice_run:FE-201,P&ID-101
+line 2001/5,valve,gate,2,block,,,,line 2001,cv_station:FV-201,P&ID-101
+line 2001/6,valve,ball,,bleed,,,,line 2001,cv_station:FV-201,P&ID-101
+FV-201,control valve,globe,1,,,FC,,line 2001,cv_station:FV-201,P&ID-101
+line 2001/10,valve,gate,2,block,,,,line 2001,cv_station:FV-201,P&ID-101
+line 2003/1,valve,ball,1,block,,,,line 2003,trap_station,P&ID-101
+line 2003/2,strainer,y,1,,,,,line 2003,trap_station,P&ID-101
+line 2003/3,steam trap,ft,1,,,,,line 2003,trap_station,P&ID-101
+line 2003/4,valve,ball,,test,,,,line 2003,trap_station,P&ID-101
+line 2003/5,check valve,lift,1,,,,,line 2003,trap_station,P&ID-101
+line 2003/6,valve,ball,1,block,,,,line 2003,trap_station,P&ID-101
+line 3001/1,valve,ball,1,block,,,,line 3001,utility_connection,P&ID-101
+line 3001/2,valve,ball,,bleed,,,,line 3001,utility_connection,P&ID-101
+line 3001/3,valve,ball,1,block,,,,line 3001,utility_connection,P&ID-101
+line 3001/4,check valve,lift,1,,,,,line 3001,utility_connection,P&ID-101
+line 1002/1,valve,gate,4,block,,,,line 1002,pump_set:P-101A/P-101B,P&ID-101
+line 1002/3,valve,gate,4,block,,,,line 1002,pump_set:P-101A/P-101B,P&ID-101
+line 1002/4,strainer,temporary,4,,,,,line 1002,pump_set:P-101A/P-101B,P&ID-101
+line 1003/1,valve,gate,4,block,,,,line 1003,pump_set:P-101A/P-101B,P&ID-101
+line 1003/2,strainer,temporary,4,,,,,line 1003,pump_set:P-101A/P-101B,P&ID-101
+PI-104B root,valve,ball,,root,,,,line 1005,pump_set:P-101A/P-101B,P&ID-101
+line 1005/3,check valve,swing,3,,,,,line 1005,pump_set:P-101A/P-101B,P&ID-101
+line 1005/4,valve,gate,3,block,,,,line 1005,pump_set:P-101A/P-101B,P&ID-101
+line 1005/7,valve,ball,,sample,,,,line 1005,sample_point,P&ID-101
+line 1005/9,valve,gate,3,block,,,,line 1005,cv_station:LV-101,P&ID-101
+line 1005/10,valve,ball,,bleed,,,,line 1005,cv_station:LV-101,P&ID-101
+LV-101,control valve,globe,2,,,FC,,line 1005,cv_station:LV-101,P&ID-101
+line 1005/14,valve,ball,,bleed,,,,line 1005,cv_station:LV-101,P&ID-101
+line 1005/15,valve,gate,3,block,,,,line 1005,cv_station:LV-101,P&ID-101
+line 1005/17,blind,spectacle,3,,,,,line 1005,battery_limit,P&ID-101
+line 1005/18,valve,ball,,bleed,,,,line 1005,battery_limit,P&ID-101
+line 1005/19,valve,gate,3,block,,,,line 1005,battery_limit,P&ID-101
+PI-104A root,valve,ball,,root,,,,line 1004,pump_set:P-101A/P-101B,P&ID-101
+line 1004/3,check valve,swing,3,,,,,line 1004,pump_set:P-101A/P-101B,P&ID-101
+line 1004/4,valve,gate,3,block,,,,line 1004,pump_set:P-101A/P-101B,P&ID-101
+RO-101,restriction orifice,,1,,,,,line 1008,pump_set:P-101A/P-101B,P&ID-101
+line 1008/2,valve,ball,1,block,,,,line 1008,pump_set:P-101A/P-101B,P&ID-101
+line 2002/1,valve,globe,2,bypass,NC,,,line 2002,cv_station:FV-201,P&ID-101
+line 1007/1,valve,globe,3,bypass,NC,,,line 1007,cv_station:LV-101,P&ID-101
+LT-101 root,valve,ball,,root,,,,TK-101 N10,,
+PT-102 root,valve,ball,,root,,,,TK-101 N12,,
+LSHH-103 root,valve,ball,,root,,,,TK-101 N13,,
+LSLL-104 root,valve,ball,,root,,,,TK-101 N14,,
+LG-105 root,valve,ball,,root,,,,TK-101 N15,,
+TK-101 N8/1,valve,ball,,vent,,,,TK-101 N8,vessel_basics:TK-101,
+TK-101 N9/1,valve,ball,,drain,,,,TK-101 N9,vessel_basics:TK-101,

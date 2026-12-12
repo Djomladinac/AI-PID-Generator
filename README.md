@@ -155,6 +155,7 @@ skills/pid-generator/
   assets/symbols/             131 symbols, each an SVG file with named connection points
   assets/profiles/            drawing standard settings: ISA-5.1, ANSI D
   scripts/pidgen/             model, rule checks, templates, sheet builder, checks, lists, PDF, DEXPI, PFD reader
+  examples/                   the same examples as example outputs/, so they go with the skill when it is copied
 docs/                         README diagram, the script that draws it, and the design plan
 tests/                        pytest suite: rules, templates, drawing, sets, outputs, PFD reading
 ```

@@ -1,0 +1,66 @@
+﻿Tag,Measured variable,Functions,Location,SIS,Alarms,Service,Mounted on,Loop,Interlock,Sheet
+AIT-501,analysis,"indicate, transmit",field,,H HH,,line 5101,,I-501,P&ID-501
+LT-504,level,transmit,field,,,,line 5105,L-504,,P&ID-501
+LIC-504,level,"indicate, control",dcs,,H L,,,L-504,,P&ID-501
+LG-505,level,glass/gauge,field,,,,line 5105,,,P&ID-501
+LSLL-506,level,"switch, light/low, light/low",field,,,,TK-501 nozzle N6,,I-502,P&ID-501
+TI-507,temperature,indicate,field,,,,TK-501 nozzle N7,,,P&ID-501
+PT-510,pressure,transmit,field,,,,D-502 nozzle N9,P-510,,P&ID-502
+PIC-510,pressure,"indicate, control",dcs,,H L,,,P-510,,P&ID-502
+LT-511,level,transmit,field,,,,line 5208,L-511,,P&ID-502
+LIC-511,level,"indicate, control",dcs,,H L,,,L-511,,P&ID-502
+LG-512,level,glass/gauge,field,,,,line 5208,,,P&ID-502
+LSLL-513,level,"switch, light/low, light/low",field,,,,D-502 nozzle N11,,I-503,P&ID-502
+TI-514,temperature,indicate,field,,,,D-502 nozzle N10,,,P&ID-502
+AIT-515,analysis,"indicate, transmit",field,,H,,line 5211,,,P&ID-502
+LT-520,level,transmit,field,,,,line 5308,L-520,,P&ID-503
+LIC-520,level,"indicate, control",dcs,,H L,,,L-520,,P&ID-503
+FT-521,flow,transmit,field,,,,line 5211,F-521,,P&ID-503
+FIC-521,flow,"indicate, control",dcs,,,,,"L-520, F-521, F-522",,P&ID-503
+FT-522,flow,transmit,field,,,,line 5301,F-522,,P&ID-503
+FY-522,flow,relay/compute/convert,dcs,,,,,F-522,,P&ID-503
+LG-523,level,glass/gauge,field,,,,V-503 nozzle N3,,,P&ID-503
+LSLL-525,level,"switch, light/low, light/low",sis,yes,,,B-503 nozzle N13,,I-504,P&ID-503
+LSLL-526,level,"switch, light/low, light/low",sis,yes,,,V-503 nozzle N4,,I-504,P&ID-503
+PSHH-528,pressure,"switch, high, high",sis,yes,,,line 5301,,I-504,P&ID-503
+AIT-531,analysis,"indicate, transmit",field,,,,line 5307,A-531,,P&ID-503
+AIC-531,analysis,"indicate, control",dcs,,H,,,A-531,,P&ID-503
+PT-532,pressure,transmit,field,,,,line 5301,P-532,,P&ID-503
+PIC-532,pressure,"indicate, control",dcs,,H L,,,P-532,,P&ID-503
+BSL-533,burner/flame,"switch, light/low",sis,yes,,,B-503 nozzle N11,,I-504,P&ID-503
+TI-534,temperature,indicate,field,,,,line 5302,,,P&ID-503
+FT-540,flow,transmit,field,,,,line 5402,F-540,,P&ID-504
+FIC-540,flow,"indicate, control",dcs,,L,,,"F-540, A-541",,P&ID-504
+AIT-541,analysis,"indicate, transmit",field,,L H,,ST-504 nozzle N1,A-541,,P&ID-504
+AIC-541,analysis,"indicate, control",dcs,,,,,A-541,,P&ID-504
+FT-542,flow,transmit,field,,,,line 5403,F-542,,P&ID-504
+FIC-542,flow,"indicate, control",dcs,,,,,"P-532, F-542",,P&ID-504
+PSLL-545,pressure,"switch, light/low, light/low",sis,yes,,,line 5403,,I-504,P&ID-504
+PSHH-546,pressure,"switch, high, high",sis,yes,,,line 5403,,I-504,P&ID-504
+FSLL-550,flow,"switch, light/low, light/low",sis,yes,,,line 5402,,I-504,P&ID-504
+TI-551,temperature,indicate,field,,H,,ST-504 nozzle N2,,,P&ID-504
+TI-535,temperature,indicate,field,,,,line 5409,,,P&ID-503
+LT-560,level,transmit,field,,,,line 5508,L-560,,P&ID-505
+LIC-560,level,"indicate, control",dcs,,H L,,,L-560,,P&ID-505
+LG-561,level,glass/gauge,field,,,,line 5508,,,P&ID-505
+TT-564,temperature,transmit,field,,,,line 5510,T-564,,P&ID-505
+TIC-564,temperature,"indicate, control",dcs,,H,,,T-564,,P&ID-505
+TI-565,temperature,indicate,field,,,,line 5503,,,P&ID-505
+LT-570,level,transmit,field,,H L,,TK-506 nozzle N3,,,P&ID-506
+LG-571,level,glass/gauge,field,,,,TK-506 nozzle N4,,,P&ID-506
+LT-572,level,transmit,field,,H L,,TK-507 nozzle N3,,,P&ID-507
+LG-573,level,glass/gauge,field,,,,TK-507 nozzle N4,,,P&ID-507
+LT-574,level,transmit,field,,H L,,TK-508 nozzle N3,,,P&ID-508
+LG-575,level,glass/gauge,field,,,,TK-508 nozzle N4,,,P&ID-508
+PI-501B,pressure,indicate,field,,,,line 5111,,,P&ID-501
+PI-501A,pressure,indicate,field,,,,line 5111B,,,P&ID-501
+PI-502B,pressure,indicate,field,,,,line 5211,,,P&ID-502
+PI-502A,pressure,indicate,field,,,,line 5211B,,,P&ID-502
+PI-506B,pressure,indicate,field,,,,line 5601,,,P&ID-506
+PI-506A,pressure,indicate,field,,,,line 5601D,,,P&ID-506
+PI-507B,pressure,indicate,field,,,,line 5602,,,P&ID-507
+PI-507A,pressure,indicate,field,,,,line 5602D,,,P&ID-507
+PI-508B,pressure,indicate,field,,,,line 5603,,,P&ID-508
+PI-508A,pressure,indicate,field,,,,line 5603D,,,P&ID-508
+FT-566,flow,transmit,field,,,,line 5505,,,P&ID-505
+FT-508,flow,transmit,field,,,,line 5111,,,P&ID-501

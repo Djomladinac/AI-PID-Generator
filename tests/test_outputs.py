@@ -198,3 +198,17 @@ def test_pdf_set_has_one_page_per_sheet_at_sheet_size(tmp_path):
     assert len(r.pages) == 2
     assert round(float(r.pages[0].mediabox.width) / 72) == 34
     assert "P&ID-102" in r.pages[1].extract_text()
+
+
+def test_example_copies_match():
+    """`example outputs/` at the root and the skill's `examples/` must hold the same files."""
+    from conftest import ROOT, SKILL
+
+    def tree(base):
+        return {p.relative_to(base).as_posix(): p.read_bytes()
+                for p in base.rglob("*") if p.is_file() and "review" not in p.relative_to(base).parts[2:3]}
+
+    root, skill = tree(ROOT / "example outputs"), tree(SKILL / "examples")
+    assert sorted(root) == sorted(skill), "the two example folders list different files"
+    differ = [k for k in root if root[k] != skill[k]]
+    assert not differ, f"these example files differ between the two copies: {differ}"

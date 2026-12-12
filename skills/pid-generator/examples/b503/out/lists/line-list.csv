@@ -1,0 +1,81 @@
+﻿Line number,Sequence,Size (in),Service,Service description,Piping class,Insulation,Fluid,Phase,Hazards,From,To,Sheets,Notes
+"4""-SC-5101-S1A-IP",5101,4,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,battery limit: Condensate return from plant,TK-501 nozzle N1,P&ID-501,
+"4""-SC-5102-S1A-IP",5102,4,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,tee T-DUMP,battery limit: Contaminated condensate to sewer,P&ID-501,
+"4""-VT-5103-S1A",5103,4,VT,Vent,S1A,,Condensate return,liquid,hot,TK-501 nozzle N2,open: Atmosphere,P&ID-501,"Open vent, no valve; discharge above the tank roof away from platforms"
+"4""-OD-5104-S1A",5104,4,OD,Open drain,S1A,,Condensate return,liquid,hot,TK-501 nozzle N3,open: Drain hub,P&ID-501,Overflow through a loop seal to the drain hub
+"2""-VT-5201-S1A",5201,2,VT,Vent,S1A,,"Low-pressure steam, 3.5 barg",steam,hot,D-502 nozzle vent,open: Atmosphere,P&ID-502,Continuous vent: non-condensable gas and a small steam plume
+"6""-LS-5202-S1A-IH",5202,6,LS,Low-pressure steam,S1A,IH,"Low-pressure steam, 3.5 barg",steam,hot,battery limit: LP steam header,D-502 nozzle N4,P&ID-502,
+"4""-OD-5205-A1A-IP",5205,4,OD,Open drain,A1A,IP,"Boiler feedwater, deaerated",liquid,hot,D-502 nozzle N6,TK-505 nozzle N3,"P&ID-502, P&ID-505",Overflow through a loop seal sized for the deaerator pressure
+"4""-VT-5206-S1A",5206,4,VT,Vent,S1A,,"Low-pressure steam, 3.5 barg",steam,hot,D-502 nozzle N7,open: Atmosphere,P&ID-502,
+"1""-BFW-5308-A3A-IP",5308,1,BFW,Boiler feed water,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle L1,V-503 nozzle N1,P&ID-503,
+"1""-BFW-5311-A3A-IP",5311,1,BFW,Boiler feed water,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle L2,V-503 nozzle N2,P&ID-503,
+"10""-MS-5301-S3A-IH",5301,10,MS,Medium-pressure steam,S3A,IH,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle N1,battery limit: MP steam header,P&ID-503,FE-522: straight run upstream and downstream per meter run requirements
+"4""-BFW-5302-A6A-IP",5302,4,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,E-503 nozzle water-out,B-503 nozzle N5,P&ID-503,
+"2""-BFW-5303-A6A",5303,2,BFW,Boiler feed water,A6A,,"Boiler feedwater, deaerated",liquid,hot,tee T-ECO,open: Safe location,P&ID-503,
+"4""-VT-5304-S3A",5304,4,VT,Vent,S3A,,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle N2,open: Atmosphere,P&ID-503,
+"4""-VT-5305-S3A",5305,4,VT,Vent,S3A,,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle N3,open: Atmosphere,P&ID-503,
+"1""-VT-5306-S3A",5306,1,VT,Vent,S3A,,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle N4,open: Atmosphere,P&ID-503,"Drum vent, open during start-up until steam blows"
+"1""-BD-5307-A3A-IP",5307,1,BD,Boiler blowdown,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle N7,V-505 nozzle N1,"P&ID-503, P&ID-505",Continuous blowdown from an internal collector pipe below the low water level
+"1-1/2""-BD-5310-A6A-IP",5310,1-1/2,BD,Boiler blowdown,A6A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle N8,TK-505 nozzle N2,"P&ID-503, P&ID-505",Intermittent bottom blowdown: two valves in series per ASME I
+"40""-CA-5401-D1A",5401,40,CA,Combustion air,D1A,,Combustion air,gas,,open: Atmosphere,K-504 nozzle inlet,P&ID-504,Inlet screen and silencer at the fan inlet
+"40""-CA-5402-D1A",5402,40,CA,Combustion air,D1A,,Combustion air,gas,,K-504 nozzle discharge,B-503 nozzle air-in,"P&ID-503, P&ID-504",
+"4""-FG-5403-A1A",5403,4,FG,Fuel gas,A1A,,Natural gas,gas,flammable,battery limit: Natural gas supply,B-503 nozzle fuel-in,"P&ID-503, P&ID-504",FE-542: straight run upstream and downstream per meter run requirements
+"1""-FG-5404-A1A",5404,1,FG,Fuel gas,A1A,,Natural gas,gas,flammable,tee T-PSV,open: Safe location,P&ID-504,
+"1""-VT-5405-A1A",5405,1,VT,Vent,A1A,,Natural gas,gas,flammable,tee T-VNT,open: Safe location,P&ID-504,
+"1""-FG-5406-A1A",5406,1,FG,Fuel gas,A1A,,Natural gas,gas,flammable,tee T-PIL,B-503 nozzle pilot-in,"P&ID-503, P&ID-504",
+"3/4""-VT-5407-A1A",5407,3/4,VT,Vent,A1A,,Natural gas,gas,flammable,tee T-PVN,open: Safe location,P&ID-504,
+"48""-FLG-5408-D1A",5408,48,FLG,Flue gas,D1A,,Flue gas,gas,hot,B-503 nozzle flue-out,E-503 nozzle gas-in,P&ID-503,
+"48""-FLG-5409-D1A",5409,48,FLG,Flue gas,D1A,,Flue gas,gas,hot,E-503 nozzle gas-out,ST-504 nozzle inlet,"P&ID-503, P&ID-504",
+"3""-LS-5501-S1A-IH",5501,3,LS,Low-pressure steam,S1A,IH,"Low-pressure steam, 3.5 barg",steam,hot,V-505 nozzle top,tee T-FLS,"P&ID-502, P&ID-505",Flash steam to the deaerator
+"1""-BD-5502-A1A-IP",5502,1,BD,Boiler blowdown,A1A,IP,Boiler blowdown,liquid,hot,V-505 nozzle bottom,E-505 nozzle tube-in,P&ID-505,
+"1""-BD-5503-A1A",5503,1,BD,Boiler blowdown,A1A,,Boiler blowdown,liquid,hot,E-505 nozzle tube-out,TK-505 nozzle N1,P&ID-505,
+"1-1/2""-VT-5504-A1A",5504,1-1/2,VT,Vent,A1A,,"Low-pressure steam, 3.5 barg",steam,hot,V-505 nozzle N2,open: Atmosphere,P&ID-505,
+"3""-DW-5505-W1A",5505,3,DW,Demineralized water,W1A,,Softened makeup water,liquid,,battery limit: Softened makeup water,E-505 nozzle shell-in,P&ID-505,
+"3""-DW-5506-W1A-IP",5506,3,DW,Demineralized water,W1A,IP,Softened makeup water,liquid,,E-505 nozzle shell-out,D-502 nozzle N1,"P&ID-502, P&ID-505",
+"1""-DW-5507-W1A",5507,1,DW,Demineralized water,W1A,,Softened makeup water,liquid,,tee T-TSV,open: Drain hub,P&ID-505,Thermal relief: makeup side blocked in while blowdown flows
+"8""-VT-5509-A1A",5509,8,VT,Vent,A1A,,Boiler blowdown,liquid,hot,TK-505 nozzle top,open: Atmosphere,P&ID-505,"Open vent with no valve, terminating above the roof"
+"4""-OD-5510-A1A",5510,4,OD,Open drain,A1A,,Boiler blowdown,liquid,hot,TK-505 nozzle bottom,battery limit: Plant sewer,P&ID-505,Discharge below 60 C to the sewer
+"2""-CWS-5511-W1A",5511,2,CWS,Cooling water supply,W1A,,Cooling water,liquid,,utility: Cooling water supply,TK-505 nozzle N4,P&ID-505,
+"2""-VT-5611-B1A",5611,2,VT,Vent,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,TK-506 nozzle N1,open: Atmosphere,P&ID-506,
+"2""-CH-5621-B1A",5621,2,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,open: Chemical tote hose connection,TK-506 nozzle top,P&ID-506,
+"2""-VT-5612-B1A",5612,2,VT,Vent,B1A,,Phosphate internal treatment,liquid,corrosive,TK-507 nozzle N1,open: Atmosphere,P&ID-507,
+"2""-CH-5622-B1A",5622,2,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,open: Chemical tote hose connection,TK-507 nozzle top,P&ID-507,
+"2""-VT-5613-B1A",5613,2,VT,Vent,B1A,,Neutralising amine,liquid,"corrosive, flammable",TK-508 nozzle N1,open: Atmosphere,P&ID-508,
+"2""-CH-5623-B1A",5623,2,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",open: Chemical tote hose connection,TK-508 nozzle top,P&ID-508,
+"2""-SC-5105-A1A",5105,2,SC,Steam condensate,A1A,,Condensate return,liquid,hot,TK-501 nozzle L2,TK-501 nozzle L1,P&ID-501,Level bridle
+"6""-SC-5110-S1A-IP",5110,6,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,TK-501 nozzle N4,P-501B nozzle suction,P&ID-501,
+"6""-SC-5110B-S1A-IP",5110B,6,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,tee P-501A-S,P-501A nozzle suction,P&ID-501,
+"4""-SC-5111-S1A-IP",5111,4,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,P-501B nozzle discharge,D-502 nozzle N2,"P&ID-501, P&ID-502",FE-508: straight run upstream and downstream per meter run requirements
+"4""-SC-5111B-S1A-IP",5111B,4,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,P-501A nozzle discharge,tee P-501A-D,P&ID-501,
+"2""-SC-5112-S1A-IP",5112,2,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,tee P-501B-MF,TK-501 nozzle N5,P&ID-501,Minimum-flow recycle sized for the larger pump's minimum continuous flow
+"2""-BFW-5208-A3A",5208,2,BFW,Boiler feed water,A3A,,"Boiler feedwater, deaerated",liquid,hot,D-502 nozzle L2,D-502 nozzle L1,P&ID-502,Level bridle
+"8""-BFW-5210-A1A-IP",5210,8,BFW,Boiler feed water,A1A,IP,"Boiler feedwater, deaerated",liquid,hot,D-502 nozzle outlet,P-502B nozzle suction,P&ID-502,
+"8""-BFW-5210B-A1A-IP",5210B,8,BFW,Boiler feed water,A1A,IP,"Boiler feedwater, deaerated",liquid,hot,tee P-502A-S,P-502A nozzle suction,P&ID-502,
+"4""-BFW-5211-A6A-IP",5211,4,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,P-502B nozzle discharge,E-503 nozzle water-in,"P&ID-502, P&ID-503",FE-521: straight run upstream and downstream per meter run requirements
+"4""-BFW-5211B-A6A-IP",5211B,4,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,P-502A nozzle discharge,tee P-502A-D,P&ID-502,
+"3""-BFW-5212-A6A-IP",5212,3,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,tee P-502B-MF,D-502 nozzle N8,P&ID-502,Minimum-flow recycle sized for the larger pump's minimum continuous flow
+"2""-BD-5508-A1A",5508,2,BD,Boiler blowdown,A1A,,Boiler blowdown,liquid,hot,V-505 nozzle L2,V-505 nozzle L1,P&ID-505,Level bridle
+"1""-CH-5631-B1A",5631,1,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,TK-506 nozzle bottom,P-506B nozzle suction,P&ID-506,
+"1""-CH-5631B-B1A",5631B,1,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,tee P-506A-S,P-506A nozzle suction,P&ID-506,
+"1/2""-CH-5601-B1A",5601,1/2,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,P-506B nozzle discharge,D-502 nozzle N5,"P&ID-502, P&ID-506",
+"1/2""-CH-5601D-B1A",5601D,1/2,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,P-506A nozzle discharge,tee P-506A-D,P&ID-506,
+"1""-CH-5601B-B1A",5601B,1,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,tee P-506B-RV,TK-506 nozzle N6,P&ID-506,
+"1""-CH-5601C-B1A",5601C,1,CH,Chemical,B1A,,Oxygen scavenger (catalysed sodium sulfite),liquid,corrosive,tee P-506A-RV,TK-506 nozzle N2,P&ID-506,
+"1""-CH-5632-B1A",5632,1,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,TK-507 nozzle bottom,P-507B nozzle suction,P&ID-507,
+"1""-CH-5632B-B1A",5632B,1,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,tee P-507A-S,P-507A nozzle suction,P&ID-507,
+"1/2""-CH-5602-B1A",5602,1/2,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,P-507B nozzle discharge,B-503 nozzle N6,"P&ID-503, P&ID-507",
+"1/2""-CH-5602D-B1A",5602D,1/2,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,P-507A nozzle discharge,tee P-507A-D,P&ID-507,
+"1""-CH-5602B-B1A",5602B,1,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,tee P-507B-RV,TK-507 nozzle N6,P&ID-507,
+"1""-CH-5602C-B1A",5602C,1,CH,Chemical,B1A,,Phosphate internal treatment,liquid,corrosive,tee P-507A-RV,TK-507 nozzle N2,P&ID-507,
+"1""-CH-5633-B1A",5633,1,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",TK-508 nozzle bottom,P-508B nozzle suction,P&ID-508,
+"1""-CH-5633B-B1A",5633B,1,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",tee P-508A-S,P-508A nozzle suction,P&ID-508,
+"1/2""-CH-5603-B1A",5603,1/2,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",P-508B nozzle discharge,tee T-AMN,"P&ID-503, P&ID-508",
+"1/2""-CH-5603D-B1A",5603D,1/2,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",P-508A nozzle discharge,tee P-508A-D,P&ID-508,
+"1""-CH-5603B-B1A",5603B,1,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",tee P-508B-RV,TK-508 nozzle N6,P&ID-508,
+"1""-CH-5603C-B1A",5603C,1,CH,Chemical,B1A,,Neutralising amine,liquid,"corrosive, flammable",tee P-508A-RV,TK-508 nozzle N2,P&ID-508,
+"6""-LS-5202B-S1A-IH",5202B,6,LS,Low-pressure steam,S1A,IH,"Low-pressure steam, 3.5 barg",steam,hot,tee PV-510-T1,tee PV-510-T2,P&ID-502,
+"1""-BD-5502B-A1A-IP",5502B,1,BD,Boiler blowdown,A1A,IP,Boiler blowdown,liquid,hot,tee LV-560-T1,tee LV-560-T2,P&ID-505,
+"3""-DW-5506B-W1A-IP",5506B,3,DW,Demineralized water,W1A,IP,Softened makeup water,liquid,,tee LV-511-T1,tee LV-511-T2,P&ID-502,
+"2""-CWS-5511B-W1A",5511B,2,CWS,Cooling water supply,W1A,,Cooling water,liquid,,tee TV-564-T1,tee TV-564-T2,P&ID-505,
+"4""-SC-5111C-S1A-IP",5111C,4,SC,Steam condensate,S1A,IP,Condensate return,liquid,hot,tee LV-504-T1,tee LV-504-T2,P&ID-501,
+"4""-BFW-5211C-A6A-IP",5211C,4,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,tee FV-521-T1,tee FV-521-T2,P&ID-503,

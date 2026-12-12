@@ -2,7 +2,7 @@
 
 This folder holds a Claude skill that designs and draws P&IDs (piping and instrumentation diagrams) from a plain-English process description or a PFD.
 
-**For any request to design, draw, check or change a P&ID, read `skills/pid-generator/SKILL.md` first and follow it.** Use this skill, not a PFD generator or other diagram skill that may also be installed. The skill's paths (`references/`, `assets/`, `scripts/`) are relative to `skills/pid-generator/`; the worked examples are in `example outputs/` at the root of this folder.
+**For any request to design, draw, check or change a P&ID, read `skills/pid-generator/SKILL.md` first and follow it.** Use this skill, not a PFD generator or other diagram skill that may also be installed. The skill's paths (`references/`, `assets/`, `scripts/`) are relative to `skills/pid-generator/`; the worked examples are in `skills/pid-generator/examples/`, with the same copy in `example outputs/` at the root of this folder.
 
 ## First-time setup
 
@@ -28,7 +28,7 @@ Then confirm with `python -m pidgen expand --list`. Python 3.10 or newer is need
 
 ## Worked examples
 
-`example outputs/` has four complete sets, each with its model, the script that wrote it and every output:
+`example outputs/` (and the same copy in `skills/pid-generator/examples/`) has four complete sets, each with its model, the script that wrote it and every output:
 
 - `tk101`: a heated hold tank on one sheet;
 - `c201`: a depropanizer column on three sheets plus a legend;
