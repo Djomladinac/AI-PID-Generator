@@ -375,3 +375,51 @@ def column_temperatures(ctx: Context):
             yield ("fewer than three temperature measurements: show at least the top, the bottom and the "
                    "control tray"), e.tag, (e,)
 
+
+
+@rule("TR-21")
+def air_fuel_cross_limited(ctx: Context):
+    """Fired equipment: fuel and air flow loops, each fed through a cross-limiting selector, and any analyzer
+    (O2) trim acting on the ratio rather than setting the air flow on its own."""
+    ix = _ix(ctx)
+    for e in ctx.m.equipment:
+        if "combustion" not in ix.traits[e.tag]:
+            continue
+        fuel, air = set(), set()
+        for ln in ctx.lines:
+            kind, tag, _ = ctx.endpoint(ln.to)
+            if kind != "equipment" or tag != e.tag:
+                continue
+            fl = ctx.fluid(ln)
+            if fl is None or fl.phase != "gas" and "flammable" not in (fl.hazards or []):
+                continue
+            valves = {it.tag for it in ln.items if getattr(it, "kind", None) == "control_valve" and it.tag
+                      and not it.sis}
+            (fuel if "flammable" in (fl.hazards or []) else air).update(valves)
+            if "flammable" not in (fl.hazards or []):
+                # a fan whose discharge feeds this line is an air final element too (a speed drive)
+                k2, fan, _ = ctx.endpoint(ln.from_)
+                if k2 == "equipment" and fan in ctx.equipment and ctx.equipment[fan].kind in ("blower", "compressor"):
+                    air.add(fan)
+        if not fuel or not air:
+            yield ("no fuel and air flow control found: fired equipment needs a fuel flow loop and an air flow "
+                   "loop, cross-limited so the burner cannot run fuel-rich. Add them, or record that the burner "
+                   "vendor's package holds them (basis TR-21)"), e.tag, (e,)
+            continue
+        for what, finals in (("fuel", fuel), ("air", air)):
+            loops = [lp for lp in ctx.m.loops if set(lp.final) & finals]
+            if not loops:
+                yield f"no {what} flow loop drives {', '.join(sorted(finals))}", e.tag, (e,)
+                continue
+            for lp in loops:
+                feeders = [o for o in ctx.m.loops if lp.controller in o.final]
+                if not any(o.kind == "selector" for o in feeders):
+                    yield (f"{what} flow controller {lp.controller} takes its setpoint without a cross-limiting "
+                           f"selector: {'fuel must be limited by the measured air flow' if what == 'fuel' else 'air must be held up by the measured fuel flow'} "
+                           f"(lead-lag), or the burner runs fuel-rich while the loops move"), e.tag, (e, lp)
+                if what == "air":
+                    for o in feeders:
+                        if _variable(o.measurement) == "A" or _letters(o.controller).startswith("A"):
+                            yield (f"analyzer controller {o.controller} sets air flow controller {lp.controller} "
+                                   f"directly: an O2 trim adjusts the air/fuel ratio within a clamped band, it "
+                                   f"does not set the air flow on its own"), e.tag, (e, lp)

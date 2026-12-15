@@ -66,7 +66,8 @@
 </g>
 <g data-connector="5402:to" data-kind="offpage" data-at="2560.0,1300.0" data-partner="P&amp;ID-503" data-partner-zone="B8" data-line-number="40&quot;-CA-5402-D1A"><g transform="matrix(1,0,0,1,2556.00,1282.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="2660.0" y="1276.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5402:to">B-503 PACKAGE BOILER</text>
+<text x="2660.0" y="1260.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5402:to">B-503 PACKAGE BOILER,</text>
+<text x="2660.0" y="1276.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5402:to">COMBUSTION AIR</text>
 <text x="2660.0" y="1336.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="end" data-connector-ref="5402:to">P&amp;ID-503 (B8)</text>
 <text x="1740.0" y="1324.5" font-size="12.5" fill="#000000" text-anchor="middle" data-line-label="5402">40"-CA-5402-D1A</text>
 <g data-line="5403" data-role="pipe" data-start="200.0,700.0" data-end="2560.0,700.0">
@@ -81,7 +82,8 @@
 <text x="314.6" y="762.0" font-size="12" fill="#000000" data-inside="1">BL</text>
 <g data-connector="5403:to" data-kind="offpage" data-at="2560.0,700.0" data-partner="P&amp;ID-503" data-partner-zone="B8" data-line-number="4&quot;-FG-5403-A1A"><g transform="matrix(1,0,0,1,2556.00,682.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="2660.0" y="676.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5403:to">B-503 PACKAGE BOILER</text>
+<text x="2660.0" y="660.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5403:to">B-503 PACKAGE BOILER,</text>
+<text x="2660.0" y="676.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5403:to">MAIN BURNER GAS</text>
 <text x="2660.0" y="736.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="end" data-connector-ref="5403:to">P&amp;ID-503 (B8)</text>
 <text x="1118.1" y="686.0" font-size="12.5" fill="#000000" text-anchor="middle" data-line-label="5403">4"-FG-5403-A1A</text>
 <g data-line="5404" data-role="pipe" data-start="920.0,700.0" data-end="970.0,400.0">
@@ -100,7 +102,8 @@
 </g>
 <g data-connector="5406:to" data-kind="offpage" data-at="2560.0,1000.0" data-partner="P&amp;ID-503" data-partner-zone="A8" data-line-number="1&quot;-FG-5406-A1A"><g transform="matrix(1,0,0,1,2556.00,982.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,6 L84,6 L100,18 L84,30 L4,30 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="2660.0" y="976.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5406:to">B-503 PACKAGE BOILER</text>
+<text x="2660.0" y="960.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5406:to">B-503 PACKAGE BOILER,</text>
+<text x="2660.0" y="976.0" font-size="13" fill="#000000" text-anchor="end" data-end-label="5406:to">PILOT (IGNITER) GAS</text>
 <text x="2660.0" y="1036.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="end" data-connector-ref="5406:to">P&amp;ID-503 (A8)</text>
 <text x="1260.0" y="1024.5" font-size="12.5" fill="#000000" text-anchor="middle" data-line-label="5406">1"-FG-5406-A1A</text>
 <g data-line="5407" data-role="pipe" data-start="1830.0,1000.0" data-end="1830.0,1260.0">
@@ -147,14 +150,14 @@
 <text x="2000.0" y="1237.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">540</text>
 </g>
 </g>
-<g data-line="5402" data-item="3" data-kind="control_valve" data-s="1760.0" data-leg="0" data-at="2300.0,1300.0" data-tag="FV-540">
-<g transform="matrix(1,0,0,1,2276.00,1268.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/butterfly+valves/actuators/diaphragm"><line x1="24" y1="32" x2="24" y2="10" stroke="#000000" stroke-width="1.6" data-stem="1"/><g transform="translate(0,0)" data-symbol="valves/bodies/butterfly"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+<g data-line="5402" data-item="3" data-kind="control_valve" data-s="1820.0" data-leg="0" data-at="2360.0,1300.0" data-tag="FV-540">
+<g transform="matrix(1,0,0,1,2336.00,1268.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/butterfly+valves/actuators/diaphragm"><line x1="24" y1="32" x2="24" y2="10" stroke="#000000" stroke-width="1.6" data-stem="1"/><g transform="translate(0,0)" data-symbol="valves/bodies/butterfly"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <line xmlns="http://www.w3.org/2000/svg" x1="20" y1="26" x2="28" y2="38" stroke-width="1.8" />
 </g></g><g transform="translate(0,-10)"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="16" />
   <path xmlns="http://www.w3.org/2000/svg" d="M12,16 A12,12 0 0 1 36,16 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="2328.0" y="1256.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">FV-540 (FO)</text>
+<text x="2388.0" y="1256.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">FV-540 (FO)</text>
 </g>
 <g data-line="5403" data-item="0" data-kind="valve" data-s="239.2" data-leg="0" data-at="439.2,700.0">
 <g transform="matrix(1,0,0,-1,415.20,732.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
@@ -326,15 +329,15 @@
 </g></g></g>
 <text x="1110.0" y="1040.4" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">PCV-548</text>
 </g>
-<g data-line="5406" data-item="1" data-kind="control_valve" data-s="940.0" data-leg="0" data-at="1680.0,1000.0" data-tag="XV-549A">
-<g transform="matrix(1,0,0,1,1656.00,968.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/ball+valves/actuators/diaphragm"><line x1="24" y1="32" x2="24" y2="10" stroke="#000000" stroke-width="1.6" data-stem="1"/><g transform="translate(0,0)" data-symbol="valves/bodies/ball"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+<g data-line="5406" data-item="1" data-kind="control_valve" data-s="1000.0" data-leg="0" data-at="1740.0,1000.0" data-tag="XV-549A">
+<g transform="matrix(1,0,0,1,1716.00,968.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/ball+valves/actuators/diaphragm"><line x1="24" y1="32" x2="24" y2="10" stroke="#000000" stroke-width="1.6" data-stem="1"/><g transform="translate(0,0)" data-symbol="valves/bodies/ball"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="24" cy="32" r="6" class="pid-bg" fill="#ffffff" />
 </g></g><g transform="translate(0,-10)"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="24" y1="20" x2="24" y2="16" />
   <path xmlns="http://www.w3.org/2000/svg" d="M12,16 A12,12 0 0 1 36,16 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="1708.0" y="941.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">XV-549A (FC)</text>
-<text x="1708.0" y="956.0" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">SIS</text>
+<text x="1768.0" y="941.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">XV-549A (FC)</text>
+<text x="1768.0" y="956.0" font-size="11" font-weight="normal" fill="#000000" text-anchor="start">SIS</text>
 </g>
 <g data-line="5406" data-item="2" data-kind="tee" data-s="1090.0" data-leg="0" data-at="1830.0,1000.0">
 <circle cx="1830.0" cy="1000.0" r="4" fill="#000000"/>
@@ -384,14 +387,14 @@
 <text x="2482.0" y="1747.3" font-size="11" fill="#000000">H</text>
 </g>
 </g>
-<g data-instrument="FIC-540" data-at="2200.0,1150.0">
-<g transform="translate(2172.14,1122.14) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+<g data-instrument="FIC-540" data-at="2273.0,1222.0">
+<g transform="translate(2245.14,1194.14) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
   <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
 </g></g>
-<text x="2200.0" y="1147.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FIC</text>
-<text x="2200.0" y="1165.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">540</text>
-<text x="2230.0" y="1130.0" font-size="11" fill="#000000">L</text>
+<text x="2273.0" y="1219.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FIC</text>
+<text x="2273.0" y="1237.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">540</text>
+<text x="2303.0" y="1202.0" font-size="11" fill="#000000">L</text>
 </g>
 <g data-instrument="AIC-541" data-at="2478.0,1597.0">
 <g transform="translate(2450.14,1569.14) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
@@ -401,18 +404,60 @@
 <text x="2478.0" y="1594.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">AIC</text>
 <text x="2478.0" y="1612.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">541</text>
 </g>
-<g data-instrument="FIC-542" data-at="2450.0,870.0">
-<g transform="translate(2422.14,842.143) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+<g data-instrument="FIC-542" data-at="2480.0,900.0">
+<g transform="translate(2452.14,872.143) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
   <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
 </g></g>
-<text x="2450.0" y="867.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FIC</text>
-<text x="2450.0" y="885.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">542</text>
+<text x="2480.0" y="897.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FIC</text>
+<text x="2480.0" y="915.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">542</text>
 </g>
-<g data-connector="PIC-532&gt;FIC-542:from" data-kind="signal" data-at="2200.0,870.0" data-partner="P&amp;ID-503" data-partner-zone="D3"><g transform="matrix(1,0,0,1,2164.00,858.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage-signal"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
+<g data-instrument="PY-532" data-at="1700.0,900.0">
+<g transform="translate(1672.14,872.143) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="1700.0" y="897.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">PY</text>
+<text x="1700.0" y="915.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">532</text>
+</g>
+<g data-instrument="FY-542" data-at="2000.0,900.0">
+<g transform="translate(1972.14,872.143) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="2000.0" y="897.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FY</text>
+<text x="2000.0" y="915.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">542</text>
+</g>
+<g data-instrument="FY-540" data-at="2273.0,1110.0">
+<g transform="translate(2245.14,1082.14) scale(1.85714)" data-symbol="instruments/bubble-dcs"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="28" height="28" class="pid-bg" fill="#ffffff" />
+  <circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" fill="none" />
+  <line xmlns="http://www.w3.org/2000/svg" x1="1" y1="15" x2="29" y2="15" />
+</g></g>
+<text x="2273.0" y="1107.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FY</text>
+<text x="2273.0" y="1125.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">540</text>
+</g>
+<g data-instrument="ZSC-547A" data-at="1580.0,610.0">
+<g transform="translate(1552.56,582.556) scale(1.44444)" data-symbol="instruments/bubble-sis"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="36" height="36" class="pid-bg" fill="#ffffff" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="4" y="4" width="30" height="30" stroke-width="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M4,19 L19,4 L34,19 L19,34 Z" />
+</g></g>
+<text x="1580.0" y="607.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">ZSC</text>
+<text x="1580.0" y="625.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">547A</text>
+</g>
+<g data-mount="ZSC-547A"><line x1="1580.0" y1="636.0" x2="1580.0" y2="686.0" stroke="#000000" stroke-width="1.2"/></g>
+<g data-instrument="ZSC-547B" data-at="1980.0,610.0">
+<g transform="translate(1952.56,582.556) scale(1.44444)" data-symbol="instruments/bubble-sis"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><rect xmlns="http://www.w3.org/2000/svg" x="1" y="1" width="36" height="36" class="pid-bg" fill="#ffffff" />
+  <rect xmlns="http://www.w3.org/2000/svg" x="4" y="4" width="30" height="30" stroke-width="1" />
+  <path xmlns="http://www.w3.org/2000/svg" d="M4,19 L19,4 L34,19 L19,34 Z" />
+</g></g>
+<text x="1980.0" y="607.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">ZSC</text>
+<text x="1980.0" y="625.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">547B</text>
+</g>
+<g data-mount="ZSC-547B"><line x1="1980.0" y1="636.0" x2="1980.0" y2="686.0" stroke="#000000" stroke-width="1.2"/></g>
+<g data-connector="PIC-532&gt;PY-532:from" data-kind="signal" data-at="1580.0,900.0" data-partner="P&amp;ID-503" data-partner-zone="D3"><g transform="matrix(1,0,0,1,1544.00,888.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage-signal"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
-<text x="2200.0" y="852.0" font-size="11.5" fill="#000000" text-anchor="middle">PIC-532</text>
-<text x="2200.0" y="896.0" font-size="11.5" font-weight="bold" fill="#000000" text-anchor="middle" data-connector-ref="PIC-532&gt;FIC-542:from">P&amp;ID-503 (D3)</text>
+<text x="1580.0" y="882.0" font-size="11.5" fill="#000000" text-anchor="middle">PIC-532</text>
+<text x="1580.0" y="926.0" font-size="11.5" font-weight="bold" fill="#000000" text-anchor="middle" data-connector-ref="PIC-532&gt;PY-532:from">P&amp;ID-503 (D3)</text>
 <g data-connector="LSLL-525&gt;I-504:from" data-kind="signal" data-at="1300.0,500.0" data-partner="P&amp;ID-503" data-partner-zone="B4"><g transform="matrix(1,0,0,1,1264.00,488.00)"><g transform="translate(0,0)" data-symbol="sheet/offpage-signal"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.2"><path xmlns="http://www.w3.org/2000/svg" d="M4,4 L56,4 L68,12 L56,20 L4,20 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g></g>
 <text x="1300.0" y="482.0" font-size="11.5" fill="#000000" text-anchor="middle">LSLL-525</text>
@@ -429,26 +474,44 @@
 </g></g></g></g>
 <text x="1560.0" y="482.0" font-size="11.5" fill="#000000" text-anchor="middle">BSL-533</text>
 <text x="1560.0" y="526.0" font-size="11.5" font-weight="bold" fill="#000000" text-anchor="middle" data-connector-ref="BSL-533&gt;I-504:from">P&amp;ID-503 (B7)</text>
-<g data-loop="P-532" data-from="SIG:PIC-532&gt;FIC-542:from" data-to="FIC-542">
-<path d="M 2232,870 L 2424,870" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<g data-loop="P-532" data-from="SIG:PIC-532&gt;PY-532:from" data-to="PY-532">
+<path d="M 1612,900 L 1674,900" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-loop="F-540" data-from="FT-540" data-to="FIC-540">
-<path d="M 2026,1222 L 2156,1222 L 2156,1150 L 2174,1150" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 2026,1222 L 2247,1222" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-loop="F-540" data-from="FIC-540" data-to="FV-540">
-<path d="M 2200,1176 L 2200,1244 L 2300,1244 L 2300,1262" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 2299,1222 L 2360,1222 L 2360,1262" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-540" data-from="FT-542" data-to="FY-540">
+<path d="M 2273.5,830 L 2273.5,1066 L 2273,1066 L 2273,1084" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-540" data-from="FY-540" data-to="FIC-540">
+<path d="M 2273,1136 L 2273,1196" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-542" data-from="FT-540" data-to="FY-542">
+<path d="M 2000,1196 L 2000,926" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-542" data-from="FY-542" data-to="FIC-542">
+<path d="M 2026,900 L 2454,900" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-532" data-from="PY-532" data-to="FY-542">
+<path d="M 1726,900 L 1974,900" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-loop="Y-532" data-from="PY-532" data-to="FY-540">
+<path d="M 1726,900 L 1906,900 L 1906,1060 L 2229,1060 L 2229,1110 L 2247,1110" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-loop="F-542" data-from="FT-542" data-to="FIC-542">
-<path d="M 2299.5,804 L 2406,804 L 2406,870 L 2424,870" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 2299.5,804 L 2480,804 L 2480,874" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-loop="F-542" data-from="FIC-542" data-to="FV-542">
-<path d="M 2450,844 L 2450,774 L 2400,774 L 2400,738" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 2506,900 L 2524,900 L 2524,770 L 2400,770 L 2400,738" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-loop="A-541" data-from="AIT-541" data-to="AIC-541">
 <path d="M 2478,1681.45 L 2478,1623" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
-<g data-loop="A-541" data-from="AIC-541" data-to="FIC-540">
-<path d="M 2478,1571 L 2478,1150 L 2226,1150" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<g data-loop="A-541" data-from="AIC-541" data-to="FY-540">
+<path d="M 2478,1571 L 2478,1110 L 2299,1110" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock="I-504" data-at="1480.0,850.0">
 <g transform="translate(1444.11,814.111) scale(1.88889)" data-symbol="instruments/interlock"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><path xmlns="http://www.w3.org/2000/svg" d="M1,19 L19,1 L37,19 L19,37 Z" class="pid-bg" fill="#ffffff" />
@@ -476,6 +539,12 @@
 <g data-interlock-signal="I-504" data-from="FSLL-550" data-to="I-504">
 <path d="M 1480,1196 L 1480,884" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
+<g data-interlock-signal="I-504" data-from="ZSC-547A" data-to="I-504">
+<path d="M 1554,610 L 1480,610 L 1480,816" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
+<g data-interlock-signal="I-504" data-from="ZSC-547B" data-to="I-504">
+<path d="M 1954,610 L 1824,610 L 1824,798 L 1480,798 L 1480,816" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+</g>
 <g data-interlock-signal="I-504" data-from="I-504" data-to="XV-547A">
 <path d="M 1514,850 L 1580,850 L 1580,738" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
@@ -483,10 +552,10 @@
 <path d="M 1514,850 L 1980,850 L 1980,738" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock-signal="I-504" data-from="I-504" data-to="XV-547C">
-<path d="M 1514,850 L 1542,850 L 1542,595.025 L 1722,595.025" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 1514,850 L 1532,850 L 1532,545.025 L 1704,545.025 L 1704,595.025 L 1722,595.025" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock-signal="I-504" data-from="I-504" data-to="XV-549A">
-<path d="M 1514,850 L 1680,850 L 1680,962" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 1514,850 L 1740,850 L 1740,962" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock-signal="I-504" data-from="I-504" data-to="XV-549B">
 <path d="M 1514,850 L 2080,850 L 2080,962" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
@@ -494,6 +563,8 @@
 <g data-interlock-signal="I-504" data-from="I-504" data-to="XV-549C">
 <path d="M 1514,850 L 1886,850 L 1886,1074 L 1868,1074" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
+<rect x="1960.0" y="860.0" width="20.0" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-function="&lt;"/><text x="1970.0" y="875.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">&lt;</text>
+<rect x="2293.0" y="1070.0" width="20.0" height="20" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-function="&gt;"/><text x="2303.0" y="1085.0" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">&gt;</text>
 <text x="700.0" y="1774.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="K-504" data-owner="572.727,1460,827.273,1740">K-504</text>
 <text x="2180.0" y="2009.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="ST-504" data-owner="2225,1425,2375,1975">ST-504</text>
 <g data-furniture="equipment-strip">
@@ -501,7 +572,7 @@
 <line x1="580" y1="136" x2="820" y2="136" stroke="#000000" stroke-width="1.4"/>
 <text x="700" y="160" font-size="15" font-weight="bold" fill="#000000" text-anchor="middle">FORCED DRAFT FAN</text>
 <text x="700" y="181" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">13 Nm3/s @ 6 kPa</text>
-<text x="700" y="202" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">MOTOR 110 KW, VARIABLE SPEED</text>
+<text x="700" y="202" font-size="13" font-weight="normal" fill="#000000" text-anchor="middle">MOTOR 110 KW, CONSTANT SPEED</text>
 <text x="2300" y="126" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-strip="ST-504">ST-504</text>
 <line x1="2180" y1="136" x2="2420" y2="136" stroke="#000000" stroke-width="1.4"/>
 <text x="2300" y="160" font-size="15" font-weight="bold" fill="#000000" text-anchor="middle">STACK</text>
@@ -553,18 +624,23 @@
 <text x="2746" y="209" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">oxygen scavenger and neutralising amine for the condensate system.</text>
 <text x="2720" y="234" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">3. HPV and LPD per piping specification.</text>
 <text x="2720" y="259" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">4. Line 5401: Inlet screen and silencer at the fan inlet</text>
-<text x="2720" y="284" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">5. Line 5403: FE-542: straight run upstream and downstream per meter run</text>
-<text x="2746" y="303" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">requirements</text>
-<text x="2720" y="346" font-size="15" font-weight="bold" fill="#000000" text-anchor="start">HOLDS</text>
-<text x="2720" y="372" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">1. Steam drum safety valve set pressures and capacities per the boiler vendor</text>
-<text x="2746" y="391" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">(ASME I).</text>
-<text x="2720" y="416" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">2. Burner management logic, purge, light-off and proving per NFPA 85 to be</text>
-<text x="2746" y="435" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">supplied by the burner vendor.</text>
-<text x="2720" y="460" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">3. Boiler feedwater pump minimum flow and seal flush plan to be confirmed with</text>
-<text x="2746" y="479" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">the vendor.</text>
-<text x="2720" y="504" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">4. Water chemistry limits (conductivity, pH, phosphate, oxygen) to be set by</text>
-<text x="2746" y="523" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">the water treatment supplier.</text>
-<text x="2720" y="548" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">5. Safety trips I-503 and I-504 are proposals for the safety review; SIL by</text>
-<text x="2746" y="567" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">LOPA.</text>
+<text x="2720" y="284" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">5. Line 5403: Main gas train per NFPA 85: safety shutoff valves XV-547A/B, each</text>
+<text x="2746" y="303" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">with a proof-of-closure switch, and the automatic vent valve XV-547C between</text>
+<text x="2746" y="322" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">them (double block and vent). FV-542 is the only control valve</text>
+<text x="2720" y="347" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">6. Line 5403: FE-542: straight run upstream and downstream per meter run</text>
+<text x="2746" y="366" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">requirements</text>
+<text x="2720" y="391" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">7. Line 5406: Pilot (igniter) gas train per NFPA 85: regulator PCV-548, safety</text>
+<text x="2746" y="410" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">shutoff valves XV-549A/B and the automatic vent valve XV-549C between them</text>
+<text x="2720" y="453" font-size="15" font-weight="bold" fill="#000000" text-anchor="start">HOLDS</text>
+<text x="2720" y="479" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">1. Steam drum safety valve set pressures and capacities per the boiler vendor</text>
+<text x="2746" y="498" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">(ASME I).</text>
+<text x="2720" y="523" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">2. Burner management logic, purge, light-off and proving per NFPA 85 to be</text>
+<text x="2746" y="542" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">supplied by the burner vendor.</text>
+<text x="2720" y="567" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">3. Boiler feedwater pump minimum flow and seal flush plan to be confirmed with</text>
+<text x="2746" y="586" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">the vendor.</text>
+<text x="2720" y="611" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">4. Water chemistry limits (conductivity, pH, phosphate, oxygen) to be set by</text>
+<text x="2746" y="630" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">the water treatment supplier.</text>
+<text x="2720" y="655" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">5. Safety trips I-503 and I-504 are proposals for the safety review; SIL by</text>
+<text x="2746" y="674" font-size="13" font-weight="normal" fill="#000000" text-anchor="start">LOPA.</text>
 </g>
 </svg>

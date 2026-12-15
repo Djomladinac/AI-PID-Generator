@@ -267,14 +267,18 @@ def collect(svg_path):
     sheet = (_num(vb[0]), _num(vb[1]), _num(vb[2]), _num(vb[3]))
 
     placed, texts, pipes, thin, ports = [], [], [], [], []
-    stemless = []
+    stemless, items = [], []
 
-    def walk(node, chain, owner=None):
+    def walk(node, chain, owner=None, to=None):
         for child in node:
             tag = child.tag.replace(f"{{{SVG_NS}}}", "")
             own = _owner(child) or owner
+            sig_to = child.get("data-to") if child.get("data-loop") else to
             if child.get("data-port") and child.get("data-at"):
                 ports.append((child.get("data-port"), tuple(_num(v) for v in child.get("data-at").split(","))))
+            if child.get("data-equipment-item") and child.get("data-at"):
+                items.append((child.get("data-equipment-item"),
+                              tuple(_num(v) for v in child.get("data-at").split(","))))
             t = child.get("transform")
             sid = child.get("data-symbol")
             full = sid
@@ -296,6 +300,8 @@ def collect(svg_path):
                     shb = child.get("data-shell-box")
                     frame = _box_under(m, w, h)
                     placed.append({
+                        # the nozzle stubs this symbol still draws; the rest were pruned as unused
+                        "kept": {g.get("data-nozzle") for g in child.iter() if g.get("data-nozzle")},
                         "id": sid,
                         "full": full,   # with any composed parts, e.g. a body + its actuator
                         "box": frame,
@@ -361,17 +367,20 @@ def collect(svg_path):
                         "signal": bool(dash),
                         # a coil or dip pipe: legitimately inside its equipment
                         "internal": child.get("data-internal") == "1",
+                        # the instrument a control signal goes to (loop signals only)
+                        "to": to,
                         "arrow": bool(child.get("marker-end")),
                         "stroke": child.get("stroke"),
                         "w": _num(child.get("stroke-width"), 2.4) * _scale_of(m),
                         "owner": own,
                     })
                 continue
-            walk(child, chain + [t], own)
+            walk(child, chain + [t], own, sig_to)
 
     walk(root, [])
     collect.ports = ports
     collect.stemless = stemless
+    collect.items = items
     return placed, texts, pipes, thin, sheet
 
 
@@ -470,6 +479,26 @@ def find(svg_path, border=20.0):
                     f"label under a line: {t['s']!r} sits on a {kind} at "
                     f"({t['box'][0]:.0f},{t['box'][1]:.0f})")
                 break
+
+    # 4b. something attached to a symbol's own nozzle (a top vent, a bottom drain, a line) while the
+    #     symbol no longer draws that nozzle's stub. The attachment then starts at the flange point
+    #     with a gap to the shell, and floats. The pipe check below does not see it: a valve set
+    #     straight on a nozzle is not a pipe.
+    attached = [(n, at) for n, at in getattr(collect, "items", [])]
+    attached += [(None, pipe["pts"][k]) for pipe in pipes if not pipe.get("internal") for k in (0, -1)]
+    for port, at in getattr(collect, "ports", []):
+        tag, _, nid = port.rpartition(":")
+        eq = next((p for p in placed if p["owner"] == f"equipment:{tag}"), None)
+        if eq is None or nid in eq["kept"]:
+            continue
+        markup, _ = symbols.load(eq["id"])
+        if f'data-nozzle="{nid}"' not in markup:
+            continue  # a nozzle drawn on the shell by the sheet builder, not one of the symbol's own
+        used = any(abs(a[0] - at[0]) <= 3 and abs(a[1] - at[1]) <= 3 for _, a in attached)
+        if used:
+            findings.append(
+                f"floating attachment: nozzle {nid} of {tag} has something connected at "
+                f"({at[0]:.0f},{at[1]:.0f}) but its stub is not drawn, so it does not reach the shell")
 
     # 5. a line ending in open space. An endpoint is legitimate where it meets a
     #    symbol, another line (a tee), or the sheet boundary - and a boundary
@@ -773,6 +802,78 @@ def find(svg_path, border=20.0):
         if hit:
             findings.append(f"signal runs along a pipe at ({hit[0]:.0f},{hit[1]:.0f}) - keep signals "
                             f"{LINE_GAP:.0f} or more clear of lines they run beside")
+            continue
+        # ... or along an impulse lead or a valve stub, which hides it just the same
+        for a0, a1 in zip(sig["pts"], sig["pts"][1:]):
+            for t in thin:
+                hit = _along(a0, a1, t["pts"][0], t["pts"][1], LINE_GAP, 10.0)
+                if hit:
+                    break
+            if hit:
+                break
+        if hit:
+            findings.append(f"signal runs along an impulse lead or branch at ({hit[0]:.0f},{hit[1]:.0f}) - "
+                            f"route it to a free side of the balloon")
+
+    def _same(p, q):
+        return abs(p[0] - q[0]) < 1.5 and abs(p[1] - q[1]) < 1.5
+
+    def _bubble_at(q, m=4.0):
+        return any(p["id"].startswith("instruments/bubble") and p["box"][0] - m <= q[0] <= p["box"][2] + m
+                   and p["box"][1] - m <= q[1] <= p["box"][3] + m for p in placed)
+    sigs_all = [p for p in pipes if p["signal"]]
+
+    # 11c. a signal arriving where another leaves, along the same first stretch: the incoming one reads as
+    #      one more output of that balloon or interlock.
+    for s1 in sigs_all:
+        for s2 in sigs_all:
+            if s1 is s2 or not _same(s1["pts"][-1], s2["pts"][0]):
+                continue
+            a0, a1 = s1["pts"][-2], s1["pts"][-1]
+            b0, b1 = s2["pts"][0], s2["pts"][1]
+            if _along(a0, a1, b0, b1, 1.0, 6.0):
+                findings.append(f"a signal arrives at ({a1[0]:.0f},{a1[1]:.0f}) along the run of a signal that "
+                                f"leaves there - bring it in on another side")
+                break
+
+    # 11d. two control signals into one instrument on the same side, merged over their last stretch: a
+    #      measurement and a remote setpoint drawn as one arrow cannot be told apart. (Interlock causes
+    #      gather on a bus, and a valve has only the one signal port.)
+    seen = set()
+    for i, s1 in enumerate(sigs_all):
+        for s2 in sigs_all[i + 1:]:
+            if not s1.get("to") or s1.get("to") != s2.get("to") or not _same(s1["pts"][-1], s2["pts"][-1]):
+                continue
+            if _same(s1["pts"][0], s2["pts"][0]) or s1["to"] in seen:
+                continue
+            a0, a1 = s1["pts"][-2], s1["pts"][-1]
+            b0, b1 = s2["pts"][-2], s2["pts"][-1]
+            if _along(a0, a1, b0, b1, 1.0, 6.0) and _bubble_at(a1):
+                seen.add(s1["to"])
+                findings.append(f"two signals arrive at {s1['to']} merged into one at ({a1[0]:.0f},{a1[1]:.0f}) - "
+                                f"bring each in on its own side of the balloon")
+
+    # 11b. two signals running side by side: a reader cannot tell which goes where. Signals that leave
+    #      one balloon, or arrive at one, may share a trunk, as a bus does.
+    sigs = [p for p in pipes if p["signal"]]
+    for i, s1 in enumerate(sigs):
+        for s2 in sigs[i + 1:]:
+            if _same(s1["pts"][0], s2["pts"][0]) or _same(s1["pts"][-1], s2["pts"][-1]):
+                continue
+            hit = None
+            for a0, a1 in zip(s1["pts"], s1["pts"][1:]):
+                for b0, b1 in zip(s2["pts"], s2["pts"][1:]):
+                    near = _along(a0, a1, b0, b1, LINE_GAP, 20.0)
+                    # exactly on top of each other is a shared trunk out of one balloon, not a near miss
+                    if near and (abs(a0[1] - b0[1]) > 0.5 if abs(a0[1] - a1[1]) < 1e-6 else abs(a0[0] - b0[0]) > 0.5):
+                        hit = near
+                        break
+                if hit:
+                    break
+            if hit:
+                findings.append(f"two signals run side by side at ({hit[0]:.0f},{hit[1]:.0f}) - keep them "
+                                f"{LINE_GAP:.0f} or more apart so each can be followed")
+                break
 
     # 12. a line hugging equipment it does not connect to there. A pipe drawn along a
     #     vessel wall or a boiler casing reads as part of the equipment, and a reader

@@ -160,6 +160,9 @@ class Item(_M):
     fail: Optional[Fail] = None
     sis: bool = False
     root: Optional[str] = Field(None, description="For a tap: the root valve body, e.g. gate, ball, needle")
+    second_tap: bool = Field(False, description="For a tap: the second impulse connection of a differential "
+                             "instrument tapped elsewhere (a DP level or flow transmitter). It draws a root valve "
+                             "and an impulse lead to the balloon drawn at the first tap, not a second balloon")
     integral_strainer: bool = False
     end: Optional[End] = Field(None, description="For vents, drains and bleeds: how the open end is closed off")
     double: bool = Field(False, description="For vents, drains and bleeds: two valves in series, as light-ends "
@@ -177,6 +180,9 @@ class Item(_M):
 class Nozzle(_M):
     id: str
     service: Optional[str] = Field(None, description="inlet, outlet, suction, discharge, vent, drain, relief, instrument, manway ...")
+    name: Optional[str] = Field(None, description="What the connection is, in words, when the equipment has several "
+                                "of one kind: 'pilot gas', 'main burner gas'. Off-page connectors name it after the "
+                                "equipment, so the reader can tell the lines apart")
     size: Optional[float] = None
     side: Optional[Direction] = Field(None, description="Layout: which face of the equipment; 'up' is the top head")
     pos: Optional[float] = Field(None, description="Layout: 0..1 along that face (left to right, or top to bottom)")
@@ -247,6 +253,8 @@ class Line(_M):
     items: list[Union[Item, Use]] = []
     sheet: Optional[str] = Field(None, description="Sheet for a line with no equipment at either end; otherwise "
                                                    "a line's sheets follow its ends")
+    flow_arrow: bool = Field(True, description="False for a line with no net flow, such as a water column or "
+                             "level bridle connection: it is drawn without a flow arrowhead")
     sheet_break: Optional[str] = Field(None, description="For a line whose ends are on two sheets: the item id or tag "
                                                          "after which it leaves the first sheet, or 'start'. Default: "
                                                          "every item stays on the 'from' sheet")
@@ -265,7 +273,13 @@ class Instrument(_M):
     sis: bool = False
     service: Optional[str] = None
     alarms: list[str] = Field([], description="e.g. ['H', 'HH', 'L']")
+    function: Optional[str] = Field(None, description="Computing function of a relay or function block (Y), "
+                                    "drawn in a small box on the balloon per ISA-5.1: '<' low select, "
+                                    "'>' high select, 'X' multiply, '÷' divide, 'Σ' sum, 'f(x)' characteriser")
     at: Optional[Point] = Field(None, description="Layout: balloon centre for an instrument with no process tap")
+    mounted_on: Optional[str] = Field(None, description="Tag of the valve this instrument is fitted to, such as a "
+                                      "position switch (ZSC, ZSO) on a shutoff valve. Give 'at' straight above or "
+                                      "below the valve: a short solid line joins the balloon to the valve body")
     sheet: Optional[str] = Field(None, description="Sheet for an instrument with no process tap; default: its "
                                                    "measurement's sheet")
     note: Optional[str] = None

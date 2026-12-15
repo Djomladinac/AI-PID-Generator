@@ -13,7 +13,7 @@ LG-512,level,glass/gauge,field,,,,line 5208,,,P&ID-502
 LSLL-513,level,"switch, light/low, light/low",field,,,,D-502 nozzle N11,,I-503,P&ID-502
 TI-514,temperature,indicate,field,,,,D-502 nozzle N10,,,P&ID-502
 AIT-515,analysis,"indicate, transmit",field,,H,,line 5211,,,P&ID-502
-LT-520,level,transmit,field,,,,line 5308,L-520,,P&ID-503
+LT-520,level,transmit,field,,,,line 5311,L-520,,P&ID-503
 LIC-520,level,"indicate, control",dcs,,H L,,,L-520,,P&ID-503
 FT-521,flow,transmit,field,,,,line 5211,F-521,,P&ID-503
 FIC-521,flow,"indicate, control",dcs,,,,,"L-520, F-521, F-522",,P&ID-503
@@ -26,15 +26,20 @@ PSHH-528,pressure,"switch, high, high",sis,yes,,,line 5301,,I-504,P&ID-503
 AIT-531,analysis,"indicate, transmit",field,,,,line 5307,A-531,,P&ID-503
 AIC-531,analysis,"indicate, control",dcs,,H,,,A-531,,P&ID-503
 PT-532,pressure,transmit,field,,,,line 5301,P-532,,P&ID-503
-PIC-532,pressure,"indicate, control",dcs,,H L,,,P-532,,P&ID-503
+PIC-532,pressure,"indicate, control",dcs,,H L,,,"P-532, Y-532",,P&ID-503
 BSL-533,burner/flame,"switch, light/low",sis,yes,,,B-503 nozzle N11,,I-504,P&ID-503
 TI-534,temperature,indicate,field,,,,line 5302,,,P&ID-503
-FT-540,flow,transmit,field,,,,line 5402,F-540,,P&ID-504
-FIC-540,flow,"indicate, control",dcs,,L,,,"F-540, A-541",,P&ID-504
+FT-540,flow,transmit,field,,,,line 5402,"F-540, Y-542",,P&ID-504
+FIC-540,flow,"indicate, control",dcs,,L,,,"F-540, Y-540",,P&ID-504
 AIT-541,analysis,"indicate, transmit",field,,L H,,ST-504 nozzle N1,A-541,,P&ID-504
 AIC-541,analysis,"indicate, control",dcs,,,,,A-541,,P&ID-504
-FT-542,flow,transmit,field,,,,line 5403,F-542,,P&ID-504
-FIC-542,flow,"indicate, control",dcs,,,,,"P-532, F-542",,P&ID-504
+FT-542,flow,transmit,field,,,,line 5403,"Y-540, F-542",,P&ID-504
+FIC-542,flow,"indicate, control",dcs,,,,,"Y-542, F-542",,P&ID-504
+PY-532,pressure,relay/compute/convert,dcs,,,,,"P-532, Y-532",,P&ID-504
+FY-542,flow,relay/compute/convert,dcs,,,,,"Y-542, Y-532",,P&ID-504
+FY-540,flow,relay/compute/convert,dcs,,,,,"Y-540, Y-532, A-541",,P&ID-504
+ZSC-547A,position,"switch, control",sis,yes,,,,,I-504,P&ID-504
+ZSC-547B,position,"switch, control",sis,yes,,,,,I-504,P&ID-504
 PSLL-545,pressure,"switch, light/low, light/low",sis,yes,,,line 5403,,I-504,P&ID-504
 PSHH-546,pressure,"switch, high, high",sis,yes,,,line 5403,,I-504,P&ID-504
 FSLL-550,flow,"switch, light/low, light/low",sis,yes,,,line 5402,,I-504,P&ID-504

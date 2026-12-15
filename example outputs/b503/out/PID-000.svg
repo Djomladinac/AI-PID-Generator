@@ -516,7 +516,7 @@
 <text x="1816.7" y="1908.0" font-size="18" font-weight="bold" fill="#000000">INSTRUMENT LETTERS</text>
 <line x1="1816.7" y1="1916.0" x2="2620.0" y2="1916.0" stroke="#000000" stroke-width="1"/>
 <text x="1816.7" y="1934.0" font-size="12" font-weight="bold" fill="#000000">FIRST</text>
-<text x="1896.7" y="1934.0" font-size="12" fill="#000000">A analysis, B burner/flame, F flow, L level, P pressure, T temperature, X unclassified</text>
+<text x="1896.7" y="1934.0" font-size="12" fill="#000000">A analysis, B burner/flame, F flow, L level, P pressure, T temperature, X unclassified, Z position</text>
 <text x="1816.7" y="1956.0" font-size="12" font-weight="bold" fill="#000000">THEN</text>
 <text x="1896.7" y="1956.0" font-size="12" fill="#000000">C control, E primary element, G glass/gauge, H high, I indicate, L light/low, S switch, T transmit, V</text>
 <text x="1896.7" y="1972.0" font-size="12" fill="#000000">valve/damper, Y relay/compute/convert</text>

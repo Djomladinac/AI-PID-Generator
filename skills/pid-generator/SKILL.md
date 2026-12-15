@@ -68,7 +68,7 @@ Work in this order:
    ```
    python -m pidgen signoff out/
    ```
-   It fails while any sheet has a blocking finding or any close-up is not `clean`. Then give the user:
+   It fails while any sheet has a blocking finding or any close-up is not `clean`. Never say a set is reviewed, finished or ready while it fails, and never ship an example whose verdicts are still `pending` (a test checks the shipped examples). Then give the user:
    - the set: the SVG sheets and `<title>-set.pdf`
    - `model.json`, the source of everything else
    - `<title>.dexpi.xml`, and what DEXPI could not carry (the Outputs section of `review.md`: valve positions, set pressures, insulation codes are listed there, not lost)
@@ -82,7 +82,7 @@ Work in this order:
 
 ## What is here
 
-- `references/practices/`: the engineering practices rulebook (100 rules, 52 checked automatically): piping and instrumentation practice, and process design by system, trait and equipment family.
+- `references/practices/`: the engineering practices rulebook (101 rules, 53 checked automatically): piping and instrumentation practice, and process design by system, trait and equipment family.
 - `scripts/pidgen/families.py`: equipment families, variants and traits. `scripts/pidgen/rules/process.py`: the process design checks.
 - `scripts/pidgen/model.py`, `profile.py`, `rules/`, `check_model.py`: the model, the standard profile and the checks.
 - `scripts/pidgen/templates.py`, `references/templates.md`: the templates. `scripts/pidgen/elaborate.py`: the mechanical fixes.

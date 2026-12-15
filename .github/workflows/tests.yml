@@ -32,3 +32,5 @@ jobs:
         run: |
           python -m pidgen build "../../example outputs/tk101/model.json" -o "$RUNNER_TEMP/tk101" --no-render
           python -m pidgen build "../../example outputs/c201/model.json" -o "$RUNNER_TEMP/c201" --no-render
+          python -m pidgen build "../../example outputs/b503/model.json" -o "$RUNNER_TEMP/b503" --no-render
+          python -m pidgen build "../../example outputs/ct601/model.json" -o "$RUNNER_TEMP/ct601" --no-render

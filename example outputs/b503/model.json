@@ -456,15 +456,18 @@
       "nozzles": [
         {
           "id": "air-in",
-          "size": 40
+          "size": 40,
+          "name": "combustion air"
         },
         {
           "id": "fuel-in",
-          "size": 4
+          "size": 4,
+          "name": "main burner gas"
         },
         {
           "id": "pilot-in",
-          "size": 1
+          "size": 1,
+          "name": "pilot (igniter) gas"
         },
         {
           "id": "flue-out",
@@ -528,15 +531,15 @@
         },
         {
           "id": "L1",
-          "side": "left",
-          "pos": 0.06,
+          "side": "up",
+          "pos": 0.03,
           "service": "instrument",
           "size": 1
         },
         {
           "id": "L2",
           "side": "left",
-          "pos": 0.18,
+          "pos": 0.1736,
           "service": "instrument",
           "size": 1
         },
@@ -557,7 +560,7 @@
         {
           "id": "N11",
           "side": "left",
-          "pos": 0.3,
+          "pos": 0.38,
           "service": "instrument",
           "size": 1,
           "items": [
@@ -645,24 +648,24 @@
       "sheet": "P&ID-503",
       "at": [
         380,
-        1235
+        1195
       ],
       "box": [
-        170,
-        330
+        215,
+        370
       ],
       "nozzles": [
         {
           "id": "N1",
           "side": "right",
-          "pos": 0.31,
+          "pos": 0.0,
           "service": "inlet",
           "size": 1
         },
         {
           "id": "N2",
           "side": "right",
-          "pos": 0.69,
+          "pos": 1.0,
           "service": "inlet",
           "size": 1
         },
@@ -734,7 +737,12 @@
       "kind": "blower",
       "name": "Forced draft fan",
       "contents": "AIR",
-      "driver": "motor 110 kW, variable speed",
+      "driver": "motor 110 kW, constant speed",
+      "basis": [
+        {
+          "reason": "Air flow is trimmed by the discharge damper FV-540, the usual arrangement on a package boiler; a variable speed drive saves fan power and can replace the damper as the final element if the vendor offers it"
+        }
+      ],
       "size": "13 Nm3/s @ 6 kPa",
       "relief": "none: fan cannot exceed the duct design pressure",
       "sheet": "P&ID-504",
@@ -1675,7 +1683,7 @@
       "equipment": "TK-505",
       "vent": false,
       "drain": {
-        "pos": 0.25
+        "pos": 0.1
       }
     },
     {
@@ -1716,7 +1724,7 @@
       "equipment": "TK-506",
       "vent": false,
       "drain": {
-        "pos": 0.25
+        "pos": 0.1
       }
     },
     {
@@ -1882,7 +1890,7 @@
       "equipment": "TK-507",
       "vent": false,
       "drain": {
-        "pos": 0.25
+        "pos": 0.1
       }
     },
     {
@@ -2048,7 +2056,7 @@
       "equipment": "TK-508",
       "vent": false,
       "drain": {
-        "pos": 0.25
+        "pos": 0.1
       }
     },
     {
@@ -2540,10 +2548,10 @@
     {
       "seq": "5308",
       "size": 1,
-      "service": "BFW",
+      "service": "MS",
       "spec": "A3A",
       "insulation": "IP",
-      "fluid": "BW",
+      "fluid": "MPS",
       "from": "B-503:L1",
       "to": "V-503:N1",
       "items": [
@@ -2551,7 +2559,13 @@
           "kind": "valve",
           "type": "gate",
           "role": "block",
-          "id": "V-503-V1"
+          "id": "V-503-V1",
+          "position": "LO",
+          "basis": [
+            {
+              "reason": "ASME I: water column isolation valves are locked open"
+            }
+          ]
         },
         {
           "kind": "tap",
@@ -2559,10 +2573,18 @@
           "root": "ball"
         }
       ],
+      "flow_arrow": false,
+      "notes": [
+        "Water column steam-side connection"
+      ],
       "layout": {
         "pin": {
-          "label": 120,
-          "V-503-V1": 250
+          "V-503-V1": 413.2,
+          "LT-520": 468.2,
+          "label": 243.2
+        },
+        "branch": {
+          "LT-520": "down"
         }
       }
     },
@@ -2579,12 +2601,34 @@
         {
           "kind": "valve",
           "type": "gate",
-          "role": "block"
+          "role": "block",
+          "id": "V-503-V2",
+          "position": "LO",
+          "basis": [
+            {
+              "reason": "ASME I: water column isolation valves are locked open"
+            }
+          ]
+        },
+        {
+          "kind": "tap",
+          "tag": "LT-520",
+          "root": "ball",
+          "second_tap": true
         }
+      ],
+      "flow_arrow": false,
+      "notes": [
+        "Water column water-side connection"
       ],
       "layout": {
         "pin": {
-          "label": 60
+          "V-503-V2": 242.36,
+          "LT-520": 297.36,
+          "label": 132.36
+        },
+        "branch": {
+          "LT-520": "up"
         }
       }
     },
@@ -2990,7 +3034,7 @@
           "FE-540": 410,
           "FSLL-550": 940,
           "FT-540": 1460,
-          "FV-540": 1760
+          "FV-540": 1820
         }
       },
       "continued": {
@@ -3021,7 +3065,7 @@
           "tag": "FV-540",
           "type": "butterfly",
           "fail": "FO",
-          "note": "Inlet louvre damper",
+          "note": "Discharge damper, the air flow final element",
           "basis": [
             {
               "rule": "CV-02",
@@ -3044,6 +3088,9 @@
       "from": "bl:Natural gas supply",
       "to": "B-503:fuel-in",
       "sheet": "P&ID-504",
+      "notes": [
+        "Main gas train per NFPA 85: safety shutoff valves XV-547A/B, each with a proof-of-closure switch, and the automatic vent valve XV-547C between them (double block and vent). FV-542 is the only control valve"
+      ],
       "layout": {
         "start": [
           200,
@@ -3236,6 +3283,9 @@
       "fluid": "NG",
       "from": "tee:T-PIL",
       "to": "B-503:pilot-in",
+      "notes": [
+        "Pilot (igniter) gas train per NFPA 85: regulator PCV-548, safety shutoff valves XV-549A/B and the automatic vent valve XV-549C between them"
+      ],
       "layout": {
         "start_dir": "down",
         "via": [
@@ -3252,7 +3302,7 @@
         "pin": {
           "PCV-548": 370,
           "label": 520,
-          "XV-549A": 940,
+          "XV-549A": 1000,
           "T-PVN": 1090,
           "XV-549B": 1340
         }
@@ -3260,9 +3310,15 @@
       "continued": {
         "start": [
           200,
-          null
+          1720
         ],
-        "start_dir": "right"
+        "start_dir": "right",
+        "via": [
+          [
+            760,
+            null
+          ]
+        ]
       },
       "sheet_break": "XV-549B",
       "items": [
@@ -3556,7 +3612,11 @@
           450
         ],
         "start_dir": "left",
-        "end_dir": "down"
+        "end_dir": "down",
+        "pin": {
+          "FE-566": 1600,
+          "FT-566": 1670
+        }
       },
       "items": [
         {
@@ -3995,7 +4055,8 @@
     },
     {
       "tag": "LT-520",
-      "location": "field"
+      "location": "field",
+      "note": "Drum level, differential pressure: steam leg on line 5308, water leg on line 5311"
     },
     {
       "tag": "LIC-520",
@@ -4005,8 +4066,8 @@
         "L"
       ],
       "at": [
-        536,
-        960
+        640,
+        975
       ]
     },
     {
@@ -4108,8 +4169,8 @@
         "L"
       ],
       "at": [
-        2200,
-        1150
+        2273,
+        1222
       ]
     },
     {
@@ -4137,9 +4198,63 @@
       "tag": "FIC-542",
       "location": "dcs",
       "at": [
-        2450,
-        870
+        2480,
+        900
       ]
+    },
+    {
+      "tag": "PY-532",
+      "location": "dcs",
+      "at": [
+        1700,
+        900
+      ],
+      "sheet": "P&ID-504",
+      "note": "Boiler master: firing rate demand with auto/manual station"
+    },
+    {
+      "tag": "FY-542",
+      "location": "dcs",
+      "function": "<",
+      "at": [
+        2000,
+        900
+      ],
+      "note": "Fuel low select: the lower of the firing demand and the measured air flow divided by the air/fuel ratio"
+    },
+    {
+      "tag": "FY-540",
+      "location": "dcs",
+      "function": ">",
+      "at": [
+        2273,
+        1110
+      ],
+      "note": "Air high select: the higher of the firing demand and the measured fuel flow, times the air/fuel ratio trimmed by AIC-541"
+    },
+    {
+      "tag": "ZSC-547A",
+      "location": "sis",
+      "sis": true,
+      "at": [
+        1580,
+        610
+      ],
+      "sheet": "P&ID-504",
+      "mounted_on": "XV-547A",
+      "note": "Proof of closure: XV-547A proven closed is a light-off permissive"
+    },
+    {
+      "tag": "ZSC-547B",
+      "location": "sis",
+      "sis": true,
+      "at": [
+        1980,
+        610
+      ],
+      "sheet": "P&ID-504",
+      "mounted_on": "XV-547B",
+      "note": "Proof of closure: XV-547B proven closed is a light-off permissive"
     },
     {
       "tag": "PSLL-545",
@@ -4311,19 +4426,19 @@
       "measurement": "PT-532",
       "controller": "PIC-532",
       "final": [
-        "FIC-542"
+        "PY-532"
       ],
       "offpage": {
         "PIC-532": [
           2130,
           400
         ],
-        "FIC-542": [
-          2200,
-          870
+        "PY-532": [
+          1580,
+          900
         ]
       },
-      "note": "Firing rate master: steam pressure sets fuel and air, cross-limited"
+      "note": "Steam pressure master: its output goes to the boiler master PY-532 (loop Y-532)"
     },
     {
       "id": "F-540",
@@ -4333,8 +4448,41 @@
       "final": [
         "FV-540"
       ],
+      "master": "Y-540"
+    },
+    {
+      "id": "Y-540",
+      "kind": "selector",
+      "measurement": "FT-542",
+      "controller": "FY-540",
+      "final": [
+        "FIC-540"
+      ],
+      "master": "Y-532",
+      "note": "Air cross-limit: air flow setpoint = max(firing demand, fuel flow) x ratio"
+    },
+    {
+      "id": "Y-542",
+      "kind": "selector",
+      "measurement": "FT-540",
+      "controller": "FY-542",
+      "final": [
+        "FIC-542"
+      ],
+      "master": "Y-532",
+      "note": "Fuel cross-limit: fuel flow setpoint = min(firing demand, air flow / ratio)"
+    },
+    {
+      "id": "Y-532",
+      "kind": "cascade",
+      "measurement": "PIC-532",
+      "controller": "PY-532",
+      "final": [
+        "FY-542",
+        "FY-540"
+      ],
       "master": "P-532",
-      "note": "Air leads fuel on a rise, lags it on a fall (cross-limiting)"
+      "note": "Boiler master: the firing rate demand, with its auto/manual station, sent in parallel to the fuel and the air loops through the cross-limiting selectors FY-542 and FY-540"
     },
     {
       "id": "F-542",
@@ -4344,17 +4492,17 @@
       "final": [
         "FV-542"
       ],
-      "master": "P-532"
+      "master": "Y-542"
     },
     {
       "id": "A-541",
-      "kind": "feedforward",
+      "kind": "ratio",
       "measurement": "AIT-541",
       "controller": "AIC-541",
       "final": [
-        "FIC-540"
+        "FY-540"
       ],
-      "note": "Oxygen trim biases the air flow setpoint"
+      "note": "Oxygen trim adjusts the air/fuel ratio in FY-540 within a clamped band (typically +/-10 to 15%); its setpoint follows load. It never sets the air flow on its own"
     },
     {
       "id": "L-560",
@@ -4433,7 +4581,7 @@
           1440
         ],
         "LSLL-526": [
-          300,
+          240,
           1410
         ],
         "LSLL-525": [
@@ -4468,7 +4616,9 @@
         "BSL-533",
         "PSLL-545",
         "PSHH-546",
-        "FSLL-550"
+        "FSLL-550",
+        "ZSC-547A",
+        "ZSC-547B"
       ],
       "effects": [
         "XV-547A",
@@ -4478,7 +4628,7 @@
         "XV-549B",
         "XV-549C"
       ],
-      "note": "Burner management master fuel trip: close the safety shutoff valves and open the vents"
+      "note": "Burner management system: the master fuel trip closes the safety shutoff valves and opens the vents; XV-547A/B proven closed (ZSC-547A/B) is a permissive for purge and light-off"
     }
   ],
   "notes": [

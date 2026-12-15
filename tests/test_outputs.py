@@ -212,3 +212,26 @@ def test_example_copies_match():
     assert sorted(root) == sorted(skill), "the two example folders list different files"
     differ = [k for k in root if root[k] != skill[k]]
     assert not differ, f"these example files differ between the two copies: {differ}"
+
+
+@pytest.mark.parametrize("name", ["tk101", "c201", "b503", "ct601"])
+def test_shipped_example_is_current_and_signed_off(name, tmp_path):
+    """A shipped example must be the current build of its model, with no open findings and every
+    close-up marked clean. Catches a model or drawing-code change pushed without a rebuild and a
+    fresh visual review (the close-up hashes themselves are checked by `pidgen signoff`, which needs
+    the rendered images)."""
+    from conftest import ROOT
+    from pidgen import signoff
+
+    out = ROOT / "example outputs" / name / "out"
+    assert not signoff.blocking_in_review(out), signoff.blocking_in_review(out)
+    entries = signoff.read(out)
+    assert entries, "visual-review.md lists no close-ups: build with rendering on"
+    open_items = {k: v for k, (_, v) in entries.items() if v != "clean"}
+    assert not open_items, f"close-ups not reviewed and marked clean: {open_items}"
+
+    assert cli.main(["build", str(out.parent / "model.json"), "-o", str(tmp_path), "--no-render"]) == 0
+    stale = [p.name for p in sorted(tmp_path.glob("*.svg"))
+             if p.read_text(encoding="utf-8").replace("\r\n", "\n")
+             != (out / p.name).read_text(encoding="utf-8").replace("\r\n", "\n")]
+    assert not stale, f"rebuild {name} and review it again: these sheets differ from a fresh build: {stale}"

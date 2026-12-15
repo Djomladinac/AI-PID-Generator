@@ -122,3 +122,25 @@ def test_sheets_are_black_on_white_only(b503):
     for svg in sorted(out.glob("PID-*.svg")):
         colours = set(re.findall(r"#[0-9a-fA-F]{6}\b", svg.read_text(encoding="utf-8"))) - {"#000000", "#ffffff"}
         assert not colours, f"{svg.name}: {sorted(colours)}"
+
+
+def test_valves_on_a_symbol_nozzle_keep_the_nozzle_stub(b503):
+    # V-503's top vent and bottom drain sit straight on the vessel symbol's own nozzles. The stubs
+    # must be drawn, or the valves float off the vessel with a gap.
+    _, out = b503
+    svg = (out / "PID-503.svg").read_text(encoding="utf-8")
+    group = re.search(r'<g data-equipment="V-503">.*?</g>\s*</g>\s*</g>', svg, re.S).group(0)
+    assert 'data-nozzle="top"' in group and 'data-nozzle="bottom"' in group
+
+
+def test_layout_check_finds_a_valve_floating_off_its_nozzle(b503, tmp_path):
+    # The same sheet with the top stub removed must be flagged: this is the defect that once shipped.
+    from pidgen import check_layout
+    _, out = b503
+    svg = (out / "PID-503.svg").read_text(encoding="utf-8")
+    assert not [f for f in check_layout.find(str(out / "PID-503.svg"))[0] if "floating" in f]
+    broken = re.sub(r'<g[^>]*data-nozzle="top"[^>]*>.*?</g>', "", svg, count=1, flags=re.S)
+    assert broken != svg
+    (tmp_path / "broken.svg").write_text(broken, encoding="utf-8")
+    found = [f for f in check_layout.find(str(tmp_path / "broken.svg"))[0] if "floating" in f]
+    assert found and "nozzle top of V-503" in found[0], found

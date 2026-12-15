@@ -126,6 +126,14 @@ or LOPA, and it never assigns a safety integrity level.
 - **Check:** review.
 - **See:** NFPA 85 and 86; API 556.
 
+### TR-21 Fired equipment controls fuel and air together, cross-limited
+- **Rule:** Fired equipment has a fuel flow loop and an air flow loop, both set from one firing rate demand (a boiler master or the process temperature controller) and cross-limited: the fuel setpoint is the lower of the demand and the measured air flow divided by the air/fuel ratio, the air setpoint the higher of the demand and the measured fuel flow times the ratio. An O2 analyzer trims the ratio within a clamped band; it never sets the air flow on its own.
+- **Why:** Air and fuel move at different speeds. Without the cross-limit, a load increase opens the fuel valve before the air damper catches up and the burner runs fuel-rich, making CO and soot and risking a firebox explosion when air then arrives. An O2 trim alone is far too slow to keep up, and a failed analyzer would set the air flow wrong.
+- **Applies when:** Trait `combustion`.
+- **Exceptions:** A small burner on a single-point positioning (jackshaft or linkage) package, or a burner whose combustion control is entirely inside the vendor package: record it as a `basis` on the equipment.
+- **Check:** auto. Each fuel and air flow controller must take its setpoint through a `selector` loop, and no analyzer controller may set the air flow controller directly.
+- **See:** NFPA 85 annex (metered cross-limited combustion control), ISA-77.41.
+
 ### TR-15 Atmospheric storage breathes and cannot overfill
 - **Rule:** An atmospheric tank has pressure and vacuum relief (PVRV), emergency venting, an independent high-high level that stops the filling, and a flame arrester where the vapour space is flammable.
 - **Why:** A tank is a thin-walled vessel. It is damaged by a small pressure or vacuum, and overfilling is the leading cause of large tank fires.

@@ -15,73 +15,73 @@ Open every close-up below at full size and look for each of these:
 Then set its `verdict:` to `clean`, or to `defects:` and what is wrong. Fix defects in the model and build again; a close-up that changes goes back to `pending`. `python -m pidgen signoff <out>` must pass before the set is delivered.
 
 ## PID-101-D8-C6.png
-hash: 16100c51b5c9cba7
-verdict: pending
+hash: b8266e6c9f1a8cb8
+verdict: clean
 
 ## PID-101-D6-C4.png
-hash: 470e60191ccd1731
-verdict: pending
+hash: d5337d06eb594efe
+verdict: clean
 
 ## PID-101-D4-C2.png
-hash: b1e3e4c494507fcd
-verdict: pending
+hash: 19a82e7a2ad7c8b2
+verdict: clean
 
 ## PID-101-B8-A6.png
-hash: fb153a11e40360d4
-verdict: pending
+hash: 76f4cb713951f3ca
+verdict: clean
 
 ## PID-101-B6-A4.png
-hash: 12b0aa9747438e79
-verdict: pending
+hash: 8a71331770795956
+verdict: clean
 
 ## PID-101-B4-A2.png
-hash: 3eb6ffe15205148a
-verdict: pending
+hash: 2d12b0675c29d10f
+verdict: clean
 
 ## PID-102-D8-C6.png
-hash: a9be726b5040b715
-verdict: pending
+hash: a9c0d231c625bf48
+verdict: clean
 
 ## PID-102-D6-C4.png
-hash: 73e3c2295eaf57b1
-verdict: pending
+hash: 42358b541d834d96
+verdict: clean
 
 ## PID-102-D4-C2.png
-hash: b1e5174b32fe4aef
-verdict: pending
+hash: 951c8026e603ee2a
+verdict: clean
 
 ## PID-102-B8-A6.png
-hash: b8812996d27020ff
-verdict: pending
+hash: 0b4d6bf67fdac132
+verdict: clean
 
 ## PID-102-B6-A4.png
-hash: 58e70038959f5f40
-verdict: pending
+hash: 19cdf0fd0bf8b5c9
+verdict: clean
 
 ## PID-102-B4-A2.png
-hash: 1dae75e152f07c1f
-verdict: pending
+hash: fcbcc13b4b6d7450
+verdict: clean
 
 ## PID-103-D8-C6.png
-hash: f8d23277c8c55698
-verdict: pending
+hash: 9b80fc3be6b01be4
+verdict: clean
 
 ## PID-103-D6-C4.png
-hash: 9a259404bbdfb344
-verdict: pending
+hash: d8ffe2f9850dc2d6
+verdict: clean
 
 ## PID-103-D4-C2.png
-hash: 84e694d07c6764f9
-verdict: pending
+hash: 361093e2117b001f
+verdict: clean
 
 ## PID-103-B8-A6.png
-hash: 6fd164954cea40a6
-verdict: pending
+hash: a79246a360a9980d
+verdict: clean
 
 ## PID-103-B6-A4.png
-hash: b960c7096773b7d9
-verdict: pending
+hash: c85a0d2a6e71098f
+verdict: clean
 
 ## PID-103-B4-A2.png
-hash: 0990a23e44f7ccd1
-verdict: pending
+hash: 18d77250a4e17964
+verdict: clean

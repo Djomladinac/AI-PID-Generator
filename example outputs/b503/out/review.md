@@ -1,6 +1,6 @@
 # Review: B-503 Package boiler and feedwater system
 
-Model: `../examples/b503/model.json`
+Model: `../../example outputs/b503/model.json`
 **Status: checks clean, visual review open.** 48 close-up(s) in `visual-review.md` are not yet marked clean. Look at each one; `python -m pidgen signoff` must pass before delivery.
 
 
@@ -253,23 +253,23 @@ Connector pairs:
 - signal BSL-533>I-504: TO on P&ID-503 (B7) -> P&ID-504 (D5); FROM on P&ID-504 (D5) -> P&ID-503 (B7)
 - signal LSLL-525>I-504: TO on P&ID-503 (B4) -> P&ID-504 (D5); FROM on P&ID-504 (D5) -> P&ID-503 (B4)
 - signal LSLL-526>I-504: TO on P&ID-503 (B8) -> P&ID-504 (D5); FROM on P&ID-504 (D5) -> P&ID-503 (B8)
-- signal PIC-532>FIC-542: TO on P&ID-503 (D3) -> P&ID-504 (C3); FROM on P&ID-504 (C3) -> P&ID-503 (D3)
+- signal PIC-532>PY-532: TO on P&ID-503 (D3) -> P&ID-504 (C5); FROM on P&ID-504 (C5) -> P&ID-503 (D3)
 - signal PSHH-528>I-504: TO on P&ID-503 (D5) -> P&ID-504 (D5); FROM on P&ID-504 (D5) -> P&ID-503 (D5)
 
 ## Outputs
 
 ```
-DEXPI 2.0.1 export: 2562 objects, valid (XSD 0 errors, metamodel 0 errors)
+DEXPI 2.0.1 export: 2581 objects, valid (XSD 0 errors, metamodel 0 errors)
 Local classes (no DEXPI 2.0.1 class): PipeCap, PipePlug, SpecBreak, UnclassifiedEquipment
 Not carried by DEXPI here (design_conditions_as_text): 11: TK-501, D-502, B-503, E-503, V-503, V-505, E-505, TK-505 ...
 Not carried by DEXPI here (insulation_code): 28: 5101 (IP), 5102 (IP), 5110 (IP), 5110B (IP), 5111 (IP), 5111B (IP), 5112 (IP), 5111C (IP) ...
 Not carried by DEXPI here (interlock_as_function): 4: I-501, I-502, I-503, I-504
-Not carried by DEXPI here (loop_kind_as_text): 2: F-522 (feedforward), A-541 (feedforward)
+Not carried by DEXPI here (loop_kind_as_text): 4: F-522 (feedforward), Y-540 (selector), Y-542 (selector), A-541 (ratio)
 Not carried by DEXPI here (open_end): 25: 5103 (Atmosphere), 5104 (Drain hub), 5201 (Atmosphere), 5206 (Atmosphere), 5303 (Safe location), 5304 (Atmosphere), 5305 (Atmosphere), 5306 (Atmosphere) ...
 Not carried by DEXPI here (set_pressure): 13: PSV-517 (3.5 barg), PSV-530 (30 barg), PSV-529A (20.7 barg), PSV-529B (21.3 barg), PSV-544 (1 barg), PSV-562 (3.5 barg), PSV-567 (10 barg), PSV-576B (25 barg) ...
-Not carried by DEXPI here (sis_as_text): 7: LSLL-525, LSLL-526, PSHH-528, BSL-533, PSLL-545, PSHH-546, FSLL-550
+Not carried by DEXPI here (sis_as_text): 9: LSLL-525, LSLL-526, PSHH-528, BSL-533, ZSC-547A, ZSC-547B, PSLL-545, PSHH-546 ...
 Not carried by DEXPI here (trip_target_not_represented): 4: I-502: P-501A, I-502: P-501B, I-503: P-502A, I-503: P-502B
-Not carried by DEXPI here (valve_position): 13: line 5111C item 0 globe (NC), V-5201 (LO), line 5205 item 0 gate (LO), line 5206 item 0 gate (CSO), line 5202B item 0 globe (NC), line 5506B item 0 globe (NC), DV-1 (LC), DV-2 (LC) ...
+Not carried by DEXPI here (valve_position): 15: line 5111C item 0 globe (NC), V-5201 (LO), line 5205 item 0 gate (LO), line 5206 item 0 gate (CSO), line 5202B item 0 globe (NC), line 5506B item 0 globe (NC), V-503-V1 (LO), V-503-V2 (LO) ...
 ```
 
 Lists: `lists/equipment-list.csv`, `lists/line-list.csv`, `lists/instrument-index.csv`, `lists/valve-list.csv`, `lists/connector-list.csv`, `lists/lists.xlsx`
@@ -284,6 +284,7 @@ PDF: B-503-set.pdf: 9 pages, vector
 - B-503 (SYS-01): Steam drum pressure is the steam header pressure, held by the firing rate master PIC-532
 - E-503 (TR-07): The flue gas side is open to atmosphere through ST-504; a tube leak cannot pressurise it
 - V-503 (SYS-07): Water column: an instrument standpipe on the steam drum, part of the drum system
+- K-504 (-): Air flow is trimmed by the discharge damper FV-540, the usual arrangement on a package boiler; a variable speed drive saves fan power and can replace the damper as the final element if the vendor offers it
 - V-505 (SYS-01): Flash tank pressure floats on the deaerator through the flash steam line; PIC-510 holds it
 - TK-505 (VD-01): Atmospheric tank with an open vent; no valve may block it
 - TK-505 (SYS-01): Level is fixed by the internal outlet seal; the tank is not a controlled inventory
@@ -304,6 +305,8 @@ PDF: B-503-set.pdf: 9 pages, vector
 - line 5102 XV-503 (CV-02): On/off dump valve, normally closed
 - line 5102 XV-503 (-): Fail closed: on air failure condensate is kept, not dumped
 - line 5202 PV-510 (-): Fail open: on air failure the deaerator keeps its steam, so it keeps stripping oxygen; PSV-517 covers the full valve flow
+- line 5308 valve (-): ASME I: water column isolation valves are locked open
+- line 5311 valve (-): ASME I: water column isolation valves are locked open
 - line 5307 AV-531 (CV-02): Continuous blowdown valve; the manual globe upstream isolates it and sets the minimum blowdown
 - line 5307 AV-531 (-): Fail closed: on air failure blowdown stops; boiler water quality drifts slowly and is sampled at SP-504
 - line 5402 FV-540 (CV-02): Combustion air damper; no isolation on an air duct

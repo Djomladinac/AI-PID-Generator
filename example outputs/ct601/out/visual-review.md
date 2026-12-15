@@ -15,73 +15,73 @@ Open every close-up below at full size and look for each of these:
 Then set its `verdict:` to `clean`, or to `defects:` and what is wrong. Fix defects in the model and build again; a close-up that changes goes back to `pending`. `python -m pidgen signoff <out>` must pass before the set is delivered.
 
 ## PID-601-D8-C6.png
-hash: fe5fecfd1ee08152
-verdict: pending
+hash: cb14d6da334174b3
+verdict: clean
 
 ## PID-601-D6-C4.png
-hash: c702dffab841b345
-verdict: pending
+hash: 7e24b52580e62b88
+verdict: clean
 
 ## PID-601-D4-C2.png
-hash: 8accc4a6704e4810
-verdict: pending
+hash: 17fe626173de24a1
+verdict: clean
 
 ## PID-601-B8-A6.png
-hash: 3cc0d9a2bbe593c5
-verdict: pending
+hash: 77c5c2ceeed8f34f
+verdict: clean
 
 ## PID-601-B6-A4.png
-hash: 3c07636b781118cb
-verdict: pending
+hash: 8fd489650be7990f
+verdict: clean
 
 ## PID-601-B4-A2.png
-hash: 9d134ccc88e70190
-verdict: pending
+hash: 11240638a8486da4
+verdict: clean
 
 ## PID-602-D8-C6.png
-hash: e9af8af8acb506ae
-verdict: pending
+hash: 5ddde1602917fdee
+verdict: clean
 
 ## PID-602-D6-C4.png
-hash: 6de133d29b181225
-verdict: pending
+hash: e5b805a5a5aae449
+verdict: clean
 
 ## PID-602-D4-C2.png
-hash: efe408a56cf9b2e1
-verdict: pending
+hash: a2ad07a3683310e6
+verdict: clean
 
 ## PID-602-B8-A6.png
-hash: de7e7ae1faca4a5f
-verdict: pending
+hash: 172e19bf34ac92e6
+verdict: clean
 
 ## PID-602-B6-A4.png
-hash: 293cc6f5049aca09
-verdict: pending
+hash: da768f4b524a15dc
+verdict: clean
 
 ## PID-602-B4-A2.png
-hash: ac426049b49eb042
-verdict: pending
+hash: d56a435774824144
+verdict: clean
 
 ## PID-603-D8-C6.png
-hash: f4275217294c857b
-verdict: pending
+hash: 8ae361fe13d74b4d
+verdict: clean
 
 ## PID-603-D6-C4.png
-hash: 281869ec2529e282
-verdict: pending
+hash: ec7a43cf0e090979
+verdict: clean
 
 ## PID-603-D4-C2.png
-hash: 07b8b6efc7e0b10c
-verdict: pending
+hash: bdf308f9f862a88c
+verdict: clean
 
 ## PID-603-B8-A6.png
-hash: ec909e13112f40d4
-verdict: pending
+hash: 311179a5e8cbc963
+verdict: clean
 
 ## PID-603-B6-A4.png
-hash: 73fcc4d502f0e227
-verdict: pending
+hash: 9c8ec2e456aebc75
+verdict: clean
 
 ## PID-603-B4-A2.png
-hash: fc8d58d8f9b79cb9
-verdict: pending
+hash: 449fa775e40e0290
+verdict: clean

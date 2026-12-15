@@ -235,8 +235,11 @@ class SheetBuilder:
         self.eq_signal: dict[str, "symbols.Port"] = {}
         self.tees: dict[str, tuple] = {}                           # id -> (point, f, n)
         self.balloons: dict[str, dict] = {}                        # tag -> ports
+        self.sig_dirs: dict[str, dict] = {}                        # tag -> {"in": dirs, "out": dirs} of signals drawn
         self.label_boxes: list[tuple] = []                         # item tags and notes, for signal routing
+        self.functions: list[tuple] = []                           # (instrument, center) with a function block
         self.sig_runs: list[tuple] = []                            # (start, points) of signals drawn so far
+        self.second_leads: list = []                               # (tag, lead end, dir, owner)
         self.item_ports: dict[str, dict] = {}                      # item tag -> ports (CV signal etc.)
         self.legs: dict[str, list] = {}                            # line seq -> [points]
         self.placed: dict[str, list[Placed]] = {}
@@ -261,6 +264,7 @@ class SheetBuilder:
             self._draw_pipe(ln)
         for ln in lines:
             self._draw_items(ln)
+        self._second_leads()
         for e in equipment:
             self._nozzle_items(e)
             self._tray_labels(e)
@@ -268,6 +272,7 @@ class SheetBuilder:
         self._signal_connectors()
         self._loops()
         self._interlocks()
+        self._function_blocks()
         self._sheet_text(equipment)
         for legs in self.legs.values():
             for pts in legs:
@@ -716,7 +721,7 @@ class SheetBuilder:
               f'data-end="{legs[-1][-1][0]:.1f},{legs[-1][-1][1]:.1f}">')
         jumps = self._crossings(ln.seq)
         for k, pts in enumerate(legs):
-            last = k == len(legs) - 1
+            last = k == len(legs) - 1 and ln.flow_arrow
             d.add(PID._ortho_path(pts, col, width, arrow=last, jumps=jumps, marker={BLUE: "aBlue", RUST: "aRust", CYAN: "aCyan",
                                                                         GREEN: "aGreen"}.get(col, "aBlue"))
                   .replace("<path ", f'<path data-leg="{k}" ', 1))
@@ -1232,6 +1237,11 @@ class SheetBuilder:
         if it.kind in ("tap", "thermowell"):
             if it.kind == "tap" and it.root:
                 cur = self._small_valve(it.root, cur, b, n_side, 0.65)
+            if it.kind == "tap" and it.second_tap:
+                # The other side of a differential instrument: its lead joins the balloon drawn at the
+                # first tap, once every line is drawn.
+                self.second_leads.append((it.tag, cur, b, owner))
+                return
             lead_end = (cur[0] + b[0] * 30, cur[1] + b[1] * 30)
             d.add(f'<line x1="{cur[0]:.1f}" y1="{cur[1]:.1f}" x2="{lead_end[0]:.1f}" y2="{lead_end[1]:.1f}" '
                   f'stroke="{EQ}" stroke-width="1.2"/>')
@@ -1270,6 +1280,43 @@ class SheetBuilder:
                       f'fill="{INK}">{esc(it.position)}</text>')
             return
         self.issue(f"{owner}: side item kind '{it.kind}' is not drawn")
+
+    def _second_leads(self):
+        """Run each second impulse lead to its instrument's balloon. Straight in when the balloon sits
+        in line with the tap and its facing side is free (a DP transmitter between its two legs);
+        otherwise out past the tap and round to the side of the balloon that faces it."""
+        for tag, C, b, owner in self.second_leads:
+            ports = self.balloons.get(tag)
+            if not ports:
+                self.issue(f"{owner}: second tap of {tag} has no balloon at a first tap to join", C)
+                continue
+            c = ports["center"]
+            facing = _dir_of((-b[0], -b[1]))
+            F = ports.get(facing)
+            ahead = F is not None and ((F[0] - C[0]) * b[0] + (F[1] - C[1]) * b[1]) > 6
+            across = abs((F[0] - C[0]) * b[1] - (F[1] - C[1]) * b[0]) if F is not None else 1e9
+            if ahead and across < 1.0:
+                self.d.add(f'<g data-impulse="{esc(tag)}"><line x1="{C[0]:.1f}" y1="{C[1]:.1f}" x2="{F[0]:.1f}" '
+                           f'y2="{F[1]:.1f}" stroke="{EQ}" stroke-width="1.2"/></g>')
+                ports.pop(facing, None)
+                continue
+            E = (C[0] + b[0] * 30, C[1] + b[1] * 30)
+            side = "right" if E[0] >= c[0] else "left"
+            if side not in ports:
+                side = "left" if side == "right" else "right"
+            P = ports.get(side)
+            if P is None:
+                self.issue(f"{owner}: no free side on the {tag} balloon for its second impulse lead", E)
+                continue
+            sx = 1.0 if side == "right" else -1.0
+            # never back along the tap's own lead: step clear of it first
+            x_out = max(E[0] + 24, P[0] + 24) if sx > 0 else min(E[0] - 24, P[0] - 24)
+            pts = [C, E, (x_out, E[1]), (x_out, P[1]), (P[0], P[1])]
+            pts = [p for k, p in enumerate(pts) if k == 0 or abs(p[0] - pts[k - 1][0]) + abs(p[1] - pts[k - 1][1]) > 0.5]
+            segs = "".join(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="{EQ}" '
+                           f'stroke-width="1.2"/>' for p, q in zip(pts, pts[1:]))
+            self.d.add(f'<g data-impulse="{esc(tag)}">{segs}</g>')
+            ports.pop(side, None)
 
     def _small_valve(self, body_type, P, b, n_side, scale):
         body, act = VALVE_BODIES.get(body_type, VALVE_BODIES["gate"])
@@ -1314,6 +1361,9 @@ class SheetBuilder:
             if port.dir in ("left", "right"):
                 along = (0.0, -1.0)
             P = (port[0], port[1])
+            # A valve sitting straight on a symbol's own nozzle is a connection like a line is: without
+            # this the nozzle's stub is pruned and the valve floats off the vessel.
+            self.d._touch(P)
             for k, it in enumerate(nz.items):
                 if it.kind in ("cap", "plug", "blind"):
                     continue  # drawn as the closure of the valve before it
@@ -1344,6 +1394,9 @@ class SheetBuilder:
                    f'text-anchor="middle" data-inside="1">{esc(top)}</text>')
         self.d.add(f'<text x="{center[0]:.1f}" y="{center[1] + 15:.1f}" font-size="12.5" fill="{INK}" '
                    f'text-anchor="middle" data-inside="1">{esc(bot)}</text>')
+        if inst.function:
+            # ISA-5.1 function block, drawn once the signals are in (see _function_blocks).
+            self.functions.append((inst, center))
         if inst.alarms:
             self.d.add(f'<text x="{center[0] + BALLOON_R + 4:.1f}" y="{center[1] - BALLOON_R + 6:.1f}" font-size="11" '
                        f'fill="{INK}">{esc(" ".join(inst.alarms))}</text>')
@@ -1364,6 +1417,26 @@ class SheetBuilder:
             if c is None:
                 continue
             self._balloon(inst, c)
+            if inst.mounted_on:
+                self._mount(inst, c)
+
+    def _mount(self, inst, c):
+        """Join a valve-mounted instrument (a position switch) to its valve body with a short solid line."""
+        pl = next((p for pls in self.placed.values() for p in pls if p.item.tag == inst.mounted_on), None)
+        if pl is None:
+            self.issue(f"{inst.tag}: mounted on {inst.mounted_on}, which is not drawn on this sheet", c)
+            return
+        P = pl.point
+        if abs(P[0] - c[0]) > 1.0:
+            self.issue(f"{inst.tag}: put its 'at' straight above or below {inst.mounted_on} at x={P[0]:.0f}", c)
+            return
+        side = "down" if c[1] < P[1] else "up"
+        port = self.balloons[inst.tag].pop(side, None)
+        if port is None:
+            return
+        body = (P[0], P[1] - 14.0) if side == "down" else (P[0], P[1] + 14.0)
+        self.d.add(f'<g data-mount="{esc(inst.tag)}"><line x1="{port[0]:.1f}" y1="{port[1]:.1f}" x2="{body[0]:.1f}" '
+                   f'y2="{body[1]:.1f}" stroke="{EQ}" stroke-width="1.2"/></g>')
 
     def _auto_place(self, inst):
         loop = next((lp for lp in self.m.loops if lp.controller == inst.tag), None)
@@ -1476,6 +1549,20 @@ class SheetBuilder:
                 self.issue(f"signal {a_tag} -> {b_tag}: {b_tag} is not drawn")
                 return
             bports = self._ports_by_preference(b, a["center"])
+        # A controller reads each incoming signal on its own side: a measurement and a remote setpoint
+        # merged into one arrow cannot be told apart, and an input arriving where an output leaves reads
+        # as one more output. Interlocks gather their causes on a bus and are left alone.
+        il_ids = {il.id for il in self.m.interlocks}
+        a_used = self.sig_dirs.get(a_tag, {}) if a_tag not in il_ids else {}
+        b_used = self.sig_dirs.get(b_tag, {}) if b_tag not in il_ids and bport is None else {}
+        if b_used:
+            taken = b_used.get("in", set()) | b_used.get("out", set())
+            bports = [p for p in bports if p.dir not in taken] or bports
+        a_taken = a_used.get("in", set())
+
+        def a_ports(target):
+            ps = self._ports_by_preference(a, target)
+            return [p for p in ps if p.dir not in a_taken] or ps
         best = None
 
         def consider(ap, bp, via, stub):
@@ -1496,7 +1583,7 @@ class SheetBuilder:
                 best = (score, ap, bp, hits, stub, via, along)
 
         for bp in bports:
-            for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+            for ap in a_ports((bp[0], bp[1])):
                 # Ends facing each other on one line: a straight run, however short.
                 if (len(PID._route_points(ap, bp, (), 0)) == 2 and
                         VEC[ap.dir][0] * (bp[0] - ap[0]) + VEC[ap.dir][1] * (bp[1] - ap[1]) > 0 and
@@ -1504,13 +1591,20 @@ class SheetBuilder:
                     consider(ap, bp, (), 0)
         for stub in (18, 36, 54):
             for bp in bports:
-                for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+                for ap in a_ports((bp[0], bp[1])):
                     consider(ap, bp, (), stub)
+        # A stub that turns exactly level with the far end: one corner instead of a small step.
+        for bp in bports:
+            for ap in a_ports((bp[0], bp[1])):
+                v = VEC[ap.dir]
+                ahead = v[0] * (bp[0] - ap[0]) + v[1] * (bp[1] - ap[1])
+                if 8 <= ahead < 18 and bp.dir in VEC and VEC[bp.dir][0] * v[0] + VEC[bp.dir][1] * v[1] == 0:
+                    consider(ap, bp, (), ahead)
         if best[0] >= 5e4:
             # No straight or single-dogleg route is clean: try corridors beside the ends and
             # bands above and below them, the way a drafter would jog a signal off a pipe.
             for bp in bports:
-                for ap in self._ports_by_preference(a, (bp[0], bp[1])):
+                for ap in a_ports((bp[0], bp[1])):
                     xs = {ap[0] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)} | {bp[0] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)}
                     ys = {ap[1] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)} | {bp[1] + d for d in (-180, -130, -90, -50, 50, 90, 130, 180)}
                     for x in xs:
@@ -1536,6 +1630,9 @@ class SheetBuilder:
         pts = self.d.loop(aport, bport, via=via, stub=stub)
         self.d.add("</g>")
         self.sig_runs.append(((aport[0], aport[1]), pts))
+        self.sig_dirs.setdefault(a_tag, {}).setdefault("out", set()).add(aport.dir)
+        if b_tag in self.balloons and b_tag not in self.item_ports:
+            self.sig_dirs.setdefault(b_tag, {}).setdefault("in", set()).add(bport.dir)
 
     @staticmethod
     def _ports_by_preference(ports, target):
@@ -1654,15 +1751,48 @@ class SheetBuilder:
         self.item_ports[t] = {"signal": symbols.Port(x, y, "right", "signal")}
 
     def _loops(self):
+        drawn = set()   # one signal per pair, however many loops name it
         for lp in self.m.loops:
             # Split per sheet, each signal is its own loop, so a final element can arrive as the controller.
             self._machine_port(lp.controller)
-            self._signal(lp.measurement, lp.controller,
-                         f'data-loop="{esc(lp.id)}" data-from="{esc(lp.measurement)}" data-to="{esc(lp.controller)}"')
+            if (lp.measurement, lp.controller) not in drawn:
+                drawn.add((lp.measurement, lp.controller))
+                self._signal(lp.measurement, lp.controller,
+                             f'data-loop="{esc(lp.id)}" data-from="{esc(lp.measurement)}" data-to="{esc(lp.controller)}"')
             for f in lp.final:
+                if (lp.controller, f) in drawn:
+                    continue
+                drawn.add((lp.controller, f))
                 # A controller may act on a machine: a fan VFD, a metering pump's stroke or speed.
                 self._machine_port(f)
                 self._signal(lp.controller, f, f'data-loop="{esc(lp.id)}" data-from="{esc(lp.controller)}" data-to="{esc(f)}"')
+
+    def _function_blocks(self):
+        """The ISA-5.1 function block of a computing relay: a small square on a corner of the balloon holding
+        the symbol (<, >, x). It takes the upper left unless a signal passes there, then the first corner no
+        signal touches (the upper right only when there are no alarm letters on it)."""
+        for inst, c in self.functions:
+            fw = max(20.0, text_width(inst.function, 12, True) + 8)
+            corners = [(c[0] - BALLOON_R - fw + 6, c[1] - BALLOON_R - 14),
+                       (c[0] - BALLOON_R - fw + 6, c[1] + BALLOON_R - 6),
+                       (c[0] + BALLOON_R - 6, c[1] + BALLOON_R - 6)]
+            if not inst.alarms:
+                corners.insert(1, (c[0] + BALLOON_R - 6, c[1] - BALLOON_R - 14))
+
+            def clear(fx, fy, m=6.0):
+                box = (fx - m, fy - m, fx + fw + m, fy + 20 + m)
+                for _, pts in self.sig_runs:
+                    for a, b in zip(pts, pts[1:]):
+                        if (min(a[0], b[0]) <= box[2] and max(a[0], b[0]) >= box[0] and
+                                min(a[1], b[1]) <= box[3] and max(a[1], b[1]) >= box[1]):
+                            return False
+                return True
+            fx, fy = next((p for p in corners if clear(*p)), corners[0])
+            self.d.add(f'<rect x="{fx:.1f}" y="{fy:.1f}" width="{fw:.1f}" height="20" fill="#ffffff" stroke="{INK}" '
+                       f'stroke-width="1.2" data-function="{esc(inst.function)}"/>'
+                       f'<text x="{fx + fw / 2:.1f}" y="{fy + 15:.1f}" font-size="13" font-weight="bold" fill="{INK}" '
+                       f'text-anchor="middle" data-inside="1">{esc(inst.function)}</text>')
+            self.label_boxes.append((fx, fy, fx + fw, fy + 20))
 
     def _interlocks(self):
         for il in self.m.interlocks:
@@ -1686,8 +1816,21 @@ class SheetBuilder:
             R = 34.0
             self.balloons[il.id] = {k: symbols.Port(c[0] + v[0] * R, c[1] + v[1] * R, k, k) for k, v in VEC.items()}
             self.balloons[il.id]["center"] = c
+            # With several causes and several effects, the side facing the effects is theirs: a cause arriving
+            # there would share the outgoing bus and read as one more output. A single cause keeps the
+            # shortest way in.
+            eff = [(self.item_ports[t]["signal"][0], self.item_ports[t]["signal"][1]) for t in il.effects
+                   if t in self.item_ports]
+            out_port = None
+            if len(eff) > 1 and len(il.causes) > 1:
+                ports = self.balloons[il.id]
+                out_port = self._ports_by_preference(ports, (sum(p[0] for p in eff) / len(eff),
+                                                             sum(p[1] for p in eff) / len(eff)))[0]
+                ports.pop(out_port.dir, None)
             for t in il.causes:
                 self._signal(t, il.id, f'data-interlock-signal="{esc(il.id)}" data-from="{esc(t)}" data-to="{esc(il.id)}"')
+            if out_port is not None:
+                self.balloons[il.id][out_port.dir] = out_port
             for t in il.effects:
                 self._signal(il.id, t, f'data-interlock-signal="{esc(il.id)}" data-from="{esc(il.id)}" data-to="{esc(t)}"')
 
@@ -1708,6 +1851,14 @@ class SheetBuilder:
                     if all(abs(cx + dx - x) > half for x in below):
                         cx += dx
                         break
+            if inside:
+                # Clear of the symbol's dashed liquid level line, which would strike the tag through.
+                sid = e.symbol or DEFAULT_SYMBOL.get(e.kind)
+                lv = symbols.liquid_level(sid) if sid else None
+                if lv is not None:
+                    ly = y0 + (y1 - y0) * lv / symbols.size(sid)[1]
+                    if ty - 18 < ly < ty + 6:   # the line would cross the letters (cap height above the baseline)
+                        ty = ly - 12
             extra = ' data-inside="1"' if inside else ""
             d.add(f'<text x="{cx:.1f}" y="{ty:.1f}" font-size="22" font-weight="bold" fill="{INK}" '
                   f'text-anchor="middle" data-equipment-tag="{esc(e.tag)}" data-owner="{x0:g},{y0:g},{x1:g},{y1:g}"{extra}>'

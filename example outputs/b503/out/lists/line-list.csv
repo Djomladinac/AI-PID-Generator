@@ -7,8 +7,8 @@
 "6""-LS-5202-S1A-IH",5202,6,LS,Low-pressure steam,S1A,IH,"Low-pressure steam, 3.5 barg",steam,hot,battery limit: LP steam header,D-502 nozzle N4,P&ID-502,
 "4""-OD-5205-A1A-IP",5205,4,OD,Open drain,A1A,IP,"Boiler feedwater, deaerated",liquid,hot,D-502 nozzle N6,TK-505 nozzle N3,"P&ID-502, P&ID-505",Overflow through a loop seal sized for the deaerator pressure
 "4""-VT-5206-S1A",5206,4,VT,Vent,S1A,,"Low-pressure steam, 3.5 barg",steam,hot,D-502 nozzle N7,open: Atmosphere,P&ID-502,
-"1""-BFW-5308-A3A-IP",5308,1,BFW,Boiler feed water,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle L1,V-503 nozzle N1,P&ID-503,
-"1""-BFW-5311-A3A-IP",5311,1,BFW,Boiler feed water,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle L2,V-503 nozzle N2,P&ID-503,
+"1""-MS-5308-A3A-IP",5308,1,MS,Medium-pressure steam,A3A,IP,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle L1,V-503 nozzle N1,P&ID-503,Water column steam-side connection
+"1""-BFW-5311-A3A-IP",5311,1,BFW,Boiler feed water,A3A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle L2,V-503 nozzle N2,P&ID-503,Water column water-side connection
 "10""-MS-5301-S3A-IH",5301,10,MS,Medium-pressure steam,S3A,IH,"Saturated steam, 17 barg",steam,"hot, high-pressure",B-503 nozzle N1,battery limit: MP steam header,P&ID-503,FE-522: straight run upstream and downstream per meter run requirements
 "4""-BFW-5302-A6A-IP",5302,4,BFW,Boiler feed water,A6A,IP,"Boiler feedwater, deaerated",liquid,hot,E-503 nozzle water-out,B-503 nozzle N5,P&ID-503,
 "2""-BFW-5303-A6A",5303,2,BFW,Boiler feed water,A6A,,"Boiler feedwater, deaerated",liquid,hot,tee T-ECO,open: Safe location,P&ID-503,
@@ -19,10 +19,10 @@
 "1-1/2""-BD-5310-A6A-IP",5310,1-1/2,BD,Boiler blowdown,A6A,IP,Boiler water,liquid,"hot, high-pressure",B-503 nozzle N8,TK-505 nozzle N2,"P&ID-503, P&ID-505",Intermittent bottom blowdown: two valves in series per ASME I
 "40""-CA-5401-D1A",5401,40,CA,Combustion air,D1A,,Combustion air,gas,,open: Atmosphere,K-504 nozzle inlet,P&ID-504,Inlet screen and silencer at the fan inlet
 "40""-CA-5402-D1A",5402,40,CA,Combustion air,D1A,,Combustion air,gas,,K-504 nozzle discharge,B-503 nozzle air-in,"P&ID-503, P&ID-504",
-"4""-FG-5403-A1A",5403,4,FG,Fuel gas,A1A,,Natural gas,gas,flammable,battery limit: Natural gas supply,B-503 nozzle fuel-in,"P&ID-503, P&ID-504",FE-542: straight run upstream and downstream per meter run requirements
+"4""-FG-5403-A1A",5403,4,FG,Fuel gas,A1A,,Natural gas,gas,flammable,battery limit: Natural gas supply,B-503 nozzle fuel-in,"P&ID-503, P&ID-504","Main gas train per NFPA 85: safety shutoff valves XV-547A/B, each with a proof-of-closure switch, and the automatic vent valve XV-547C between them (double block and vent). FV-542 is the only control valve; FE-542: straight run upstream and downstream per meter run requirements"
 "1""-FG-5404-A1A",5404,1,FG,Fuel gas,A1A,,Natural gas,gas,flammable,tee T-PSV,open: Safe location,P&ID-504,
 "1""-VT-5405-A1A",5405,1,VT,Vent,A1A,,Natural gas,gas,flammable,tee T-VNT,open: Safe location,P&ID-504,
-"1""-FG-5406-A1A",5406,1,FG,Fuel gas,A1A,,Natural gas,gas,flammable,tee T-PIL,B-503 nozzle pilot-in,"P&ID-503, P&ID-504",
+"1""-FG-5406-A1A",5406,1,FG,Fuel gas,A1A,,Natural gas,gas,flammable,tee T-PIL,B-503 nozzle pilot-in,"P&ID-503, P&ID-504","Pilot (igniter) gas train per NFPA 85: regulator PCV-548, safety shutoff valves XV-549A/B and the automatic vent valve XV-549C between them"
 "3/4""-VT-5407-A1A",5407,3/4,VT,Vent,A1A,,Natural gas,gas,flammable,tee T-PVN,open: Safe location,P&ID-504,
 "48""-FLG-5408-D1A",5408,48,FLG,Flue gas,D1A,,Flue gas,gas,hot,B-503 nozzle flue-out,E-503 nozzle gas-in,P&ID-503,
 "48""-FLG-5409-D1A",5409,48,FLG,Flue gas,D1A,,Flue gas,gas,hot,E-503 nozzle gas-out,ST-504 nozzle inlet,"P&ID-503, P&ID-504",

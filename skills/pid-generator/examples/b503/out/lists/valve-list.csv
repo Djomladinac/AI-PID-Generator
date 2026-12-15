@@ -19,9 +19,10 @@ line 5202/12,check valve,nozzle,6,,,,,line 5202,,P&ID-502
 line 5205/1,valve,gate,4,block,LO,,,line 5205,,"P&ID-502, P&ID-505"
 line 5206/1,valve,gate,4,block,CSO,,,line 5206,psv_station:PSV-517,P&ID-502
 PSV-517,psv,,4,,,,,line 5206,psv_station:PSV-517,P&ID-502
-V-503-V1,valve,gate,1,block,,,,line 5308,,P&ID-503
+V-503-V1,valve,gate,1,block,LO,,,line 5308,,P&ID-503
 LT-520 root,valve,ball,,root,,,,line 5308,,P&ID-503
-line 5311/1,valve,gate,1,block,,,,line 5311,,P&ID-503
+V-503-V2,valve,gate,1,block,LO,,,line 5311,,P&ID-503
+LT-520 root,valve,ball,,root,,,,line 5311,,P&ID-503
 PSHH-528 root,valve,ball,,root,,,,line 5301,,P&ID-503
 FE-522,flow element,orifice,10,,,,,line 5301,orifice_run:FE-522,P&ID-503
 FT-522 root,valve,needle,,root,,,,line 5301,orifice_run:FE-522,P&ID-503
