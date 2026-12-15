@@ -173,3 +173,34 @@ def test_column_rules_catch_missing_detail(rule):
             d["loops"] = [lp for lp in d["loops"] if lp["measurement"] not in tags]
             d["instruments"] = [i for i in d["instruments"] if i["tag"] not in tags]
     assert found(seeded(strip), rule, "C-201")
+
+
+# ------------------------------------------------------------ TR-21 fired equipment, cross-limited air/fuel
+
+B503 = load(EXAMPLES / "b503" / "model.json").model_dump(by_alias=True, exclude_none=True)
+
+
+def _b503(mutate):
+    d = copy.deepcopy(B503)
+    mutate(d)
+    return PidModel.model_validate(d)
+
+
+def test_boiler_with_cross_limited_air_and_fuel_is_clean():
+    assert found(_b503(lambda d: None), "TR-21") == []
+
+
+def test_o2_trim_setting_air_flow_directly_is_caught():
+    # The defect that once shipped: no selectors, and AIC-541 setting FIC-540 on its own.
+    def strip(d):
+        d["loops"] = [lp for lp in d["loops"] if lp["id"] not in ("Y-540", "Y-542")]
+        for lp in d["loops"]:
+            if lp["id"] == "A-541":
+                lp["final"] = ["FIC-540"]
+            if lp["id"] in ("F-540", "F-542"):
+                lp.pop("master", None)
+        d["instruments"] = [i for i in d["instruments"] if i["tag"] not in ("FY-540", "FY-542")]
+    msgs = [f.message for f in found(_b503(strip), "TR-21")]
+    assert any("FIC-542" in m and "selector" in m for m in msgs), msgs
+    assert any("FIC-540" in m and "selector" in m for m in msgs), msgs
+    assert any("AIC-541" in m and "directly" in m for m in msgs), msgs

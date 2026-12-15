@@ -135,17 +135,31 @@ class _Split:
         idx = next((i for i, it in enumerate(ln.items) if it.id == ident or it.tag == ident), 0)
         return a if idx < k else b
 
-    def remote_text(self, ep: str) -> str:
+    def remote_text(self, ep: str, other: Optional[str] = None) -> str:
+        """What a connector names at the far end ep. A branch from a tee also says what it carries when its
+        other end is a named nozzle, e.g. 'pilot (igniter) gas from line ...'."""
         k = _kind(ep)
         if k in FREE:
             return ep.split(":", 1)[1].strip()
         if k == "tee":
             parent = self.tee_line.get(ep[4:])
-            return f"line {self.p.line_number(parent)}" if parent else ep
-        tag = ep.rpartition(":")[0]
+            if not parent:
+                return ep
+            text = f"line {self.p.line_number(parent)}"
+            if other and _kind(other) not in FREE and _kind(other) != "tee":
+                tag, _, nid = other.rpartition(":")
+                e = next((x for x in self.m.equipment if x.tag == tag), None)
+                nz = next((n for n in e.nozzles if n.id == nid), None) if e else None
+                if nz is not None and nz.name:
+                    text = f"{nz.name} from {text}"
+            return text
+        tag, _, nid = ep.rpartition(":")
         e = next((x for x in self.m.equipment if x.tag == tag), None)
         if e is None:
             return tag
+        nz = next((n for n in e.nozzles if n.id == nid), None)
+        if nz is not None and nz.name:
+            return f"{tag} {e.name}, {nz.name}"
         if (e.origin or "").startswith("pump_set:"):
             # A pump set is one service: name it as P-101A/B, not by the pump that heads the line.
             tags = e.origin.split(":", 1)[1].split("/")
@@ -177,8 +191,8 @@ class _Split:
             for it in ln.items[k:]:
                 if it.tag:
                     self.item_sheet[it.tag] = b
-            conns.append(Connector(ln.seq, "line", a, "to", b, self.remote_text(ln.to), number))
-            conns.append(Connector(ln.seq, "line", b, "from", a, self.remote_text(ln.from_), number))
+            conns.append(Connector(ln.seq, "line", a, "to", b, self.remote_text(ln.to, ln.from_), number))
+            conns.append(Connector(ln.seq, "line", b, "from", a, self.remote_text(ln.from_, ln.to), number))
         return conns
 
     # ------------------------------------------------------------ instruments
@@ -245,13 +259,17 @@ def split(model: PidModel, profile: Optional[Profile] = None) -> list[View]:
         conns.extend([ca, cb])
         return [(sa, make(a, f"SIG:{ca.key}")), (sb, make(f"SIG:{cb.key}", b))]
 
+    # One signal per pair of instruments: a cascade slave's measurement can be the master's output, which the
+    # master's loop already carries as controller -> final.
+    drawn = set()
     for lp in model.loops:
         def mk(x, y, lp=lp):
             return Loop(id=lp.id, kind=lp.kind, measurement=x, controller=y, final=[])
-        for s, obj in signal(lp.measurement, lp.controller, lp.offpage, mk):
-            loops[s].append(obj)
-        for f in lp.final:
-            for s, obj in signal(lp.controller, f, lp.offpage, mk):
+        for a, b in [(lp.measurement, lp.controller)] + [(lp.controller, f) for f in lp.final]:
+            if (a, b) in drawn:
+                continue
+            drawn.add((a, b))
+            for s, obj in signal(a, b, {**lp.offpage}, mk):
                 loops[s].append(obj)
 
     for il in model.interlocks:

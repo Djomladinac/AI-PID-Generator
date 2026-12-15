@@ -4,9 +4,9 @@
 5211,line,"4""-BFW-5211-A6A-IP",P&ID-502,B2,P&ID-503,A8,E-503 Economizer,P-502A/B Boiler feedwater pumps
 5307,line,"1""-BD-5307-A3A-IP",P&ID-503,C2,P&ID-505,C8,V-505 Continuous blowdown flash tank,B-503 Package boiler
 5310,line,"1-1/2""-BD-5310-A6A-IP",P&ID-503,A2,P&ID-505,B2,TK-505 Blowdown tank,B-503 Package boiler
-5402,line,"40""-CA-5402-D1A",P&ID-504,B2,P&ID-503,B8,B-503 Package boiler,K-504 Forced draft fan
-5403,line,"4""-FG-5403-A1A",P&ID-504,C2,P&ID-503,B8,B-503 Package boiler,Natural gas supply
-5406,line,"1""-FG-5406-A1A",P&ID-504,C2,P&ID-503,A8,B-503 Package boiler,"line 4""-FG-5403-A1A"
+5402,line,"40""-CA-5402-D1A",P&ID-504,B2,P&ID-503,B8,"B-503 Package boiler, combustion air",K-504 Forced draft fan
+5403,line,"4""-FG-5403-A1A",P&ID-504,C2,P&ID-503,B8,"B-503 Package boiler, main burner gas",Natural gas supply
+5406,line,"1""-FG-5406-A1A",P&ID-504,C2,P&ID-503,A8,"B-503 Package boiler, pilot (igniter) gas","pilot (igniter) gas from line 4""-FG-5403-A1A"
 5409,line,"48""-FLG-5409-D1A",P&ID-503,C2,P&ID-504,A8,ST-504 Stack,E-503 Economizer
 5501,line,"3""-LS-5501-S1A-IH",P&ID-505,D8,P&ID-502,C2,"line 6""-LS-5202-S1A-IH",V-505 Continuous blowdown flash tank
 5506,line,"3""-DW-5506-W1A-IP",P&ID-505,C2,P&ID-502,C8,D-502 Deaerator,E-505 Blowdown heat exchanger
@@ -16,5 +16,5 @@
 BSL-533>I-504,signal,,P&ID-503,B7,P&ID-504,D5,I-504,BSL-533
 LSLL-525>I-504,signal,,P&ID-503,B4,P&ID-504,D5,I-504,LSLL-525
 LSLL-526>I-504,signal,,P&ID-503,B8,P&ID-504,D5,I-504,LSLL-526
-PIC-532>FIC-542,signal,,P&ID-503,D3,P&ID-504,C3,FIC-542,PIC-532
+PIC-532>PY-532,signal,,P&ID-503,D3,P&ID-504,C5,PY-532,PIC-532
 PSHH-528>I-504,signal,,P&ID-503,D5,P&ID-504,D5,I-504,PSHH-528

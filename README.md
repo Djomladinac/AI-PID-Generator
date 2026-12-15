@@ -12,7 +12,7 @@ By Scott Duncan. Reach me on [LinkedIn](https://www.linkedin.com/in/scottduncana
 
 - **Draws the detail a P&ID carries:** block valves, vents and drains, reducers, control valve stations with blocks and bypass, check valves, relief valves with car-sealed isolation, spectacle blinds, steam trap stations, and every instrument with its root valve.
 - **Designs the control and safeguards:** a control loop for every level, pressure and flow the process needs, each with its transmitter, controller and control valve, ISA-5.1 tags and balloons that show where the controller lives (field, DCS, PLC or safety system), signal lines from measurement to final element, the fail position of every valve, alarms, and trips and interlocks kept separate from the control they back up.
-- **Applies a written rulebook:** 59 rules of piping and instrumentation practice, each with the reason behind it. Examples are when to use double block and bleed, which valve body suits which duty, and where a steam trap goes. 36 of them are checked automatically.
+- **Applies a written rulebook:** 101 rules of piping, instrumentation and process design practice, each with the reason behind it. Examples are when to use double block and bleed, which valve body suits which duty, where a steam trap goes, and how a burner's fuel and air are cross-limited. 53 of them are checked automatically.
 - **Records its judgment:** every fail position, omitted bypass or departure from a rule carries a written reason, collected into an assumptions register for the design review.
 - **Splits a plant across sheets:** off-page connectors are made in matched pairs, and each names the partner drawing and grid zone ("TO P&ID-102 (C4)"). A check confirms both halves agree.
 - **Produces the lists with the drawings:** the equipment list, line list, instrument index, valve list and connector list. A validated DEXPI 2.0.1 file comes from the same model, so a tag cannot be in one and missing from another.
@@ -150,7 +150,7 @@ example outputs/              TK-101, C-201, B-503 and CT-601 with all outputs, 
 projects/                     your P&ID jobs, one folder each (kept out of git)
 skills/pid-generator/
   SKILL.md                    workflow Claude follows
-  references/practices/       the design rulebook: 59 rules with their reasons
+  references/practices/       the design rulebook: 101 rules with their reasons
   references/                 content checklist, templates, review checklist, symbol index, DEXPI 2.0.1 model files
   assets/symbols/             131 symbols, each an SVG file with named connection points
   assets/profiles/            drawing standard settings: ISA-5.1, ANSI D

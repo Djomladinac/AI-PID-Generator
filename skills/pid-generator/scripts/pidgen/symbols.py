@@ -168,6 +168,8 @@ def _read(symbol_id: str) -> dict:
         "dirs": dirs,
         "size": (vw, vh),
         "shell": shell_box,
+        # data-liquid-level="y": where the symbol draws its dashed normal liquid level, in its own units
+        "level": float(root.get("data-liquid-level")) if root.get("data-liquid-level") else None,
     }
     _cache[symbol_id] = payload
     return payload
@@ -188,6 +190,11 @@ def anchor(symbol_id: str, name: str) -> Tuple[float, float]:
     if name not in a:
         raise SymbolError(f"{symbol_id!r} has no anchor {name!r}; it has {sorted(a)}")
     return a[name]
+
+
+def liquid_level(symbol_id: str):
+    """The y of the symbol's dashed liquid level line in its own units, or None if it draws none."""
+    return _read(symbol_id)["level"]
 
 
 def size(symbol_id: str) -> Tuple[float, float]:

@@ -635,9 +635,9 @@
 <g data-loop="A-644" data-from="AIC-644" data-to="P-623">
 <path d="M 2010,1486 L 2010,1600 L 1490.6,1600" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
-<text x="740.0" y="1128.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-621" data-owner="630,982.5,850,1257.5" data-inside="1">TK-621</text>
-<text x="1290.0" y="1128.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-622" data-owner="1180,982.5,1400,1257.5" data-inside="1">TK-622</text>
-<text x="1840.0" y="1128.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-623" data-owner="1730,982.5,1950,1257.5" data-inside="1">TK-623</text>
+<text x="740.0" y="1118.6" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-621" data-owner="630,982.5,850,1257.5" data-inside="1">TK-621</text>
+<text x="1290.0" y="1118.6" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-622" data-owner="1180,982.5,1400,1257.5" data-inside="1">TK-622</text>
+<text x="1840.0" y="1118.6" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="TK-623" data-owner="1730,982.5,1950,1257.5" data-inside="1">TK-623</text>
 <text x="2180.0" y="794.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="CR-641" data-owner="2150,650,2450,760">CR-641</text>
 <text x="2120.0" y="1304.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="PK-640" data-owner="2150,1030,2450,1270">PK-640</text>
 <text x="300.0" y="1702.0" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" data-equipment-tag="P-621" data-owner="298.8,1532,421.2,1668">P-621</text>

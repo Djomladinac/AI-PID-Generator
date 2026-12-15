@@ -82,7 +82,7 @@ Work in this order:
 
 ## What is here
 
-- `references/practices/`: the engineering practices rulebook (100 rules, 52 checked automatically): piping and instrumentation practice, and process design by system, trait and equipment family.
+- `references/practices/`: the engineering practices rulebook (101 rules, 53 checked automatically): piping and instrumentation practice, and process design by system, trait and equipment family.
 - `scripts/pidgen/families.py`: equipment families, variants and traits. `scripts/pidgen/rules/process.py`: the process design checks.
 - `scripts/pidgen/model.py`, `profile.py`, `rules/`, `check_model.py`: the model, the standard profile and the checks.
 - `scripts/pidgen/templates.py`, `references/templates.md`: the templates. `scripts/pidgen/elaborate.py`: the mechanical fixes.

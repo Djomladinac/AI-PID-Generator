@@ -539,7 +539,7 @@
 <path d="M 944.062,507 L 1308,507 L 1308,640 L 1326,640" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock-signal="I-501" data-from="I-501" data-to="XV-502">
-<path d="M 1360,606 L 1360,588 L 902.062,588 L 902.062,595.938 L 852.062,595.938" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
+<path d="M 1360,606 L 1360,595.938 L 852.062,595.938" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>
 </g>
 <g data-interlock-signal="I-501" data-from="I-501" data-to="XV-503">
 <path d="M 1394,640 L 1414.06,640 L 1414.06,583.9" fill="none" stroke="#000000" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="7,5.5" marker-end="url(#aSig)"/>

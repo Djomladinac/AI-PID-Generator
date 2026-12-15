@@ -91,7 +91,7 @@
 <g data-port="TK-505:N2" data-at="1898.4,1287.3"><line x1="1864.4" y1="1287.3" x2="1898.4" y2="1287.3" stroke="#000000" stroke-width="1.6"/><line x1="1898.4" y1="1280.3" x2="1898.4" y2="1294.3" stroke="#000000" stroke-width="2.4"/><text x="1881.4" y="1307.3" font-size="11" fill="#000000" text-anchor="middle" data-nozzle-label="1" data-nozzle-of="TK-505">N2</text></g>
 <g data-port="TK-505:N3" data-at="1898.4,1400.0"><line x1="1864.4" y1="1400.0" x2="1898.4" y2="1400.0" stroke="#000000" stroke-width="1.6"/><line x1="1898.4" y1="1393.0" x2="1898.4" y2="1407.0" stroke="#000000" stroke-width="2.4"/><text x="1881.4" y="1420.0" font-size="11" fill="#000000" text-anchor="middle" data-nozzle-label="1" data-nozzle-of="TK-505">N3</text></g>
 <g data-port="TK-505:N4" data-at="1898.4,1512.7"><line x1="1864.4" y1="1512.7" x2="1898.4" y2="1512.7" stroke="#000000" stroke-width="1.6"/><line x1="1898.4" y1="1505.7" x2="1898.4" y2="1519.7" stroke="#000000" stroke-width="2.4"/><text x="1881.4" y="1532.7" font-size="11" fill="#000000" text-anchor="middle" data-nozzle-label="1" data-nozzle-of="TK-505">N4</text></g>
-<g data-port="TK-505:N5" data-at="1753.3,1608.4"><line x1="1753.3" y1="1571.4" x2="1753.3" y2="1608.4" stroke="#000000" stroke-width="1.6"/><line x1="1760.3" y1="1608.4" x2="1746.3" y2="1608.4" stroke="#000000" stroke-width="2.4"/><text x="1762.3" y="1601.4" font-size="11" fill="#000000" text-anchor="start" data-nozzle-label="1" data-nozzle-of="TK-505">N5</text></g>
+<g data-port="TK-505:N5" data-at="1735.0,1608.4"><line x1="1735.0" y1="1566.1" x2="1735.0" y2="1608.4" stroke="#000000" stroke-width="1.6"/><line x1="1742.0" y1="1608.4" x2="1728.0" y2="1608.4" stroke="#000000" stroke-width="2.4"/><text x="1744.0" y="1601.4" font-size="11" fill="#000000" text-anchor="start" data-nozzle-label="1" data-nozzle-of="TK-505">N5</text></g>
 <g data-line="5205" data-role="pipe" data-start="2560.0,1400.0" data-end="1898.4,1400.0">
 <path data-leg="0" d="M 2560,1400 L 1898.39,1400" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aGreen)"/>
 </g>
@@ -148,7 +148,7 @@
   <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="4" x2="24" y2="60" stroke-width="1.3" stroke-dasharray="9,3,2,3" />
 </g></g></g></g>
 <text x="2458.0" y="512.0" font-size="12" fill="#000000" data-inside="1">BL</text>
-<text x="1379.5" y="474.5" font-size="12.5" fill="#000000" text-anchor="middle" data-line-label="5505">3"-DW-5505-W1A</text>
+<text x="1404.8" y="474.5" font-size="12.5" fill="#000000" text-anchor="middle" data-line-label="5505">3"-DW-5505-W1A</text>
 <g data-line="5506" data-role="pipe" data-start="1327.4,1608.1" data-end="2560.0,760.0">
 <path data-leg="0" d="M 1327.42,1608.06 L 1327.42,1710 L 1500,1710 L 1500,760 L 2560,760" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#aGreen)"/>
 </g>
@@ -292,34 +292,34 @@
 </g></g></g>
 <text x="705.2" y="568.7" font-size="11" font-weight="normal" fill="#000000" text-anchor="middle">1-1/2"x2"</text>
 </g>
-<g data-line="5505" data-item="0" data-kind="valve" data-s="478.1" data-leg="0" data-at="2081.9,450.0">
-<g transform="matrix(-1,0,-0,1,2105.87,418.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+<g data-line="5505" data-item="0" data-kind="valve" data-s="469.7" data-leg="0" data-at="2090.3,450.0">
+<g transform="matrix(-1,0,-0,1,2114.28,418.00)"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g>
 </g>
-<g data-line="5505" data-item="1" data-kind="blind" data-s="810.3" data-leg="0" data-at="1749.7,450.0">
-<g transform="matrix(-1,0,-0,1,1773.73,418.00)"><g transform="translate(0,0)" data-symbol="fittings/spectacle-blind"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
+<g data-line="5505" data-item="1" data-kind="blind" data-s="793.5" data-leg="0" data-at="1766.5,450.0">
+<g transform="matrix(-1,0,-0,1,1790.55,418.00)"><g transform="translate(0,0)" data-symbol="fittings/spectacle-blind"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="44" y2="32" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="33" cy="32" r="6" class="pid-bg" fill="#ffffff" />
   <circle xmlns="http://www.w3.org/2000/svg" cx="19" cy="32" r="6" fill="currentColor" stroke="none" />
 </g></g></g>
 </g>
-<g data-line="5505" data-item="2" data-kind="flow_element" data-s="1633.6" data-leg="0" data-at="1219.0,742.7" data-tag="FE-566">
-<g transform="matrix(0,1,1,0,1187.03,718.67)"><g transform="translate(0,0)" data-symbol="instruments/flowmeter-magnetic"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="12" y2="32" />
+<g data-line="5505" data-item="2" data-kind="flow_element" data-s="1600.0" data-leg="0" data-at="1219.0,709.0" data-tag="FE-566">
+<g transform="matrix(0,1,1,0,1187.03,685.03)"><g transform="translate(0,0)" data-symbol="instruments/flowmeter-magnetic"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="12" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="36" y1="32" x2="44" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="24" y1="22" x2="24" y2="6" stroke-width="1.2" />
   <rect xmlns="http://www.w3.org/2000/svg" x="12" y="22" width="24" height="20" class="pid-bg" fill="#ffffff" />
   <text xmlns="http://www.w3.org/2000/svg" x="24" y="36" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="middle" fill="currentColor" stroke="none">M</text>
 </g></g></g>
-<text x="1249.0" y="747.2" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">FE-566</text>
+<text x="1249.0" y="713.6" font-size="13" font-weight="bold" fill="#000000" text-anchor="start">FE-566</text>
 </g>
-<g data-line="5505" data-item="3" data-kind="tap" data-s="1959.8" data-leg="0" data-at="1219.0,1068.8" data-tag="FT-566">
-<line x1="1219.0" y1="1068.8" x2="1197.0" y2="1068.8" stroke="#000000" stroke-width="1.6"/>
-<line x1="1197.0" y1="1068.8" x2="1167.0" y2="1068.8" stroke="#000000" stroke-width="1.2"/>
-<g data-instrument="FT-566" data-at="1141.0,1068.8" data-tap="line 5505">
-<g transform="translate(1113.18,1040.94) scale(1.85714)" data-symbol="instruments/bubble-field"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
+<g data-line="5505" data-item="3" data-kind="tap" data-s="1670.0" data-leg="0" data-at="1219.0,779.0" data-tag="FT-566">
+<line x1="1219.0" y1="779.0" x2="1197.0" y2="779.0" stroke="#000000" stroke-width="1.6"/>
+<line x1="1197.0" y1="779.0" x2="1167.0" y2="779.0" stroke="#000000" stroke-width="1.2"/>
+<g data-instrument="FT-566" data-at="1141.0,779.0" data-tap="line 5505">
+<g transform="translate(1113.18,751.175) scale(1.85714)" data-symbol="instruments/bubble-field"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.5"><circle xmlns="http://www.w3.org/2000/svg" cx="15" cy="15" r="14" class="pid-bg" fill="#ffffff" />
 </g></g>
-<text x="1141.0" y="1065.8" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FT</text>
-<text x="1141.0" y="1083.8" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">566</text>
+<text x="1141.0" y="776.0" font-size="14.0" font-weight="bold" fill="#000000" text-anchor="middle" data-inside="1">FT</text>
+<text x="1141.0" y="794.0" font-size="12.5" fill="#000000" text-anchor="middle" data-inside="1">566</text>
 </g>
 </g>
 <g data-line="5506" data-item="0" data-kind="tee" data-s="1875.0" data-leg="0" data-at="2150.5,760.0">
@@ -547,13 +547,13 @@
   <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="22" x2="22" y2="42" stroke-width="3" />
 </g></g></g>
 </g>
-<g data-equipment-item="TK-505:N5" data-item="0" data-kind="valve" data-at="1753.3,1608.4">
-<line x1="1753.3" y1="1608.4" x2="1753.3" y2="1630.4" stroke="#000000" stroke-width="1.6"/>
-<g transform="matrix(0,0.8,0.8,0,1727.72,1627.19)" data-symbol-role="side-valve"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
+<g data-equipment-item="TK-505:N5" data-item="0" data-kind="valve" data-at="1735.0,1608.4">
+<line x1="1735.0" y1="1608.4" x2="1735.0" y2="1630.4" stroke="#000000" stroke-width="1.6"/>
+<g transform="matrix(0,0.8,0.8,0,1709.37,1627.19)" data-symbol-role="side-valve"><g transform="translate(0,0)" data-symbol="valves/bodies/gate"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><path xmlns="http://www.w3.org/2000/svg" d="M4,21 L4,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
   <path xmlns="http://www.w3.org/2000/svg" d="M44,21 L44,43 L24,32 Z" class="pid-bg" fill="#ffffff" />
 </g></g></g>
-<line x1="1753.3" y1="1662.4" x2="1753.3" y2="1668.8" stroke="#000000" stroke-width="1.6"/>
-<g transform="matrix(0,0.8,0.8,0,1727.72,1665.59)" data-closure="blind"><g transform="translate(0,0)" data-symbol="fittings/blind-flange"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="18" y2="32" />
+<line x1="1735.0" y1="1662.4" x2="1735.0" y2="1668.8" stroke="#000000" stroke-width="1.6"/>
+<g transform="matrix(0,0.8,0.8,0,1709.37,1665.59)" data-closure="blind"><g transform="translate(0,0)" data-symbol="fittings/blind-flange"><g color="#000000" fill="none" stroke="currentColor" stroke-width="1.6"><line xmlns="http://www.w3.org/2000/svg" x1="4" y1="32" x2="18" y2="32" />
   <line xmlns="http://www.w3.org/2000/svg" x1="18" y1="22" x2="18" y2="42" />
   <line xmlns="http://www.w3.org/2000/svg" x1="22" y1="22" x2="22" y2="42" stroke-width="3" />
 </g></g></g>

@@ -4,7 +4,7 @@ D-502,Deaerator,vessel,"Tray type, 50 t/h; storage 35 m3 (15 min at MCR); 0.35 b
 B-503,Package boiler,boiler,"D-type water tube, 45 t/h MCR, 17 barg saturated, natural gas, 31 MW fired",20.7,220,CS,,Boiler water,P&ID-503
 E-503,Economizer,exchanger,"2.1 MW, feedwater 105 to 150 C, flue gas 300 to 150 C",30,200,"CS, finned tubes",,"Boiler feedwater, deaerated",P&ID-503
 V-503,Water column,other,100 mm dia,20.7,220,CS,,Boiler water,P&ID-503
-K-504,Forced draft fan,blower,13 Nm3/s @ 6 kPa,,,,"motor 110 kW, variable speed",Combustion air,P&ID-504
+K-504,Forced draft fan,blower,13 Nm3/s @ 6 kPa,,,,"motor 110 kW, constant speed",Combustion air,P&ID-504
 ST-504,Stack,stack,1.4 m dia x 25 m,,,,,Flue gas,P&ID-504
 V-505,Continuous blowdown flash tank,vessel,0.6 m dia x 1.8 m,3.5,150,CS,,Boiler blowdown,P&ID-505
 E-505,Blowdown heat exchanger,exchanger,"150 kW, blowdown 108 to 35 C",10,150,SS316 tubes,,Boiler blowdown,P&ID-505

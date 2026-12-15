@@ -251,7 +251,8 @@ equipment.append({
     "relief": "PSV-529A", "sheet": S3, "at": [1230, 1450],
     "box": [800, 680],
     "nozzles": [
-        {"id": "air-in", "size": 40}, {"id": "fuel-in", "size": 4}, {"id": "pilot-in", "size": 1},
+        {"id": "air-in", "size": 40, "name": "combustion air"}, {"id": "fuel-in", "size": 4, "name": "main burner gas"},
+        {"id": "pilot-in", "size": 1, "name": "pilot (igniter) gas"},
         {"id": "flue-out", "size": 48},
         {"id": "N4", "side": "up", "pos": 0.12, "service": "vent", "size": 1},
         {"id": "N2", "side": "up", "pos": 0.24, "service": "relief", "size": 4},
@@ -261,10 +262,10 @@ equipment.append({
         {"id": "N7", "side": "up", "pos": 0.88, "service": "blowdown", "size": 1},
         {"id": "N5", "side": "up", "pos": 0.99, "service": "feedwater", "size": 4},
         {"id": "N8", "side": "down", "pos": 0.82, "service": "blowdown", "size": 1.5},
-        {"id": "L1", "side": "left", "pos": 0.06, "service": "instrument", "size": 1},
-        {"id": "L2", "side": "left", "pos": 0.18, "service": "instrument", "size": 1},
+        {"id": "L1", "side": "up", "pos": 0.03, "service": "instrument", "size": 1},
+        {"id": "L2", "side": "left", "pos": 0.1736, "service": "instrument", "size": 1},
         {"id": "N13", "side": "right", "pos": 0.06, "service": "instrument", "size": 1, "items": [tap("LSLL-525")]},
-        {"id": "N11", "side": "left", "pos": 0.3, "service": "instrument", "size": 1, "items": [tap("BSL-533", root=None)]},
+        {"id": "N11", "side": "left", "pos": 0.38, "service": "instrument", "size": 1, "items": [tap("BSL-533", root=None)]},
     ],
     "basis": [{"rule": "TR-01", "reason": "Gauge glass LG-523 is on the water column V-503"},
               {"rule": "SYS-01", "reason": "Steam drum pressure is the steam header pressure, held by the firing rate master PIC-532"}],
@@ -291,9 +292,9 @@ def water_column(tag, x, side, taps, seqs, lo, hi, extra=()):
     equipment.append({
         "tag": tag, "kind": "other", "symbol": "equipment/vessel-vertical", "name": "Water column",
         "contents": "BW", "design_p_barg": 20.7, "design_t_c": 220, "material": "CS", "size": "100 mm dia",
-        "relief": "via B-503", "sheet": S3, "at": [x, 1235], "box": [170, 330],
-        "nozzles": [{"id": "N1", "side": face, "pos": 0.31, "service": "inlet", "size": 1},
-                    {"id": "N2", "side": face, "pos": 0.69, "service": "inlet", "size": 1}]
+        "relief": "via B-503", "sheet": S3, "at": [x, 1195], "box": [215, 370],
+        "nozzles": [{"id": "N1", "side": face, "pos": 0.0, "service": "inlet", "size": 1},
+                    {"id": "N2", "side": face, "pos": 1.0, "service": "inlet", "size": 1}]
                    + [{"id": f"N{3 + k}", "side": sd, "pos": p, "service": "instrument", "size": 1,
                        "items": [tap(t)]} for k, (t, sd, p) in enumerate(taps)]
                    + [{"id": "top", "service": "vent", "size": 0.75,
@@ -302,15 +303,24 @@ def water_column(tag, x, side, taps, seqs, lo, hi, extra=()):
                        "items": [gate(type="globe", role="drain", end="open", note="Column blowdown to the drain hub")]}],
         "basis": [{"rule": "SYS-07", "reason": "Water column: an instrument standpipe on the steam drum, part of the drum system"}],
     })
-    lines.append({"seq": seqs[0], "size": 1, "service": "BFW", "spec": "A3A", "insulation": "IP", "fluid": "BW",
-                  "from": f"B-503:{hi}", "to": f"{tag}:N1", "items": [gate(id=f"{tag}-V1"), *extra],
-                  "layout": {"pin": {"label": 120, f"{tag}-V1": 250}}})
+    # The two connections only equalise the column with the drum: no flow arrows. The upper one is from
+    # the drum steam space, the lower one from the water space. ASME I: valves on water column
+    # connections are locked open.
+    lock = {"position": "LO", "basis": [{"reason": "ASME I: water column isolation valves are locked open"}]}
+    lines.append({"seq": seqs[0], "size": 1, "service": "MS", "spec": "A3A", "insulation": "IP", "fluid": "MPS",
+                  "from": f"B-503:{hi}", "to": f"{tag}:N1", "items": [gate(id=f"{tag}-V1", **lock), *extra[:1]],
+                  "flow_arrow": False, "notes": ["Water column steam-side connection"],
+                  "layout": {"pin": {f"{tag}-V1": 413.2, "LT-520": 468.2, "label": 243.2},
+                             "branch": {"LT-520": "down"}}})
     lines.append({"seq": seqs[1], "size": 1, "service": "BFW", "spec": "A3A", "insulation": "IP", "fluid": "BW",
-                  "from": f"B-503:{lo}", "to": f"{tag}:N2", "items": [gate()],
-                  "layout": {"pin": {"label": 60}}})
+                  "from": f"B-503:{lo}", "to": f"{tag}:N2", "items": [gate(id=f"{tag}-V2", **lock), *extra[1:]],
+                  "flow_arrow": False, "notes": ["Water column water-side connection"],
+                  "layout": {"pin": {f"{tag}-V2": 242.36, "LT-520": 297.36, "label": 132.36},
+                             "branch": {"LT-520": "up"}}})
 
 
-water_column("V-503", 380, "left", [("LG-523", "left", 0.1), ("LSLL-526", "left", 0.9)], ("5308", "5311"), "L2", "L1", [tap("LT-520")])
+water_column("V-503", 380, "left", [("LG-523", "left", 0.1), ("LSLL-526", "left", 0.9)], ("5308", "5311"), "L2", "L1",
+             [tap("LT-520"), {**tap("LT-520"), "second_tap": True}])
 lines += [
     {"seq": "5301", "size": 10, "service": "MS", "spec": "S3A", "insulation": "IH", "fluid": "MPS",
      "from": "B-503:N1", "to": "bl:MP steam header",
@@ -364,7 +374,7 @@ lines += [
      "notes": ["Intermittent bottom blowdown: two valves in series per ASME I"]},
 ]
 instruments += [
-    inst("LT-520"), inst("LIC-520", "dcs", alarms=["H", "L"], at=[536, 960]),
+    inst("LT-520", note="Drum level, differential pressure: steam leg on line 5308, water leg on line 5311"), inst("LIC-520", "dcs", alarms=["H", "L"], at=[640, 975]),
     inst("FT-521"), inst("FIC-521", "dcs", at=[2250, 1700]), inst("FT-522"), inst("FY-522", "dcs", note="Steam flow feedforward", at=[1760, 400]),
     inst("LG-523"), inst("LSLL-525", "sis", sis=True, note="Auxiliary low-water cutoff, probe type"), inst("LSLL-526", "sis", sis=True),
     inst("PSHH-528", "sis", sis=True, note="High steam pressure limit"), inst("AIT-531", note="Boiler water conductivity"),
@@ -379,13 +389,17 @@ loops += [
     {"id": "F-522", "kind": "feedforward", "measurement": "FT-522", "controller": "FY-522", "final": ["FIC-521"]},
     {"id": "A-531", "measurement": "AIT-531", "controller": "AIC-531", "final": ["AV-531"]},
     {"id": "P-532", "kind": "cascade", "measurement": "PT-532", "controller": "PIC-532",
-     "final": ["FIC-542"], "offpage": {"PIC-532": [2130, 400], "FIC-542": [2200, 870]}, "note": "Firing rate master: steam pressure sets fuel and air, cross-limited"},
+     "final": ["PY-532"], "offpage": {"PIC-532": [2130, 400], "PY-532": [1580, 900]},
+     "note": "Steam pressure master: its output goes to the boiler master PY-532 (loop Y-532)"},
 ]
 
 # ============================================================== P&ID-504 combustion
 equipment += [
     {"tag": "K-504", "kind": "blower", "name": "Forced draft fan", "contents": "AIR",
-     "driver": "motor 110 kW, variable speed", "size": "13 Nm3/s @ 6 kPa", "relief": "none: fan cannot exceed the duct design pressure",
+     "driver": "motor 110 kW, constant speed",
+     "basis": [{"reason": "Air flow is trimmed by the discharge damper FV-540, the usual arrangement on a package "
+                          "boiler; a variable speed drive saves fan power and can replace the damper as the final "
+                          "element if the vendor offers it"}], "size": "13 Nm3/s @ 6 kPa", "relief": "none: fan cannot exceed the duct design pressure",
      "sheet": S4, "at": [700, 1600], "box": [260, 280], "nozzles": [{"id": "inlet", "size": 40}, {"id": "discharge", "size": 40}]},
     {"tag": "ST-504", "kind": "stack", "name": "Stack", "contents": "FLUE",
      "size": "1.4 m dia x 25 m", "relief": "none: open to atmosphere", "sheet": S4, "at": [2300, 1700],
@@ -405,17 +419,20 @@ lines += [
     {"seq": "5402", "size": 40, "service": "CA", "spec": "D1A", "fluid": "AIR",
      "from": "K-504:discharge", "to": "B-503:air-in",
      "layout": {"via": [[None, 1300]], "end": [2560, 1300], "end_dir": "right",
-                "pin": {"FE-540": 410, "FSLL-550": 940, "FT-540": 1460, "FV-540": 1760}},
+                "pin": {"FE-540": 410, "FSLL-550": 940, "FT-540": 1460, "FV-540": 1820}},
      "continued": {"start": [200, None], "start_dir": "right"},
      "items": [{"kind": "flow_element", "tag": "FE-540", "type": "venturi"}, tap("FSLL-550", root=None),
                tap("FT-540", root=None),
                {"kind": "control_valve", "tag": "FV-540", "type": "butterfly", "fail": "FO",
-                "note": "Inlet louvre damper", "basis": [
+                "note": "Discharge damper, the air flow final element", "basis": [
                     {"rule": "CV-02", "reason": "Combustion air damper; no isolation on an air duct"},
                     {"reason": "Fail open: on air failure the burner never goes fuel-rich"}]}],
      "sheet_break": "FV-540"},
     {"seq": "5403", "size": 4, "service": "FG", "spec": "A1A", "fluid": "NG",
      "from": "bl:Natural gas supply", "to": "B-503:fuel-in", "sheet": S4,
+     "notes": ["Main gas train per NFPA 85: safety shutoff valves XV-547A/B, each with a proof-of-closure switch, "
+               "and the automatic vent valve XV-547C between them (double block and vent). FV-542 is the only "
+               "control valve"],
      "layout": {"start": [200, 700], "start_dir": "right", "end": [2560, 700], "end_dir": "right",
                 "flip": "horizontal",
                 "pin": {"PCV-543": 600, "T-PSV": 720, "T-PIL": 840, "PSLL-545": 1000, "PSHH-546": 1120, "XV-547A": 1380,
@@ -448,9 +465,11 @@ lines += [
                 "basis": [{"rule": "CV-02", "reason": "Vent valve of the double block and vent (NFPA 85)"}]}]},
     {"seq": "5406", "size": 1, "service": "FG", "spec": "A1A", "fluid": "NG",
      "from": "tee:T-PIL", "to": "B-503:pilot-in",
+     "notes": ["Pilot (igniter) gas train per NFPA 85: regulator PCV-548, safety shutoff valves XV-549A/B and the "
+               "automatic vent valve XV-549C between them"],
      "layout": {"start_dir": "down", "via": [[None, 1000]], "end": [2560, 1000], "end_dir": "right",
-                "pin": {"PCV-548": 370, "label": 520, "XV-549A": 940, "T-PVN": 1090, "XV-549B": 1340}},
-     "continued": {"start": [200, None], "start_dir": "right"},
+                "pin": {"PCV-548": 370, "label": 520, "XV-549A": 1000, "T-PVN": 1090, "XV-549B": 1340}},
+     "continued": {"start": [200, 1720], "start_dir": "right", "via": [[760, None]]},
      "sheet_break": "XV-549B",
      "items": [{"kind": "valve", "type": "regulator", "tag": "PCV-548"},
                {"kind": "control_valve", "tag": "XV-549A", "type": "ball", "fail": "FC", "sis": True,
@@ -474,27 +493,50 @@ lines += [
      "items": [tw("TI-535")]},
 ]
 instruments += [
-    inst("FT-540"), inst("FIC-540", "dcs", alarms=["L"], at=[2200, 1150]), inst("AIT-541", alarms=["L", "H"], note="Flue gas oxygen"),
-    inst("AIC-541", "dcs", at=[2478, 1597]), inst("FT-542"), inst("FIC-542", "dcs", at=[2450, 870]),
+    inst("FT-540"), inst("FIC-540", "dcs", alarms=["L"], at=[2273, 1222]), inst("AIT-541", alarms=["L", "H"], note="Flue gas oxygen"),
+    inst("AIC-541", "dcs", at=[2478, 1597]), inst("FT-542"), inst("FIC-542", "dcs", at=[2480, 900]),
+    inst("PY-532", "dcs", at=[1700, 900], sheet=S4, note="Boiler master: firing rate demand with auto/manual station"),
+    inst("FY-542", "dcs", function="<", at=[2000, 900],
+         note="Fuel low select: the lower of the firing demand and the measured air flow divided by the air/fuel ratio"),
+    inst("FY-540", "dcs", function=">", at=[2273, 1110],
+         note="Air high select: the higher of the firing demand and the measured fuel flow, times the air/fuel ratio "
+              "trimmed by AIC-541"),
+    inst("ZSC-547A", "sis", sis=True, at=[1580, 610], sheet=S4, mounted_on="XV-547A",
+         note="Proof of closure: XV-547A proven closed is a light-off permissive"),
+    inst("ZSC-547B", "sis", sis=True, at=[1980, 610], sheet=S4, mounted_on="XV-547B",
+         note="Proof of closure: XV-547B proven closed is a light-off permissive"),
     inst("PSLL-545", "sis", sis=True), inst("PSHH-546", "sis", sis=True), inst("FSLL-550", "sis", sis=True),
     inst("TI-551", alarms=["H"]), inst("TI-535"),
 ]
 loops += [
+    # Fully metered, cross-limited combustion control (NFPA 85 Annex; lead-lag): air leads fuel on a rise and
+    # fuel leads air on a fall, so the burner never runs fuel-rich, even while the loops move. The order sets
+    # which side of each controller a signal takes: every input arrives on its own side.
     {"id": "F-540", "kind": "cascade", "measurement": "FT-540", "controller": "FIC-540", "final": ["FV-540"],
-     "master": "P-532", "note": "Air leads fuel on a rise, lags it on a fall (cross-limiting)"},
+     "master": "Y-540"},
+    {"id": "Y-540", "kind": "selector", "measurement": "FT-542", "controller": "FY-540", "final": ["FIC-540"], "master": "Y-532",
+     "note": "Air cross-limit: air flow setpoint = max(firing demand, fuel flow) x ratio"},
+    {"id": "Y-542", "kind": "selector", "measurement": "FT-540", "controller": "FY-542", "final": ["FIC-542"], "master": "Y-532",
+     "note": "Fuel cross-limit: fuel flow setpoint = min(firing demand, air flow / ratio)"},
+    {"id": "Y-532", "kind": "cascade", "measurement": "PIC-532", "controller": "PY-532",
+     "final": ["FY-542", "FY-540"], "master": "P-532",
+     "note": "Boiler master: the firing rate demand, with its auto/manual station, sent in parallel to the fuel "
+             "and the air loops through the cross-limiting selectors FY-542 and FY-540"},
     {"id": "F-542", "kind": "cascade", "measurement": "FT-542", "controller": "FIC-542", "final": ["FV-542"],
-     "master": "P-532"},
-    {"id": "A-541", "kind": "feedforward", "measurement": "AIT-541", "controller": "AIC-541", "final": ["FIC-540"],
-     "note": "Oxygen trim biases the air flow setpoint"},
+     "master": "Y-542"},
+    {"id": "A-541", "kind": "ratio", "measurement": "AIT-541", "controller": "AIC-541", "final": ["FY-540"],
+     "note": "Oxygen trim adjusts the air/fuel ratio in FY-540 within a clamped band (typically +/-10 to 15%); "
+             "its setpoint follows load. It never sets the air flow on its own"},
 ]
 interlocks.append({
     "id": "I-504", "sheet": S4, "sis": True, "at": [1480, 850],
-    "offpage": {"BSL-533": [640, 1440], "LSLL-526": [300, 1410], "LSLL-525": [1950, 1238], "PSHH-528": [1632, 476],
+    "offpage": {"BSL-533": [640, 1440], "LSLL-526": [240, 1410], "LSLL-525": [1950, 1238], "PSHH-528": [1632, 476],
                 "LSLL-526>I-504:from": [1300, 420], "LSLL-525>I-504:from": [1300, 500],
                 "PSHH-528>I-504:from": [1560, 420], "BSL-533>I-504:from": [1560, 500]},
-    "causes": ["LSLL-525", "LSLL-526", "PSHH-528", "BSL-533", "PSLL-545", "PSHH-546", "FSLL-550"],
+    "causes": ["LSLL-525", "LSLL-526", "PSHH-528", "BSL-533", "PSLL-545", "PSHH-546", "FSLL-550", "ZSC-547A", "ZSC-547B"],
     "effects": ["XV-547A", "XV-547B", "XV-547C", "XV-549A", "XV-549B", "XV-549C"],
-    "note": "Burner management master fuel trip: close the safety shutoff valves and open the vents"})
+    "note": "Burner management system: the master fuel trip closes the safety shutoff valves and opens the vents; "
+            "XV-547A/B proven closed (ZSC-547A/B) is a permissive for purge and light-off"})
 
 # ============================================================== P&ID-505 blowdown
 equipment += [
@@ -527,7 +569,7 @@ equipment += [
 assemblies += [
     {"use": "vessel_basics", "equipment": "V-505", "vent": {"pos": 0.0}, "drain": {"pos": 0.1}},
     {"use": "vessel_basics", "equipment": "E-505", "drain": {"pos": 0.35}},
-    {"use": "vessel_basics", "equipment": "TK-505", "vent": False, "drain": {"pos": 0.25}},
+    {"use": "vessel_basics", "equipment": "TK-505", "vent": False, "drain": {"pos": 0.1}},
     {"use": "level_bridle", "equipment": "V-505", "side": "right", "top": "L1", "bottom": "L2",
      "top_pos": 0.08, "bottom_pos": 0.95, "lt": "LT-560", "lg": "LG-561", "spec": "A1A", "service": "BD",
      "seq": "5508", "layout": {"start_dir": "right", "end_dir": "left", "via": [[940, None]],
@@ -557,7 +599,8 @@ lines += [
      "items": [{"use": "psv_station", "tag": "PSV-562", "set_pressure_barg": 3.5, "outlet_size": 2}]},
     {"seq": "5505", "size": 3, "service": "DW", "spec": "W1A", "fluid": "DMW",
      "from": "bl:Softened makeup water", "to": "E-505:shell-in",
-     "layout": {"start": [2560, 450], "start_dir": "left", "end_dir": "down"},
+     # the magnetic meter is its transmitter's primary element: FT-566 sits right beside FE-566
+     "layout": {"start": [2560, 450], "start_dir": "left", "end_dir": "down", "pin": {"FE-566": 1600, "FT-566": 1670}},
      "items": [{"use": "battery_limit"}, {"use": "orifice_run", "fe": "FE-566", "type": "magnetic"}]},
     {"seq": "5506", "size": 3, "service": "DW", "spec": "W1A", "insulation": "IP", "fluid": "DMW",
      "from": "E-505:shell-out", "to": "D-502:N1",
@@ -626,7 +669,7 @@ for sh, tk, p, name, fl, lt, lg, psv, dest, seq, cx in CHEM:
         "basis": [{"rule": "VD-01", "reason": "Atmospheric tank with an open vent; no valve may block it"}, {"rule": "SYS-01", "reason": "Day tank filled by the operator from totes; level is watched, not controlled"},
                   {"rule": "TR-02", "reason": "Diaphragm metering pumps run dry without damage; the low level alarm warns the operator to refill"}],
     })
-    assemblies.append({"use": "vessel_basics", "equipment": tk, "vent": False, "drain": {"pos": 0.25}})
+    assemblies.append({"use": "vessel_basics", "equipment": tk, "vent": False, "drain": {"pos": 0.1}})
     lines.append({"seq": f"{seq[:2]}{n + 10}", "size": 2, "service": "VT", "spec": "B1A", "fluid": fl,
                   "from": f"{tk}:N1", "to": "open:Atmosphere", "layout": {"end": [None, 700], "end_dir": "up"}})
     lines.append({"seq": f"{seq[:2]}{n + 20}", "size": 2, "service": "CH", "spec": "B1A", "fluid": fl,
