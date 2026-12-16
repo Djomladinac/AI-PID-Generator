@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import Callable, Iterable, Optional
 
 from ..model import SIDE_KINDS, Equipment, Item, Line, PidModel
-from ..profile import Profile, format_size
+from ..profile import Profile
 
 
 @dataclass(frozen=True)
@@ -201,9 +201,8 @@ class Context:
         w = self.line_label(line)
         return f"{w}, {self.item_label(item, idx)}" if item is not None else w
 
-    @staticmethod
-    def size_text(s: Optional[float]) -> str:
-        return f'{format_size(s)}"' if s else "?"
+    def size_text(self, s: Optional[float]) -> str:
+        return self.p.size_text(s)
 
 
 def _suppressed(rule_id: str, subjects) -> bool:

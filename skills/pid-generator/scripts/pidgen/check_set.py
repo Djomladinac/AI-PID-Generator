@@ -28,7 +28,6 @@ import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from .furniture import Geometry
 from .model import PidModel, load
 from .rules import Finding
 
@@ -58,9 +57,11 @@ def _sheet_facts(svg_path):
     return facts
 
 
-def check(model: PidModel, sheets: dict[str, Path], legend: str | None = None) -> list[Finding]:
+def check(model: PidModel, sheets: dict[str, Path], legend: str | None = None, profile=None) -> list[Finding]:
     """``sheets`` maps drawing number -> SVG path for every process sheet of the set."""
-    g = Geometry()
+    from .profile import Profile
+
+    g = (profile or Profile.load(model.profile)).geometry()
     out: list[Finding] = []
 
     def f(code, where, msg):

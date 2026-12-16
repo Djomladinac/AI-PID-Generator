@@ -27,7 +27,7 @@ from typing import Optional
 
 from .isa import ISA_FUNCTIONS, ISA_MEASURED, parse_isa_tag
 from .model import PidModel, load
-from .profile import Profile, format_size
+from .profile import Profile
 
 VALVE_KINDS = {
     "valve", "check_valve", "control_valve", "psv", "rupture_disc", "steam_trap", "strainer", "blind",
@@ -76,13 +76,13 @@ def equipment_list(model: PidModel, eq_sheet) -> Table:
 
 
 def line_list(model: PidModel, profile: Profile, line_sheets) -> Table:
-    head = ["Line number", "Sequence", "Size (in)", "Service", "Service description", "Piping class",
+    head = ["Line number", "Sequence", profile.size_heading(), "Service", "Service description", "Piping class",
             "Insulation", "Fluid", "Phase", "Hazards", "From", "To", "Sheets", "Notes"]
     fluids = {f.id: f for f in model.fluids}
     rows = []
     for ln in model.lines:
         f = fluids.get(ln.fluid)
-        rows.append([profile.line_number(ln), ln.seq, format_size(ln.size), ln.service,
+        rows.append([profile.line_number(ln), ln.seq, profile.size_token(ln.size), ln.service,
                      profile.services.get(ln.service, ""), ln.spec, ln.insulation or "",
                      f.name if f else ln.fluid, f.phase if f else "", ", ".join(f.hazards) if f else "",
                      _end_text(ln.from_), _end_text(ln.to), ", ".join(line_sheets.get(ln.seq, [])),
@@ -130,8 +130,8 @@ def instrument_index(model: PidModel, inst_sheet) -> Table:
     return head, rows
 
 
-def valve_list(model: PidModel, line_sheets) -> Table:
-    head = ["Tag or id", "Kind", "Body / type", "Size (in)", "Role", "Normal position", "Fail position", "SIS",
+def valve_list(model: PidModel, line_sheets, profile: Profile) -> Table:
+    head = ["Tag or id", "Kind", "Body / type", profile.size_heading(), "Role", "Normal position", "Fail position", "SIS",
             "On", "Origin", "Sheet"]
     rows = []
 
@@ -139,7 +139,7 @@ def valve_list(model: PidModel, line_sheets) -> Table:
         ident = it.tag or it.id or f"{where}/{k}"
         sz = it.size if it.size else (size if it.in_path else None)
         if it.kind != "tap":
-            rows.append([ident, it.kind.replace("_", " "), it.type or "", format_size(sz) if sz else "",
+            rows.append([ident, it.kind.replace("_", " "), it.type or "", profile.size_token(sz) if sz else "",
                          it.role or "", it.position or "", it.fail or "", "yes" if it.sis else "", where,
                          it.origin or "", sheet])
         elif it.root:
@@ -184,7 +184,7 @@ def build_lists(model: PidModel, profile: Profile, views=None) -> dict[str, Tabl
         "equipment-list": equipment_list(model, eq_sheet),
         "line-list": line_list(model, profile, line_sheets),
         "instrument-index": instrument_index(model, inst_sheet),
-        "valve-list": valve_list(model, line_sheets),
+        "valve-list": valve_list(model, line_sheets, profile),
         "connector-list": connector_list(views),
     }
 

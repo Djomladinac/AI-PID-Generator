@@ -1,12 +1,16 @@
 """Sheet furniture: border, zone grid, title block, revisions, notes and the
 equipment description strip.
 
-Sheet units: 100 to the inch. An ANSI D sheet is 3400 x 2200.
+Sheet units: 100 to the inch. An ANSI D sheet is 3400 x 2200; an A1 sheet
+(841 x 594 mm) is 3311 x 2339. The profile's ``sheet`` block sets the size and
+the zone grid.
 
-Zones follow ANSI practice. Columns are numbered from the right edge (1 at the
-right), and rows are lettered from the bottom (A at the bottom), so D8 is the
-top-left zone. Connectors and the review report give locations as zones, the
-way a reader finds things on a paper drawing.
+On ANSI D, zones follow ANSI practice. Columns are numbered from the right edge
+(1 at the right), and rows are lettered from the bottom (A at the bottom), so D8
+is the top-left zone. On A1, zones follow ISO 5457: 16 columns numbered from the
+left and 12 rows lettered from the top (A to M, without I), so A1 is the top-left
+zone. Connectors and the review report give locations as zones, the way a reader
+finds things on a paper drawing.
 """
 
 from __future__ import annotations
@@ -25,6 +29,22 @@ class Geometry:
     rows: str = "DCBA"                        # top to bottom
     right_col: float = 2700                   # notes, revisions and title block live right of this
     header_bottom: float = 340                # equipment description strip above this
+    cols_from: str = "right"                  # "right": ANSI, 1 at the right; "left": ISO 5457, 1 at the left
+
+    @classmethod
+    def from_sheet(cls, sheet: dict) -> "Geometry":
+        """From a profile's ``sheet`` block. Missing keys keep the ANSI D values."""
+        if not sheet or "width_in" not in sheet:
+            return cls()
+        w, h = round(sheet["width_in"] * 100), round(sheet["height_in"] * 100)
+        notes_w = sheet.get("notes_width", 620)
+        return cls(w=w, h=h, frame=(80, 80, w - 80, h - 80), cols=int(sheet.get("zone_cols", 8)),
+                   rows=sheet.get("zone_rows", "DCBA"), right_col=w - 80 - notes_w,
+                   header_bottom=sheet.get("header_bottom", 340), cols_from=sheet.get("zone_cols_from", "right"))
+
+    def col_label(self, ci: int) -> int:
+        """The number of the ci-th column counted from the left."""
+        return ci + 1 if self.cols_from == "left" else self.cols - ci
 
     @property
     def draw_area(self):
@@ -35,13 +55,13 @@ class Geometry:
         x0, y0, x1, y1 = self.frame
         ci = min(self.cols - 1, max(0, int((x - x0) / ((x1 - x0) / self.cols))))
         ri = min(len(self.rows) - 1, max(0, int((y - y0) / ((y1 - y0) / len(self.rows)))))
-        return f"{self.rows[ri]}{self.cols - ci}"
+        return f"{self.rows[ri]}{self.col_label(ci)}"
 
     def zone_center(self, zone: str):
         x0, y0, x1, y1 = self.frame
         row, col = zone[0].upper(), int(zone[1:])
         ri = self.rows.index(row)
-        ci = self.cols - col
+        ci = col - 1 if self.cols_from == "left" else self.cols - col
         zw, zh = (x1 - x0) / self.cols, (y1 - y0) / len(self.rows)
         return (x0 + (ci + 0.5) * zw, y0 + (ri + 0.5) * zh)
 
@@ -54,7 +74,7 @@ def frame(d, g: Geometry, header: bool = True):
     out = ['<g data-furniture="zones">']
     for i in range(g.cols):
         cx = x0 + (i + 0.5) * zw
-        n = g.cols - i
+        n = g.col_label(i)
         for ty in (66, g.h - 50):
             out.append(f'<text x="{cx:g}" y="{ty}" font-size="20" fill="{SUB}" text-anchor="middle">{n}</text>')
         if i:

@@ -26,7 +26,7 @@ from . import furniture, symbols
 from .draw import BLUE, CYAN, EQ, GREEN, INK, PID, RUST, SIG, SUB, esc, text_width
 from .isa import parse_isa_tag
 from .model import PUMP_KINDS, VESSEL_KINDS, Equipment, Item, Line, PidModel
-from .profile import Profile, format_size
+from .profile import Profile
 from .symbol_map import END_CLOSURES, SHEET, UnmappedItem, VALVE_BODIES, balloon_for, symbol_for
 
 VEC = {"left": (-1.0, 0.0), "right": (1.0, 0.0), "up": (0.0, -1.0), "down": (0.0, 1.0)}
@@ -220,7 +220,7 @@ class SheetBuilder:
         self.m, self.p = model, profile
         self.connectors = {(c.id, c.which): c for c in connectors}
         self.conn_pos: dict[tuple[str, str], tuple] = {}            # (id, which) -> where it was drawn
-        self.g = furniture.Geometry()
+        self.g = profile.geometry()
         self.sheet = next((s for s in model.sheets if s.number == sheet_number), None) if sheet_number else \
             (model.sheets[0] if model.sheets else None)
         self.number = self.sheet.number if self.sheet else (sheet_number or "P&ID-001")
@@ -990,7 +990,7 @@ class SheetBuilder:
         elif it.kind == "reducer" and it.size:
             vertical = abs(pl.f[1]) > abs(pl.f[0])
             ecc = {"eccentric": " FOT", "eccentric-fob": " FOB"}.get(it.type or "", "")
-            self._item_text(pl, f'{format_size(self._size_before(ln, pl))}"x{format_size(it.size)}"{ecc}',
+            self._item_text(pl, f'{self.p.size_text(self._size_before(ln, pl))}x{self.p.size_text(it.size)}{ecc}',
                             38 if vertical else 32, below=not vertical, small=True)
         elif it.kind == "spec_break" and it.spec:
             prev = self._spec_before(ln, pl)
