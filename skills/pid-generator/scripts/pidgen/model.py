@@ -41,7 +41,7 @@ A few fields say *where* things go on the sheet, never *what* they are:
 - ``Line.layout``
 - ``Instrument.at``
 
-They are in sheet units: an ANSI D sheet is 3400 x 2200, 100 units to the inch.
+They are in sheet units, 100 to the inch: an ANSI D sheet is 3400 x 2200, an A1 sheet 3311 x 2339.
 Claude places the equipment and pins what matters; the sheet builder places
 everything else. Layout hints never change the engineering checks.
 

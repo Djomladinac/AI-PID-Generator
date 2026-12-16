@@ -940,16 +940,17 @@ def find(svg_path, border=20.0):
     #     it and the notes and title column right of it. A balloon cut by that rule reads
     #     as belonging to neither.
     has_strip = False
-    if abs(sheet[2] - 3400) < 1 and abs(sheet[3] - 2200) < 1:
-        try:
-            from .furniture import Geometry
-        except ImportError:
-            from furniture import Geometry  # noqa: E402
-        ax0, ay0, ax1, ay1 = Geometry().draw_area
+    try:
+        from .profile import geometry_for_size
+    except ImportError:
+        from profile import geometry_for_size  # noqa: E402
+    geom = geometry_for_size(sheet[2], sheet[3])
+    if geom is not None:
+        ax0, ay0, ax1, ay1 = geom.draw_area
         with open(svg_path, encoding="utf-8") as fh:
             # only a drawing sheet has the strip; the legend sheet uses the whole frame
             has_strip = f'y1="{ay0:g}" x2="{ax1:g}" y2="{ay0:g}"' in fh.read()
-    if abs(sheet[2] - 3400) < 1 and abs(sheet[3] - 2200) < 1 and has_strip:
+    if has_strip:
         boxes = [(f"{p['id'].rsplit('/', 1)[-1]}", p["body"]) for p in placed if p.get("owner")]
         boxes += [(repr(t["s"]), t["box"]) for t in texts if t["s"]]
         for pipe in pipes:

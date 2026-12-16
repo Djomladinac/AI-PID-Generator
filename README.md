@@ -106,7 +106,7 @@ model.json             the plant model everything above is drawn from
 
 - **SVG** is an open drawing format. The sheets open in a web browser and can be edited in Inkscape or Illustrator, and every tag is real text you can search.
 - **DEXPI** is the open exchange standard for P&ID data. The file carries the topology and data, not the graphics. Its report lists what DEXPI 2.0.1 has no place for here, such as valve positions, set pressures and insulation codes, so nothing is lost silently.
-- The drawing standard is ISA-5.1 on ANSI D sheets, with line numbers like `3"-PL-2030-A3A`. The line-number format, service codes, piping classes and station policies are settings in one profile file.
+- The drawing standard is ISA-5.1 on ANSI D sheets, with line numbers like `3"-PL-2030-A3A`. A second profile, `isa-a1-metric`, draws ISA-5.1 on ISO A1 sheets with an ISO 5457 zone grid and DN sizes (`DN80-PL-2030-A3A`); set `"profile": "isa-a1-metric"` in the model or pass `--profile isa-a1-metric`. The sheet, line-number format, service codes, piping classes and station policies are settings in one profile file.
 
 See the worked examples in [`example outputs`](example%20outputs/): [`tk101`](example%20outputs/tk101/out/) (one sheet), [`c201`](example%20outputs/c201/out/) (a column on three sheets), [`b503`](example%20outputs/b503/out/) (a boiler on eight sheets) and [`ct601`](example%20outputs/ct601/out/) (a cooling water system on three sheets).
 
@@ -135,7 +135,7 @@ Both examples also build with no findings from the model checks, the drawing che
 - **The rulebook is general practice, not your company's standard.** The defaults are common refinery and chemical plant practice. Thresholds such as when double block and bleed is required are settings, and should be set to your own standards before the drawings are relied on.
 - **Layout is good, not drafting-room perfect.** Crowded sheets can take several review rounds, and Claude sometimes has to give placement hints. Expect to move the odd label by hand.
 - **Reading a PFD works only for PFDs from the PFD generator.** It reads that tool's SVG files. A scanned or CAD PFD has to be described in words instead.
-- **One drawing standard so far.** ISA-5.1 on ANSI D sheets. ISO 10628 symbols and A1 sheets would need a second profile.
+- **ISA-5.1 symbols only.** Two sheet standards: ANSI D with inch sizes, and A1 with DN sizes. ISO 10628 symbols and IEC 62424 instrument designations are not drawn.
 - **The round-trip test above was not blind.** A reading by a session that has never seen the model is the stronger test and has not been done yet.
 
 ## Disclaimer
@@ -153,7 +153,7 @@ skills/pid-generator/
   references/practices/       the design rulebook: 101 rules with their reasons
   references/                 content checklist, templates, review checklist, symbol index, DEXPI 2.0.1 model files
   assets/symbols/             131 symbols, each an SVG file with named connection points
-  assets/profiles/            drawing standard settings: ISA-5.1, ANSI D
+  assets/profiles/            drawing standard settings: ISA-5.1 on ANSI D, ISA-5.1 on A1 (DN)
   scripts/pidgen/             model, rule checks, templates, sheet builder, checks, lists, PDF, DEXPI, PFD reader
   examples/                   the same examples as example outputs/, so they go with the skill when it is copied
 docs/                         README diagram, the script that draws it, and the design plan

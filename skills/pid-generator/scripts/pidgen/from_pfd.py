@@ -46,6 +46,7 @@ from . import check_layout
 from .draw import PFD_BLUE as BLUE, PFD_CYAN as CYAN, PFD_GREEN as GREEN, PFD_RUST as RUST
 from .isa import parse_isa_tag
 from .model import PidModel
+from .profile import Profile
 
 TAG = re.compile(r"\b([A-Z]{1,4}-\d{2,5}[A-Z]?)\b")
 FAIL = re.compile(r"\((FO|FC|FL|FI)\)")
@@ -55,7 +56,13 @@ EQUIPMENT_KIND = [
     ("vessel", "vessel"), ("reactor", "reactor"), ("compressor", "compressor"), ("blower", "blower"),
     ("filter", "filter"), ("fired-heater", "heater"),
 ]
-SHEET_AREA = (120.0, 380.0, 2600.0, 2060.0)   # where PFD content is scaled to on the P&ID sheet
+SHEET_AREA = (120.0, 380.0, 2600.0, 2060.0)   # where PFD content is scaled to on an ANSI D P&ID sheet
+
+
+def content_area(profile_name: str = "isa-ansi-d") -> tuple:
+    """Where PFD content is scaled to on the profile's sheet: the drawing area less a margin."""
+    x0, y0, x1, y1 = Profile.load(profile_name).geometry().draw_area
+    return (x0 + 40.0, y0 + 40.0, x1 - 100.0, y1 - 60.0)
 NEAR = 10.0
 
 
@@ -168,7 +175,8 @@ class Reader:
 
     # ---------------------------------------------------------------- read
 
-    def read(self, sheet: str, title: Optional[str]) -> dict:
+    def read(self, sheet: str, title: Optional[str], profile: str = "isa-ansi-d") -> dict:
+        self.profile = profile
         used = set()
         eq = []
         for k, p in enumerate(self.equipment, 1):
@@ -397,7 +405,7 @@ class Reader:
     # --------------------------------------------------------------- model
 
     def _model(self, sheet, title, eq, lines, fluids, instruments, loops) -> dict:
-        x0, y0, x1, y1 = SHEET_AREA
+        x0, y0, x1, y1 = content_area(getattr(self, "profile", "isa-ansi-d"))
         kx, ky = (x1 - x0) / self.w, (y1 - y0) / self.h
         k = min(kx, ky)
 
@@ -433,7 +441,7 @@ class Reader:
             "schema_version": "0.1",
             "project": "From PFD",
             "title": title or "P&ID from PFD",
-            "profile": "isa-ansi-d",
+            "profile": getattr(self, "profile", "isa-ansi-d"),
             "fluids": [{"id": f[0], "name": f[1], "phase": f[2], "utility": not f[0].startswith("PROC")} for f in fluids.values()],
             "equipment": equipment,
             "lines": out_lines,
@@ -449,9 +457,9 @@ class Reader:
         }
 
 
-def read_pfd(svg_path, sheet="P&ID-101", title=None) -> tuple[dict, list[str]]:
+def read_pfd(svg_path, sheet="P&ID-101", title=None, profile="isa-ansi-d") -> tuple[dict, list[str]]:
     r = Reader(svg_path)
-    model = r.read(sheet, title)
+    model = r.read(sheet, title, profile)
     return model, r.issues
 
 
@@ -461,8 +469,9 @@ def main(argv=None) -> int:
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--sheet", default="P&ID-101")
     ap.add_argument("--title")
+    ap.add_argument("--profile", default="isa-ansi-d", help="drawing standard profile, e.g. isa-a1-metric")
     a = ap.parse_args(argv)
-    model, issues = read_pfd(a.svg, a.sheet, a.title)
+    model, issues = read_pfd(a.svg, a.sheet, a.title, a.profile)
     PidModel.model_validate(model)
     Path(a.out).write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
     print(f"{len(model['equipment'])} equipment, {len(model['lines'])} lines, {len(model['instruments'])} instruments, "

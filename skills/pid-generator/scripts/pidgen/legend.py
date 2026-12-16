@@ -145,7 +145,7 @@ class _Col:
 def build_legend(model: PidModel, profile: Profile, number: str, sheet_no: int, sheet_count: int,
                  index: list[tuple[str, str]], connectors=()) -> tuple[str, list[str]]:
     """(SVG, issues) for the legend sheet."""
-    g = furniture.Geometry()
+    g = profile.geometry()
     d = PID(g.w, g.h, border=False)
     issues: list[str] = []
     furniture.frame(d, g, header=False)

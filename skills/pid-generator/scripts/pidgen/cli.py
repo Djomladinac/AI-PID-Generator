@@ -177,7 +177,7 @@ def build(model_path, out, profile_name=None, render=True, width=3400) -> int:
                 all_crops += [f"review/{n}" for n, _ in crops]
         md.append("")
 
-    set_findings = check_set.check(model, drawn_sheets, legend=legend_no)
+    set_findings = check_set.check(model, drawn_sheets, legend=legend_no, profile=profile)
     blocking += len(set_findings)
     md += ["## The set (check_set)", ""]
     md += [f"- **{f.rule}** {f.where}: {f.message}" for f in set_findings] or ["None."]

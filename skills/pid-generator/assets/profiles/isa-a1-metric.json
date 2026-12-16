@@ -1,0 +1,152 @@
+{
+  "name": "isa-a1-metric",
+  "description": "ISA-5.1 instrumentation on ISO A1 sheets (841 x 594 mm) with an ISO 5457 zone grid and DN pipe sizes. Piping classes are rated in PN (EN 1092-1); their 'class' is the comparable ASME class, kept so the policy thresholds compare like with like. Service codes, piping classes and insulation codes are generic placeholders; replace them with the owner's line designation and piping class index.",
+  "units": {
+    "size": "DN",
+    "pressure": "barg",
+    "temperature": "C"
+  },
+  "sheet": {
+    "size": "ISO A1",
+    "width_mm": 841,
+    "height_mm": 594,
+    "width_in": 33.11,
+    "height_in": 23.386,
+    "zone_rows": "ABCDEFGHJKLM",
+    "zone_cols": 16,
+    "zone_cols_from": "left",
+    "legend_number": "P&ID-000"
+  },
+  "line_number": {
+    "format": "DN{size}-{service}-{seq}-{spec}",
+    "insulation_suffix": "-{insulation}"
+  },
+  "services": {
+    "P": "Process",
+    "PL": "Process liquid",
+    "PG": "Process gas",
+    "LS": "Low-pressure steam",
+    "MS": "Medium-pressure steam",
+    "HS": "High-pressure steam",
+    "SC": "Steam condensate",
+    "CWS": "Cooling water supply",
+    "CWR": "Cooling water return",
+    "BFW": "Boiler feed water",
+    "PW": "Process water",
+    "DW": "Demineralized water",
+    "N": "Nitrogen",
+    "IA": "Instrument air",
+    "PA": "Plant air",
+    "FG": "Fuel gas",
+    "FL": "Flare",
+    "VT": "Vent",
+    "CD": "Closed drain",
+    "OD": "Open drain",
+    "CH": "Chemical",
+    "BD": "Boiler blowdown",
+    "CA": "Combustion air",
+    "FLG": "Flue gas",
+    "RW": "Raw water",
+    "CBD": "Cooling tower blowdown"
+  },
+  "specs": {
+    "A1A": {
+      "description": "Carbon steel, PN 16 (EN 1092-1), 1.5 mm CA",
+      "material": "CS",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "A3A": {
+      "description": "Carbon steel, PN 40 (EN 1092-1), 1.5 mm CA",
+      "material": "CS",
+      "class": 300,
+      "rating": "PN40"
+    },
+    "A6A": {
+      "description": "Carbon steel, PN 100 (EN 1092-1), 1.5 mm CA",
+      "material": "CS",
+      "class": 600,
+      "rating": "PN100"
+    },
+    "B1A": {
+      "description": "316L stainless steel, PN 16 (EN 1092-1)",
+      "material": "SS316L",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "B3A": {
+      "description": "316L stainless steel, PN 40 (EN 1092-1)",
+      "material": "SS316L",
+      "class": 300,
+      "rating": "PN40"
+    },
+    "S1A": {
+      "description": "Carbon steel, PN 16 (EN 1092-1), steam and condensate",
+      "material": "CS",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "S3A": {
+      "description": "Carbon steel, PN 40 (EN 1092-1), steam and condensate",
+      "material": "CS",
+      "class": 300,
+      "rating": "PN40"
+    },
+    "W1A": {
+      "description": "Carbon steel, PN 16 (EN 1092-1), water services",
+      "material": "CS",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "G1A": {
+      "description": "Stainless steel, PN 16 (EN 1092-1), gas utilities (N2, air)",
+      "material": "SS304",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "D1A": {
+      "description": "Carbon steel ductwork, combustion air and flue gas, near atmospheric",
+      "material": "CS",
+      "class": 150,
+      "rating": "PN16"
+    },
+    "V1A": {
+      "description": "PVC-U PN 16, solvent welded, chemical service (hypochlorite, inhibitors)",
+      "material": "PVC",
+      "class": 150,
+      "rating": "PN16"
+    }
+  },
+  "insulation": {
+    "IH": "Heat conservation",
+    "IP": "Personnel protection",
+    "IC": "Cold insulation",
+    "ET": "Electric traced and insulated",
+    "ST": "Steam traced and insulated",
+    "J": "Jacketed"
+  },
+  "hazardous": [
+    "flammable",
+    "toxic",
+    "corrosive"
+  ],
+  "policy": {
+    "cv_station": "full",
+    "cv_bypass_max_size_in": 6,
+    "dbb_hazards": [
+      "flammable",
+      "toxic",
+      "corrosive"
+    ],
+    "dbb_min_class": 600,
+    "block_valve": {
+      "default": "gate",
+      "small_bore": "ball",
+      "small_bore_max_in": 1.5
+    },
+    "vent_drain_end": {
+      "line": "cap",
+      "equipment": "blind"
+    }
+  }
+}
